@@ -64,9 +64,8 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
 
       {/* Sidebar Panel */}
       <aside
-        className={`fixed top-16 bottom-0 left-0 z-40 w-64 bg-neutral-50/80 dark:bg-neutral-900/60 backdrop-blur-md border-r border-neutral-200 dark:border-neutral-800 transition-transform duration-200 ease-in-out md:translate-x-0 flex flex-col justify-between ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`fixed top-16 bottom-0 left-0 z-40 w-64 bg-neutral-50/80 dark:bg-neutral-900/60 backdrop-blur-md border-r border-neutral-200 dark:border-neutral-800 transition-transform duration-200 ease-in-out md:translate-x-0 flex flex-col justify-between ${isOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
       >
         <div className="p-4 space-y-6 overflow-y-auto">
           {/* Role Indicator Banner */}
@@ -75,7 +74,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
               Akses Sistem
             </span>
             <span className="text-xs font-semibold text-neutral-900 dark:text-neutral-100 flex items-center gap-1.5 mt-0.5">
-              {role === 'teacher' ? '👨‍🏫 Guru / Pengajar' : role === 'student' ? '👩‍🎓 Siswa / Mahasiswa' : '🛡️ Administrator'}
+              {role === 'teacher' ? 'Guru / Pengajar' : role === 'student' ? 'Siswa / Mahasiswa' : 'Administrator'}
             </span>
           </div>
 
@@ -90,11 +89,10 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                   key={link.href}
                   href={link.href}
                   onClick={() => onClose()}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium transition-all ${
-                    isActive
-                      ? 'bg-black text-white dark:bg-white dark:text-black shadow-sm'
-                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800/60'
-                  }`}
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium transition-all ${isActive
+                    ? 'bg-black text-white dark:bg-white dark:text-black shadow-sm'
+                    : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800/60'
+                    }`}
                 >
                   <Icon className="w-4 h-4" />
                   <span>{link.label}</span>
