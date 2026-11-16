@@ -5,6 +5,13 @@ import { AuthProvider } from '@/lib/context/auth-context';
 export const metadata: Metadata = {
   title: 'NocturnLearn — Knowledge Never Sleeps',
   description: 'Learning Management System (LMS) modern, minimalis, dan terstruktur untuk pengajar dan mahasiswa.',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/logo.svg', type: 'image/svg+xml' },
+    ],
+    apple: '/icon.png',
+  },
 };
 
 export default function RootLayout({
