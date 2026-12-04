@@ -57,18 +57,23 @@ function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-black flex flex-col justify-center items-center p-4 sm:p-6">
-      <div className="w-full max-w-md space-y-6">
+    <div className="min-h-screen bg-slate-50 dark:bg-black flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden">
+      {/* Subtle Blue & Yellow Ambient Accents */}
+      <div className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-blue-500/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl" />
+
+      <div className="w-full max-w-md space-y-6 relative z-10">
         {/* Brand Header */}
         <div className="flex flex-col items-center text-center space-y-3">
           <NocturnLogo size="xl" />
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 max-w-xs">
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 max-w-xs leading-relaxed">
             Masuk ke ruang belajar digital Anda untuk mengakses kelas, materi, tugas, dan evaluasi.
           </p>
         </div>
 
         {/* Login Card */}
-        <Card className="border-neutral-200 dark:border-neutral-800 shadow-lg">
+        <Card className="border-neutral-200/90 dark:border-neutral-800 shadow-xl shadow-slate-900/5">
+          <div className="h-1 w-full bg-gradient-to-r from-blue-600 via-blue-500 to-amber-400" />
           <CardContent className="p-6 sm:p-7 space-y-5">
             <div className="space-y-1">
               <h1 className="text-lg font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
@@ -137,8 +142,8 @@ function LoginForm() {
                 </div>
               </div>
 
-              <Button type="submit" className="w-full" isLoading={isSubmitting}>
-                <span>Masuk</span>
+              <Button type="submit" variant="blue" className="w-full" isLoading={isSubmitting}>
+                <span>Masuk ke Dashboard</span>
                 <ArrowRight className="w-4 h-4 ml-1" />
               </Button>
             </form>
@@ -158,14 +163,14 @@ function LoginForm() {
         </Card>
 
         {/* Quick Fill Demo Helper */}
-        <Card className="border-dashed border-neutral-300 dark:border-neutral-800 bg-neutral-100/50 dark:bg-neutral-900/40">
+        <Card className="border-dashed border-blue-200 dark:border-blue-900/60 bg-blue-50/40 dark:bg-neutral-900/60">
           <CardContent className="p-4 space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" />
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300 flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                 Akun Uji Coba {isSupabaseMode ? '(Supabase Live)' : '(Demo Lokal)'}
               </span>
-              <span className="text-[10px] text-neutral-400 font-mono">Pass: Password123!</span>
+              <span className="text-[10px] text-neutral-500 font-mono">Pass: Password123!</span>
             </div>
             <div className="grid grid-cols-3 gap-2">
               <button

@@ -51,10 +51,10 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
+          "Inter",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
-          "Inter",
           "Roboto",
           "Helvetica Neue",
           "Arial",

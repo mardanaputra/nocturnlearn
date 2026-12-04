@@ -233,15 +233,17 @@ export default function LearningItemDetailPage() {
         </div>
 
         {/* Item Header */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-4">
+        <div className="relative overflow-hidden rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/90 dark:border-neutral-800 shadow-sm">
+          <div className={`h-1.5 w-full ${item.type === 'assessment' ? 'bg-amber-400' : 'bg-blue-600'}`} />
+          <div className="p-6 sm:p-8 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <Badge
                 variant={
                   item.type === 'material'
-                    ? 'secondary'
+                    ? 'info'
                     : item.type === 'assessment'
-                    ? 'warning'
+                    ? 'yellow'
                     : 'default'
                 }
               >
@@ -277,6 +279,7 @@ export default function LearningItemDetailPage() {
               {item.description}
             </p>
           )}
+          </div>
         </div>
 
         {/* Content Body */}
@@ -598,9 +601,9 @@ export default function LearningItemDetailPage() {
                             return (
                               <label
                                 key={opt.id}
-                                className={`flex items-center gap-3 p-3 rounded-lg border text-xs cursor-pointer transition-all ${
+                                className={`flex items-center gap-3 p-3.5 rounded-xl border text-xs cursor-pointer transition-all ${
                                   isSelected
-                                    ? 'border-black dark:border-white bg-neutral-100 dark:bg-neutral-800 font-medium'
+                                    ? 'border-blue-600 dark:border-blue-400 bg-blue-50/70 dark:bg-blue-950/30 font-semibold text-blue-950 dark:text-blue-100'
                                     : 'border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800/40'
                                 }`}
                               >
@@ -615,7 +618,7 @@ export default function LearningItemDetailPage() {
                                       [q.id]: opt.id,
                                     }))
                                   }
-                                  className="accent-black dark:accent-white"
+                                  className="accent-blue-600 dark:accent-blue-400"
                                 />
                                 <span className="text-neutral-800 dark:text-neutral-200">
                                   {opt.option_text}
@@ -633,6 +636,7 @@ export default function LearningItemDetailPage() {
                       </span>
                       <Button
                         type="submit"
+                        variant="blue"
                         disabled={Object.keys(selectedAnswers).length === 0}
                       >
                         Kumpulkan Jawaban Evaluasi

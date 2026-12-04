@@ -67,8 +67,11 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-black flex flex-col justify-center items-center p-4 sm:p-6">
-      <div className="w-full max-w-md space-y-6">
+    <div className="min-h-screen bg-slate-50 dark:bg-black flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden">
+      <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blue-500/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl" />
+
+      <div className="w-full max-w-md space-y-6 relative z-10">
         <div className="flex flex-col items-center text-center space-y-3">
           <NocturnLogo size="xl" />
           <p className="text-xs text-neutral-500 dark:text-neutral-400 max-w-xs">
@@ -76,7 +79,8 @@ export default function RegisterPage() {
           </p>
         </div>
 
-        <Card className="border-neutral-200 dark:border-neutral-800 shadow-lg">
+        <Card className="border-neutral-200/90 dark:border-neutral-800 shadow-xl shadow-slate-900/5">
+          <div className="h-1 w-full bg-gradient-to-r from-blue-600 via-blue-500 to-amber-400" />
           <CardContent className="p-6 sm:p-7 space-y-5">
             <div className="space-y-1">
               <h1 className="text-lg font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
@@ -150,14 +154,14 @@ export default function RegisterPage() {
                   required
                 />
 
-                <div className="p-3 rounded-lg bg-neutral-100 dark:bg-neutral-800/70 text-[11px] text-neutral-600 dark:text-neutral-400 flex items-start gap-2">
-                  <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-neutral-500" />
+                <div className="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/50 text-[11px] text-blue-900 dark:text-blue-200 flex items-start gap-2">
+                  <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-blue-600 dark:text-blue-400" />
                   <span>
                     Pendaftaran mandiri menetapkan peran sebagai <strong>Siswa/Mahasiswa</strong>. Hak akses Pengajar ditetapkan oleh Admin.
                   </span>
                 </div>
 
-                <Button type="submit" className="w-full" isLoading={isSubmitting}>
+                <Button type="submit" variant="blue" className="w-full" isLoading={isSubmitting}>
                   <span>Buat Akun Siswa</span>
                   <ArrowRight className="w-4 h-4 ml-1" />
                 </Button>

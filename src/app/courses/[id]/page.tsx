@@ -185,16 +185,18 @@ export default function CourseDetailPage() {
         </div>
 
         {/* Course Header Banner */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-4">
+        <div className="relative overflow-hidden rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/90 dark:border-neutral-800 shadow-sm">
+          <div className="h-1.5 w-full bg-gradient-to-r from-blue-600 via-blue-500 to-amber-400" />
+          <div className="p-6 sm:p-8 space-y-4">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-black text-white dark:bg-white dark:text-black">
+                <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-blue-600 text-white shadow-2xs">
                   {course.code}
                 </span>
                 <button
                   onClick={handleCopyCode}
-                  className="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-md border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-300 transition-colors"
+                  className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full border border-neutral-200 dark:border-neutral-700 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-300 transition-colors"
                 >
                   {copiedCode ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedCode ? 'Disalin' : 'Salin Kode'}</span>
@@ -217,8 +219,8 @@ export default function CourseDetailPage() {
               {isTeacher && (
                 <Button
                   size="sm"
+                  variant="blue"
                   onClick={() => setIsAddSectionOpen(true)}
-                  variant="outline"
                 >
                   <Plus className="w-4 h-4 mr-1" />
                   Tambah Modul
@@ -229,45 +231,46 @@ export default function CourseDetailPage() {
 
           <div className="flex flex-wrap items-center gap-6 pt-4 border-t border-neutral-100 dark:border-neutral-800 text-xs text-neutral-500">
             <div>
-              Pengajar: <span className="font-semibold text-neutral-800 dark:text-neutral-200">{course.teacher_name}</span>
+              Pengajar: <span className="font-semibold text-neutral-900 dark:text-neutral-100">{course.teacher_name}</span>
             </div>
             <div>
-              Peserta: <span className="font-semibold text-neutral-800 dark:text-neutral-200">{members.length} Siswa</span>
+              Peserta: <span className="font-semibold text-blue-600 dark:text-blue-400">{members.length} Siswa</span>
             </div>
             <div>
-              Total Materi & Tugas: <span className="font-semibold text-neutral-800 dark:text-neutral-200">{items.length} Item</span>
+              Kurikulum: <span className="font-semibold text-amber-600 dark:text-amber-400">{sections.length} Modul • {items.length} Item</span>
             </div>
+          </div>
           </div>
         </div>
 
-        {/* Tab Controls */}
-        <div className="flex items-center gap-1 border-b border-neutral-200 dark:border-neutral-800">
+        {/* Modern Segmented Pill Tab Controls */}
+        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white dark:bg-neutral-900 border border-[#e6e8ec] dark:border-neutral-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <button
             onClick={() => setActiveTab('curriculum')}
-            className={`px-4 py-2.5 text-xs font-semibold tracking-wide border-b-2 transition-all ${
+            className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
               activeTab === 'curriculum'
-                ? 'border-black dark:border-white text-black dark:text-white'
-                : 'border-transparent text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
+                ? 'bg-slate-100 dark:bg-neutral-800 text-neutral-900 dark:text-white'
+                : 'text-slate-500 hover:text-neutral-900 dark:hover:text-neutral-200'
             }`}
           >
             Kurikulum & Pembelajaran
           </button>
           <button
             onClick={() => setActiveTab('members')}
-            className={`px-4 py-2.5 text-xs font-semibold tracking-wide border-b-2 transition-all ${
+            className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
               activeTab === 'members'
-                ? 'border-black dark:border-white text-black dark:text-white'
-                : 'border-transparent text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
+                ? 'bg-slate-100 dark:bg-neutral-800 text-neutral-900 dark:text-white'
+                : 'text-slate-500 hover:text-neutral-900 dark:hover:text-neutral-200'
             }`}
           >
             Peserta ({members.length})
           </button>
           <button
             onClick={() => setActiveTab('grades')}
-            className={`px-4 py-2.5 text-xs font-semibold tracking-wide border-b-2 transition-all ${
+            className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
               activeTab === 'grades'
-                ? 'border-black dark:border-white text-black dark:text-white'
-                : 'border-transparent text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
+                ? 'bg-slate-100 dark:bg-neutral-800 text-neutral-900 dark:text-white'
+                : 'text-slate-500 hover:text-neutral-900 dark:hover:text-neutral-200'
             }`}
           >
             Buku Nilai
@@ -292,14 +295,19 @@ export default function CourseDetailPage() {
 
                 return (
                   <Card key={section.id} className="overflow-hidden">
-                    <div className="p-4 sm:p-5 bg-neutral-100/60 dark:bg-neutral-800/40 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
-                      <div className="space-y-0.5">
-                        <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
-                          {section.title}
-                        </h3>
-                        <p className="text-[11px] text-neutral-500">
-                          {sectionItems.length} Materi / Tugas / Evaluasi
-                        </p>
+                    <div className="p-4 sm:p-5 bg-slate-50/90 dark:bg-neutral-900/80 border-b border-neutral-200/80 dark:border-neutral-800 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-xl bg-blue-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 shadow-2xs">
+                          {section.position}
+                        </div>
+                        <div className="space-y-0.5">
+                          <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                            {section.title}
+                          </h3>
+                          <p className="text-[11px] text-neutral-500">
+                            {sectionItems.length} Materi / Tugas / Evaluasi
+                          </p>
+                        </div>
                       </div>
 
                       {isTeacher && (
@@ -335,7 +343,15 @@ export default function CourseDetailPage() {
                               className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-neutral-50 dark:hover:bg-neutral-800/40 transition-colors group"
                             >
                               <div className="flex items-start gap-3.5">
-                                <div className="mt-0.5 p-2 rounded-lg bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 group-hover:bg-black group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-black transition-colors">
+                                <div
+                                  className={`mt-0.5 p-2.5 rounded-xl transition-colors ${
+                                    item.type === 'material'
+                                      ? 'bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400 group-hover:bg-blue-600 group-hover:text-white'
+                                      : item.type === 'assessment'
+                                      ? 'bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400 group-hover:bg-amber-500 group-hover:text-white'
+                                      : 'bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 group-hover:bg-neutral-950 group-hover:text-white'
+                                  }`}
+                                >
                                   {item.type === 'material' && <FileText className="w-4 h-4" />}
                                   {item.type === 'activity' && <ClipboardList className="w-4 h-4" />}
                                   {item.type === 'project' && <BookOpen className="w-4 h-4" />}
@@ -348,9 +364,9 @@ export default function CourseDetailPage() {
                                       size="sm"
                                       variant={
                                         item.type === 'material'
-                                          ? 'secondary'
+                                          ? 'info'
                                           : item.type === 'assessment'
-                                          ? 'warning'
+                                          ? 'yellow'
                                           : 'default'
                                       }
                                     >

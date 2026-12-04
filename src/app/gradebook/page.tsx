@@ -69,7 +69,7 @@ export default function GradebookPage() {
             </p>
           </div>
 
-          <Button onClick={handleExportCSV} disabled={members.length === 0} size="sm">
+          <Button variant="blue" onClick={handleExportCSV} disabled={members.length === 0} size="sm">
             <Download className="w-4 h-4 mr-1.5" />
             Ekspor Rekap CSV
           </Button>
@@ -84,7 +84,7 @@ export default function GradebookPage() {
             <select
               value={selectedCourseId}
               onChange={(e) => setSelectedCourseId(e.target.value)}
-              className="px-3 py-2 text-xs rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 font-medium focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
+              className="px-3.5 py-2 text-xs rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 font-medium focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
             >
               {courses.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -100,7 +100,7 @@ export default function GradebookPage() {
               placeholder="Cari siswa..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full px-3 py-1.5 text-xs rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900"
+              className="w-full px-3.5 py-2 text-xs rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
             />
           </div>
         </div>

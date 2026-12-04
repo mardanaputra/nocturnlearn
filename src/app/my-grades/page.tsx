@@ -49,30 +49,30 @@ export default function MyGradesPage() {
 
         {/* Summary Card */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <Card className="p-5">
-            <span className="text-xs font-medium text-neutral-500 uppercase tracking-wider">
+          <Card className="p-5 border-t-2 border-t-blue-600">
+            <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
               Total Tugas & Kuis Dinilai
             </span>
-            <div className="mt-2 text-3xl font-extrabold font-mono text-neutral-900 dark:text-neutral-100">
+            <div className="mt-2 text-3xl font-extrabold font-mono text-neutral-900 dark:text-neutral-100 tabular-nums">
               {grades.length}
             </div>
           </Card>
 
-          <Card className="p-5">
-            <span className="text-xs font-medium text-neutral-500 uppercase tracking-wider">
+          <Card className="p-5 border-t-2 border-t-amber-400">
+            <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
               Total Poin Terkumpul
             </span>
-            <div className="mt-2 text-3xl font-extrabold font-mono text-neutral-900 dark:text-neutral-100">
+            <div className="mt-2 text-3xl font-extrabold font-mono text-neutral-900 dark:text-neutral-100 tabular-nums">
               {totalEarned} <span className="text-sm font-normal text-neutral-400">/ {totalMax}</span>
             </div>
           </Card>
 
-          <Card className="p-5">
-            <span className="text-xs font-medium text-neutral-500 uppercase tracking-wider">
+          <Card className="p-5 border-t-2 border-t-blue-600">
+            <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
               Rata-rata Kumulatif
             </span>
             <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-3xl font-extrabold font-mono text-neutral-900 dark:text-neutral-100">
+              <span className="text-3xl font-extrabold font-mono text-blue-600 dark:text-blue-400 tabular-nums">
                 {overallAverage}%
               </span>
               <Badge variant={Number(overallAverage) >= 75 ? 'success' : 'warning'} size="sm">

@@ -113,14 +113,14 @@ export default function CoursesPage() {
 
           <div className="flex items-center gap-3">
             {role === 'teacher' && (
-              <Button onClick={() => setIsCreateOpen(true)} size="sm">
-                <Plus className="w-4 h-4 mr-1.5" />
+              <Button variant="blue" onClick={() => setIsCreateOpen(true)} size="sm">
+                <Plus className="w-4 h-4 mr-1" />
                 Buat Kelas
               </Button>
             )}
             {role === 'student' && (
-              <Button onClick={() => setIsJoinOpen(true)} size="sm">
-                <KeyRound className="w-4 h-4 mr-1.5" />
+              <Button variant="yellow" onClick={() => setIsJoinOpen(true)} size="sm">
+                <KeyRound className="w-4 h-4 mr-1" />
                 Gabung Kelas
               </Button>
             )}
@@ -130,24 +130,24 @@ export default function CoursesPage() {
         {/* Filter & Search Bar */}
         <div className="flex flex-col sm:flex-row items-center gap-3">
           <div className="relative w-full sm:max-w-md">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400" />
             <input
               type="text"
               placeholder="Cari berdasarkan nama kelas atau kode..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
+              className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all"
             />
           </div>
-          <span className="text-xs text-neutral-400 ml-auto">
-            Menampilkan {filteredCourses.length} kelas
+          <span className="text-xs font-medium text-neutral-500 ml-auto">
+            Menampilkan <span className="text-blue-600 dark:text-blue-400 font-bold">{filteredCourses.length}</span> kelas
           </span>
         </div>
 
         {/* Courses Grid */}
         {filteredCourses.length === 0 ? (
           <Card className="p-12 text-center space-y-3">
-            <div className="w-12 h-12 mx-auto rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-400">
+            <div className="w-12 h-12 mx-auto rounded-full bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center text-blue-600 dark:text-blue-400">
               <BookOpen className="w-6 h-6" />
             </div>
             <h3 className="text-sm font-semibold">Tidak Ada Kelas Ditemukan</h3>
@@ -159,22 +159,26 @@ export default function CoursesPage() {
           </Card>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredCourses.map((course) => {
+            {filteredCourses.map((course, idx) => {
               const members = LMSStore.getCourseMembers(course.id);
               const items = LMSStore.getItems(course.id);
+              const sectionsCount = LMSStore.getSections(course.id).length;
+              const isFeatured = idx === 1;
 
               return (
-                <Card key={course.id} hoverable className="flex flex-col justify-between">
+                <Card key={course.id} hoverable featured={isFeatured} className="flex flex-col justify-between group">
                   <CardHeader>
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="text-[15px] font-bold tracking-[-0.02em] text-neutral-900 dark:text-white truncate">
                           {course.code}
                         </span>
+                        <span className="text-slate-300 dark:text-neutral-700">|</span>
+                        <span className="text-xs text-slate-500 truncate">{sectionsCount} Modul</span>
                         <button
                           onClick={() => handleCopyCode(course.code)}
                           title="Salin Kode Kelas"
-                          className="p-1 rounded text-neutral-400 hover:text-black dark:hover:text-white transition-colors"
+                          className="p-1 rounded-full text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors"
                         >
                           {copiedCode === course.code ? (
                             <Check className="w-3.5 h-3.5 text-emerald-500" />
@@ -185,37 +189,41 @@ export default function CoursesPage() {
                       </div>
 
                       <Badge
-                        variant={course.status === 'published' ? 'success' : 'secondary'}
+                        variant={isFeatured ? 'blue' : idx % 2 === 0 ? 'success' : 'yellow'}
                         size="sm"
                       >
-                        {course.status === 'published' ? 'Dipublikasi' : course.status}
+                        {isFeatured ? 'Populer' : 'Aktif'}
                       </Badge>
                     </div>
 
-                    <CardTitle className="text-base">{course.title}</CardTitle>
+                    <CardTitle className="text-[16px] mt-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                      {course.title}
+                    </CardTitle>
                     <CardDescription className="line-clamp-2">
                       {course.description || 'Tidak ada deskripsi'}
                     </CardDescription>
                   </CardHeader>
 
-                  <CardContent className="py-2 text-xs text-neutral-500 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="flex items-center gap-1.5">
-                        <Users className="w-3.5 h-3.5 text-neutral-400" />
-                        <span>{members.length} Siswa Terdaftar</span>
+                  <CardContent className="py-2 space-y-3">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-[28px] font-bold tracking-[-0.03em] text-neutral-900 dark:text-white tabular-nums">
+                        {items.length}
                       </span>
-                      <span>{items.length} Modul & Tugas</span>
+                      <span className="text-xs text-slate-400">/ materi & tugas</span>
                     </div>
-                    <div className="text-[11px] text-neutral-400 pt-1 border-t border-neutral-100 dark:border-neutral-800">
-                      Pengajar: <span className="font-medium text-neutral-700 dark:text-neutral-300">{course.teacher_name}</span>
+
+                    <div className="flex items-center gap-2.5 flex-wrap">
+                      <span className="text-xs text-slate-400">{members.length} peserta</span>
+                      <Badge variant="outline" size="sm">
+                        {course.teacher_name?.split(',')[0] || 'Pengajar'}
+                      </Badge>
                     </div>
                   </CardContent>
 
                   <CardFooter>
                     <Link href={`/courses/${course.id}`} className="w-full">
-                      <Button variant="outline" size="sm" className="w-full">
+                      <Button variant={isFeatured ? 'blue' : 'outline'} size="md" className="w-full">
                         Buka Kelas
-                        <ArrowRight className="w-3.5 h-3.5 ml-1" />
                       </Button>
                     </Link>
                   </CardFooter>
