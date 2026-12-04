@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "db:seed": "node --env-file=.env.local scripts/seed_supabase_live.js"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.1",

@@ -1,0 +1,3772 @@
+{
+  "courses": [
+    {
+      "id": "a1000000-0000-4000-8000-000000000001",
+      "teacher_key": "teacher1",
+      "teacher_id_mock": "user-teacher-1",
+      "teacher_name": "Budi Santoso, M.Kom",
+      "code": "NOC-ALG101",
+      "title": "Pengantar Algoritma & Analisis Kompleksitas (Big-O)",
+      "description": "Fondasi berpikir algoritmik, notasi asimtotik Big-O/Omega/Theta, relasi rekurensi, serta analisis efisiensi waktu dan ruang.",
+      "status": "published"
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000002",
+      "teacher_key": "teacher1",
+      "teacher_id_mock": "user-teacher-1",
+      "teacher_name": "Budi Santoso, M.Kom",
+      "code": "NOC-ALG102",
+      "title": "Struktur Data Linear: Array, Linked List, Stack & Queue",
+      "description": "Pengelolaan memori kontigu vs pointer-based, implementasi Linked List, Stack, Queue, Deque, dan aplikasi dunia nyata.",
+      "status": "published"
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000003",
+      "teacher_key": "teacher2",
+      "teacher_id_mock": "user-teacher-2",
+      "teacher_name": "Dewi Lestari, S.T, M.T",
+      "code": "NOC-ALG103",
+      "title": "Algoritma Pencarian & Pengurutan (Searching & Sorting)",
+      "description": "Menguasai Binary Search dan variasinya, perbandingan sorting O(n²) vs O(n log n), stabilitas sorting, hingga Counting & Radix Sort.",
+      "status": "published"
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000004",
+      "teacher_key": "teacher1",
+      "teacher_id_mock": "user-teacher-1",
+      "teacher_name": "Budi Santoso, M.Kom",
+      "code": "NOC-ALG104",
+      "title": "Rekursi, Backtracking & Pencarian Ruang Solusi",
+      "description": "Menelusuri pohon keputusan secara sistematis dengan teknik Choose-Explore-Unchoose, pemangkasan cabang (pruning), hingga N-Queens.",
+      "status": "published"
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000005",
+      "teacher_key": "teacher2",
+      "teacher_id_mock": "user-teacher-2",
+      "teacher_name": "Dewi Lestari, S.T, M.T",
+      "code": "NOC-ALG105",
+      "title": "Pohon Biner, Heap & Priority Queue",
+      "description": "Struktur data hierarkis: Tree Traversal (DFS/BFS), Binary Search Tree, Self-Balancing AVL, Binary Heap, dan Priority Queue.",
+      "status": "published"
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000006",
+      "teacher_key": "teacher1",
+      "teacher_id_mock": "user-teacher-1",
+      "teacher_name": "Budi Santoso, M.Kom",
+      "code": "NOC-ALG106",
+      "title": "Hashing, Hash Table & Struktur Data Probabilistik",
+      "description": "Desain fungsi hash, resolusi kolisi (Chaining vs Open Addressing), Load Factor, LRU Cache, dan pengenalan Bloom Filter.",
+      "status": "published"
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000007",
+      "teacher_key": "teacher2",
+      "teacher_id_mock": "user-teacher-2",
+      "teacher_name": "Dewi Lestari, S.T, M.T",
+      "code": "NOC-ALG107",
+      "title": "Algoritma Graf Dasar: BFS, DFS & Shortest Path",
+      "description": "Pemodelan jaringan dengan graf, Adjacency List/Matrix, traversal BFS/DFS, deteksi siklus, Topological Sort, hingga Dijkstra.",
+      "status": "published"
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000008",
+      "teacher_key": "teacher1",
+      "teacher_id_mock": "user-teacher-1",
+      "teacher_name": "Budi Santoso, M.Kom",
+      "code": "NOC-ALG108",
+      "title": "Algoritma Greedy, Divide & Conquer & Minimum Spanning Tree",
+      "description": "Strategi pemecahan masalah dengan Divide & Conquer, bukti optimalitas Greedy (Activity Selection, Huffman), DSU, Kruskal & Prim.",
+      "status": "published"
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000009",
+      "teacher_key": "teacher1",
+      "teacher_id_mock": "user-teacher-1",
+      "teacher_name": "Budi Santoso, M.Kom",
+      "code": "NOC-ALG109",
+      "title": "Pemrograman Dinamis (Dynamic Programming)",
+      "description": "Menguasai Memoization (Top-Down) vs Tabulation (Bottom-Up), 1D/2D DP, Coin Change, 0/1 Knapsack, LCS, dan optimasi memori.",
+      "status": "published"
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000010",
+      "teacher_key": "teacher2",
+      "teacher_id_mock": "user-teacher-2",
+      "teacher_name": "Dewi Lestari, S.T, M.T",
+      "code": "NOC-ALG110",
+      "title": "Algoritma String, Trie & Pemrosesan Teks",
+      "description": "Pencocokan pola string tingkat lanjut: KMP (Prefix Function), Rabin-Karp (Rolling Hash), Trie (Prefix Tree), dan mesin autocomplete.",
+      "status": "published"
+    }
+  ],
+  "sections": [
+    {
+      "id": "b2000000-0000-4000-8000-000000000011",
+      "course_id": "a1000000-0000-4000-8000-000000000001",
+      "title": "Modul 1: Fondasi Berpikir Komputasional & Pseudocode",
+      "position": 1
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000012",
+      "course_id": "a1000000-0000-4000-8000-000000000001",
+      "title": "Modul 2: Analisis Asimtotik (Big-O, Omega, Theta)",
+      "position": 2
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000013",
+      "course_id": "a1000000-0000-4000-8000-000000000001",
+      "title": "Modul 3: Rekursi & Master Theorem",
+      "position": 3
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000014",
+      "course_id": "a1000000-0000-4000-8000-000000000001",
+      "title": "Modul 4: Evaluasi Akhir & Studi Kasus Profiling Kode",
+      "position": 4
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000021",
+      "course_id": "a1000000-0000-4000-8000-000000000002",
+      "title": "Modul 1: Dynamic Array & Manajemen Memori Kontigu",
+      "position": 1
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000022",
+      "course_id": "a1000000-0000-4000-8000-000000000002",
+      "title": "Modul 2: Singly, Doubly & Circular Linked List",
+      "position": 2
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000023",
+      "course_id": "a1000000-0000-4000-8000-000000000002",
+      "title": "Modul 3: Stack, Queue, Deque & Aplikasi Ekspresi",
+      "position": 3
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000024",
+      "course_id": "a1000000-0000-4000-8000-000000000002",
+      "title": "Modul 4: Proyek Akhir Simulator Antrian & Evaluasi Modul",
+      "position": 4
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000031",
+      "course_id": "a1000000-0000-4000-8000-000000000003",
+      "title": "Modul 1: Linear Search, Binary Search & Search Space",
+      "position": 1
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000032",
+      "course_id": "a1000000-0000-4000-8000-000000000003",
+      "title": "Modul 2: Sorting Dasar (Bubble, Selection & Insertion Sort)",
+      "position": 2
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000033",
+      "course_id": "a1000000-0000-4000-8000-000000000003",
+      "title": "Modul 3: Divide & Conquer Sorting (Merge Sort & Quick Sort)",
+      "position": 3
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000034",
+      "course_id": "a1000000-0000-4000-8000-000000000003",
+      "title": "Modul 4: Non-Comparison Sorting & Benchmark Akhir",
+      "position": 4
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000041",
+      "course_id": "a1000000-0000-4000-8000-000000000004",
+      "title": "Modul 1: Anatomi Rekursi & Call Stack Tracing",
+      "position": 1
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000042",
+      "course_id": "a1000000-0000-4000-8000-000000000004",
+      "title": "Modul 2: Pola Backtracking (Permutasi, Kombinasi & Subset)",
+      "position": 2
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000043",
+      "course_id": "a1000000-0000-4000-8000-000000000004",
+      "title": "Modul 3: Masalah Klasik (N-Queens & Sudoku Solver)",
+      "position": 3
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000044",
+      "course_id": "a1000000-0000-4000-8000-000000000004",
+      "title": "Modul 4: Proyek Maze Solver & Evaluasi Akhir Modul",
+      "position": 4
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000051",
+      "course_id": "a1000000-0000-4000-8000-000000000005",
+      "title": "Modul 1: Representasi Tree & Traversal (DFS & BFS)",
+      "position": 1
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000052",
+      "course_id": "a1000000-0000-4000-8000-000000000005",
+      "title": "Modul 2: Binary Search Tree (BST) & AVL Tree",
+      "position": 2
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000053",
+      "course_id": "a1000000-0000-4000-8000-000000000005",
+      "title": "Modul 3: Binary Heap, Heapify & Priority Queue",
+      "position": 3
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000054",
+      "course_id": "a1000000-0000-4000-8000-000000000005",
+      "title": "Modul 4: Proyek Penjadwal Tugas Berbasis Heap & Evaluasi Akhir",
+      "position": 4
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000061",
+      "course_id": "a1000000-0000-4000-8000-000000000006",
+      "title": "Modul 1: Fungsi Hash & Prinsip Distribusi Seragam",
+      "position": 1
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000062",
+      "course_id": "a1000000-0000-4000-8000-000000000006",
+      "title": "Modul 2: Penanganan Kolisi (Chaining vs Open Addressing)",
+      "position": 2
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000063",
+      "course_id": "a1000000-0000-4000-8000-000000000006",
+      "title": "Modul 3: Rehashing, Load Factor & Pola LRU Cache",
+      "position": 3
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000064",
+      "course_id": "a1000000-0000-4000-8000-000000000006",
+      "title": "Modul 4: Proyek Mini Key-Value Store & Evaluasi Akhir",
+      "position": 4
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000071",
+      "course_id": "a1000000-0000-4000-8000-000000000007",
+      "title": "Modul 1: Representasi Graf & Topologi Jaringan",
+      "position": 1
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000072",
+      "course_id": "a1000000-0000-4000-8000-000000000007",
+      "title": "Modul 2: Breadth-First Search (BFS) & Depth-First Search (DFS)",
+      "position": 2
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000073",
+      "course_id": "a1000000-0000-4000-8000-000000000007",
+      "title": "Modul 3: Algoritma Jalur Terpendek (Dijkstra & Bellman-Ford)",
+      "position": 3
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000074",
+      "course_id": "a1000000-0000-4000-8000-000000000007",
+      "title": "Modul 4: Proyek Navigasi Rute Kota & Evaluasi Akhir",
+      "position": 4
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000081",
+      "course_id": "a1000000-0000-4000-8000-000000000008",
+      "title": "Modul 1: Paradigma Divide & Conquer",
+      "position": 1
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000082",
+      "course_id": "a1000000-0000-4000-8000-000000000008",
+      "title": "Modul 2: Prinsip Greedy Choice (Interval & Huffman Coding)",
+      "position": 2
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000083",
+      "course_id": "a1000000-0000-4000-8000-000000000008",
+      "title": "Modul 3: Disjoint Set Union (DSU) & Minimum Spanning Tree",
+      "position": 3
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000084",
+      "course_id": "a1000000-0000-4000-8000-000000000008",
+      "title": "Modul 4: Proyek Optimasi Jaringan Fiber & Evaluasi Akhir",
+      "position": 4
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000091",
+      "course_id": "a1000000-0000-4000-8000-000000000009",
+      "title": "Modul 1: Overlapping Subproblems (Memoization vs Tabulation)",
+      "position": 1
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000092",
+      "course_id": "a1000000-0000-4000-8000-000000000009",
+      "title": "Modul 2: 1D & 2D DP (Coin Change & Grid Paths)",
+      "position": 2
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000093",
+      "course_id": "a1000000-0000-4000-8000-000000000009",
+      "title": "Modul 3: Knapsack & Longest Common Subsequence (LCS)",
+      "position": 3
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000094",
+      "course_id": "a1000000-0000-4000-8000-000000000009",
+      "title": "Modul 4: Proyek Optimasi Anggaran & Evaluasi Akhir DP",
+      "position": 4
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000101",
+      "course_id": "a1000000-0000-4000-8000-000000000010",
+      "title": "Modul 1: Pencocokan Pola Dasar & Algoritma KMP",
+      "position": 1
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000102",
+      "course_id": "a1000000-0000-4000-8000-000000000010",
+      "title": "Modul 2: Rolling Hash (Rabin-Karp) & Kemiripan Teks",
+      "position": 2
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000103",
+      "course_id": "a1000000-0000-4000-8000-000000000010",
+      "title": "Modul 3: Struktur Data Trie (Prefix Tree) & Autocomplete",
+      "position": 3
+    },
+    {
+      "id": "b2000000-0000-4000-8000-000000000104",
+      "course_id": "a1000000-0000-4000-8000-000000000010",
+      "title": "Modul 4: Proyek Mesin Autocomplete & Evaluasi Akhir",
+      "position": 4
+    }
+  ],
+  "items": [
+    {
+      "id": "c3000000-0000-4000-8000-000000000111",
+      "section_id": "b2000000-0000-4000-8000-000000000011",
+      "course_id": "a1000000-0000-4000-8000-000000000001",
+      "type": "material",
+      "title": "Konsep Algoritma, Invariant & Penulisan Pseudocode",
+      "description": "Memahami sifat dasar algoritma (finiteness, definiteness, input/output, effectiveness) dan cara membuktikan kebenaran dengan loop invariant.",
+      "content": "## Ringkasan Modul 1\n\nAlgoritma adalah urutan langkah terdefinisi untuk menyelesaikan masalah komputasi secara pasti.\n\n### Tiga Pilar Evaluasi Algoritma:\n1. **Correctness (Kebenaran):** Dibuktikan menggunakan *Loop Invariant* (Initialization, Maintenance, Termination).\n2. **Time Efficiency:** Jumlah operasi elementer sebagai fungsi dari ukuran input *n*.\n3. **Space Efficiency:** Tambahan memori (*auxiliary space*) yang dibutuhkan selama eksekusi.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000112",
+      "section_id": "b2000000-0000-4000-8000-000000000011",
+      "course_id": "a1000000-0000-4000-8000-000000000001",
+      "type": "activity",
+      "title": "Tugas 1: Merancang Pseudocode & Loop Invariant",
+      "description": "Tuliskan pseudocode algoritma pencarian nilai maksimum kedua dalam array serta buktikan loop invariant-nya.",
+      "content": "### Instruksi Tugas:\n1. Rancang pseudocode untuk mencari nilai terbesar kedua pada array bilangan bulat.\n2. Tangani kasus khusus (array kosong, 1 elemen, atau seluruh elemen bernilai sama).\n3. Jelaskan kondisi Initialization, Maintenance, dan Termination.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 19,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000121",
+      "section_id": "b2000000-0000-4000-8000-000000000012",
+      "course_id": "a1000000-0000-4000-8000-000000000001",
+      "type": "material",
+      "title": "Memahami Pertumbuhan Fungsi: O(1), O(log n), O(n), O(n log n), O(n²)",
+      "description": "Membandingkan laju pertumbuhan fungsi untuk input berskala besar dan menyederhanakan konstanta.",
+      "content": "## Ringkasan Modul 2\n\nNotasi asimtotik mengukur perilaku algoritma saat ukuran input $n \\to \\infty$.\n\n- **Big-O ($O$):** Batas atas (*upper bound* / skenario terburuk).\n- **Big-Omega ($\\Omega$):** Batas bawah (*lower bound*).\n- **Big-Theta ($\\Theta$):** Batas ketat (*tight bound*).\n\nContoh umum: akses indeks array adalah $O(1)$, binary search adalah $O(\\log n)$, dan nested loop dua tingkat adalah $O(n^2)$.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000122",
+      "section_id": "b2000000-0000-4000-8000-000000000012",
+      "course_id": "a1000000-0000-4000-8000-000000000001",
+      "type": "assessment",
+      "title": "Kuis Modul 2: Evaluasi Notasi Asimtotik",
+      "description": "Uji pemahaman membaca kompleksitas waktu dan ruang dari potongan kode.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 15,
+      "due_days": 21,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000131",
+      "section_id": "b2000000-0000-4000-8000-000000000013",
+      "course_id": "a1000000-0000-4000-8000-000000000001",
+      "type": "material",
+      "title": "Menghitung Kompleksitas Fungsi Rekursif dengan Pohon Rekursi & Master Theorem",
+      "description": "Mengubah kode rekursif menjadi persamaan rekurensi T(n) = aT(n/b) + f(n) dan menyelesaikannya.",
+      "content": "## Ringkasan Modul 3\n\nFungsi rekursif memanggil dirinya sendiri dengan ukuran masalah yang lebih kecil hingga mencapai *base case*.\n\n### Master Theorem:\nUntuk $T(n) = aT(n/b) + f(n)$ dengan $a \\ge 1, b > 1$:\n1. Jika $f(n)$ tumbuh lebih lambat dari $n^{\\log_b a}$, maka $T(n) = \\Theta(n^{\\log_b a})$.\n2. Jika seimbang, maka $T(n) = \\Theta(n^{\\log_b a} \\log n)$.\n3. Jika $f(n)$ lebih dominan, maka $T(n) = \\Theta(f(n))$.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000132",
+      "section_id": "b2000000-0000-4000-8000-000000000013",
+      "course_id": "a1000000-0000-4000-8000-000000000001",
+      "type": "activity",
+      "title": "Tugas 2: Analisis Persamaan Rekurensi",
+      "description": "Selesaikan 4 persamaan rekurensi menggunakan metode Recursion Tree dan Master Theorem.",
+      "content": "### Instruksi Tugas:\nHitung kompleksitas asimtotik dari:\n1. $T(n) = 2T(n/2) + n$\n2. $T(n) = T(n/2) + 1$\n3. $T(n) = 4T(n/2) + n$\n4. $T(n) = T(n-1) + n$",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 29,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000141",
+      "section_id": "b2000000-0000-4000-8000-000000000014",
+      "course_id": "a1000000-0000-4000-8000-000000000001",
+      "type": "material",
+      "title": "Optimasi Nyata: Mengubah Solusi O(n²) Menjadi O(n log n) atau O(n)",
+      "description": "Studi kasus teknik Two Sum, Prefix Sum, dan pengukuran waktu eksekusi empiris.",
+      "content": "## Ringkasan Modul Akhir\n\nAnalisis teoretis harus divalidasi dengan *benchmarking* empiris.\n\n- Gunakan **Prefix Sum** untuk menjawab query jumlah rentang dalam $O(1)$ setelah pra-komputasi $O(n)$.\n- Gunakan **Hash Map** untuk menurunkan pencarian pasangan (*Two Sum*) dari $O(n^2)$ menjadi $O(n)$.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000142",
+      "section_id": "b2000000-0000-4000-8000-000000000014",
+      "course_id": "a1000000-0000-4000-8000-000000000001",
+      "type": "project",
+      "title": "Proyek Akhir: Benchmark & Refactoring Algoritma Kompleksitas Tinggi",
+      "description": "Optimalkan 3 skrip algoritma lambat O(n²) menjadi O(n) atau O(n log n) lengkap dengan grafik benchmark.",
+      "content": "### Spesifikasi Proyek Akhir:\n1. Pilih 3 masalah (Two Sum, Range Sum Query, Duplicate Detection).\n2. Implementasikan versi naive O(n²) dan versi optimal.\n3. Ukur waktu eksekusi untuk n = 1.000, 10.000, dan 50.000 data, lalu susun laporan PDF.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 30,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000143",
+      "section_id": "b2000000-0000-4000-8000-000000000014",
+      "course_id": "a1000000-0000-4000-8000-000000000001",
+      "type": "assessment",
+      "title": "Evaluasi Akhir: Ujian Komprehensif Analisis Algoritma",
+      "description": "Evaluasi penutup untuk menuntaskan seluruh materi Pengantar Algoritma & Big-O.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 25,
+      "due_days": 35,
+      "status": "published",
+      "position": 3
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000211",
+      "section_id": "b2000000-0000-4000-8000-000000000021",
+      "course_id": "a1000000-0000-4000-8000-000000000002",
+      "type": "material",
+      "title": "Cara Kerja Array Statis, Dynamic Array & Amortized O(1)",
+      "description": "Memahami alokasi blok memori berurutan, cache locality, dan strategi doubling capacity.",
+      "content": "## Ringkasan Modul 1\n\nArray menyimpan elemen pada alamat memori berurutan sehingga akses indeks acak berjalan dalam $O(1)$.\n\n### Dynamic Array:\nSaat kapasitas penuh, array baru berukuran $2 \\times$ dialokasikan dan elemen lama disalin. Meski penyalinan memakan $O(n)$, secara rata-rata teramortisasi (*amortized analysis*), operasi `push` tetap bernilai $O(1)$.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000212",
+      "section_id": "b2000000-0000-4000-8000-000000000021",
+      "course_id": "a1000000-0000-4000-8000-000000000002",
+      "type": "activity",
+      "title": "Tugas 1: Implementasi Custom DynamicArray & Two Pointers",
+      "description": "Implementasikan kelas DynamicArray dengan auto-resize dan selesaikan masalah penghapusan duplikat in-place.",
+      "content": "### Instruksi Tugas:\n1. Buat class DynamicArray dengan metode `push`, `pop`, `get`, `resize`.\n2. Terapkan teknik Two Pointers untuk memindahkan seluruh angka nol ke akhir array tanpa array tambahan.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 19,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000221",
+      "section_id": "b2000000-0000-4000-8000-000000000022",
+      "course_id": "a1000000-0000-4000-8000-000000000002",
+      "type": "material",
+      "title": "Manipulasi Pointer Node: Penyisipan, Penghapusan & Deteksi Siklus",
+      "description": "Membandingkan Linked List dan Array serta menerapkan algoritma Floyd's Tortoise and Hare.",
+      "content": "## Ringkasan Modul 2\n\nLinked List terdiri atas node yang menyimpan data dan pointer `next` (serta `prev` pada Doubly Linked List).\n\n- **Keunggulan:** Sisip/hapus di kepala (*head*) atau dengan referensi node berjalan dalam $O(1)$.\n- **Kelemahan:** Tidak mendukung random access ($O(n)$ untuk pencarian indeks) dan butuh memori ekstra untuk pointer.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000222",
+      "section_id": "b2000000-0000-4000-8000-000000000022",
+      "course_id": "a1000000-0000-4000-8000-000000000002",
+      "type": "assessment",
+      "title": "Kuis Modul 2: Evaluasi Pointer & Linked List",
+      "description": "Uji pemahaman operasi dasar serta kompleksitas Singly & Doubly Linked List.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 15,
+      "due_days": 21,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000231",
+      "section_id": "b2000000-0000-4000-8000-000000000023",
+      "course_id": "a1000000-0000-4000-8000-000000000002",
+      "type": "material",
+      "title": "Prinsip LIFO vs FIFO, Monotonic Stack & Evaluasi Ekspresi Postfix",
+      "description": "Menerapkan Stack untuk validasi tanda kurung serta Queue/Deque untuk sliding window.",
+      "content": "## Ringkasan Modul 3\n\n- **Stack (LIFO):** Operasi `push`, `pop`, `peek` semuanya $O(1)$. Dipakai untuk undo/redo, call stack, dan evaluasi ekspresi Reverse Polish Notation (Postfix).\n- **Queue (FIFO):** Operasi `enqueue`, `dequeue` dalam $O(1)$ menggunakan circular buffer atau linked list.\n- **Deque:** Double-ended queue untuk mendukung `Sliding Window Maximum` dalam $O(n)$.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000232",
+      "section_id": "b2000000-0000-4000-8000-000000000023",
+      "course_id": "a1000000-0000-4000-8000-000000000002",
+      "type": "activity",
+      "title": "Tugas 2: Kalkulator Ekspresi Infix ke Postfix dengan Stack",
+      "description": "Bangun parser yang mengubah ekspresi matematika Infix menjadi Postfix dan menghitung hasilnya.",
+      "content": "### Instruksi Tugas:\n1. Implementasikan Shunting Yard Algorithm sederhana menggunakan Stack.\n2. Validasi keseimbangan tanda kurung `()`, `[]`, `{}` sebelum evaluasi.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 29,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000241",
+      "section_id": "b2000000-0000-4000-8000-000000000024",
+      "course_id": "a1000000-0000-4000-8000-000000000002",
+      "type": "material",
+      "title": "Integrasi Struktur Linear pada Sistem Antrian & Browser History",
+      "description": "Studi kasus memilih antara Circular Queue, Doubly Linked List, dan Stack pada aplikasi nyata.",
+      "content": "## Ringkasan Modul Akhir\n\nPemilihan struktur data linear menentukan performa aplikasi:\n- **Browser History (Back/Forward):** Doubly Linked List atau Dua Stack.\n- **Task Buffer / Printer Spooler:** Circular Queue berbasis array.\n- **Text Editor Undo/Redo:** Stack terikat kapasitas.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000242",
+      "section_id": "b2000000-0000-4000-8000-000000000024",
+      "course_id": "a1000000-0000-4000-8000-000000000002",
+      "type": "project",
+      "title": "Proyek Akhir: Simulator Manajemen Antrian Layanan & Undo-Redo",
+      "description": "Bangun modul simulator antrian loket (Circular Queue) dan riwayat aksi petugas (Stack) dengan laporan statistik.",
+      "content": "### Spesifikasi Proyek Akhir:\n1. Implementasikan Circular Queue berkapasitas tetap tanpa library array built-in.\n2. Tambahkan fitur riwayat aksi (Undo/Redo) menggunakan dua Stack.\n3. Sertakan skenario pengujian 20 operasi campuran.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 30,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000243",
+      "section_id": "b2000000-0000-4000-8000-000000000024",
+      "course_id": "a1000000-0000-4000-8000-000000000002",
+      "type": "assessment",
+      "title": "Evaluasi Akhir: Struktur Data Linear",
+      "description": "Ujian akhir untuk mengukur penguasaan Array, Linked List, Stack, dan Queue.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 25,
+      "due_days": 35,
+      "status": "published",
+      "position": 3
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000311",
+      "section_id": "b2000000-0000-4000-8000-000000000031",
+      "course_id": "a1000000-0000-4000-8000-000000000003",
+      "type": "material",
+      "title": "Binary Search pada Array Terurut & Binary Search on Answer",
+      "description": "Menguasai variasi Lower Bound, Upper Bound, dan pencarian pada Rotated Sorted Array.",
+      "content": "## Ringkasan Modul 1\n\n**Binary Search** memangkas ruang pencarian menjadi separuh tiap langkah sehingga berjalan dalam $O(\\log n)$.\n\n### Variasi Penting:\n- **Lower Bound:** Indeks pertama di mana `arr[i] >= target`.\n- **Upper Bound:** Indeks pertama di mana `arr[i] > target`.\n- **Binary Search on Answer:** Mencari nilai optimal ketika fungsi kelayakan bersifat monotonik.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000312",
+      "section_id": "b2000000-0000-4000-8000-000000000031",
+      "course_id": "a1000000-0000-4000-8000-000000000003",
+      "type": "activity",
+      "title": "Tugas 1: Implementasi Lower/Upper Bound & Rotated Array Search",
+      "description": "Tulis fungsi Binary Search tanpa bug integer overflow mid dan terapkan pada array terotasi.",
+      "content": "### Instruksi Tugas:\n1. Implementasikan `lowerBound` dan `upperBound` untuk menghitung frekuensi kemunculan target dalam $O(\\log n)$.\n2. Selesaikan pencarian elemen pada array terurut yang diputar (Rotated Sorted Array).",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 19,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000321",
+      "section_id": "b2000000-0000-4000-8000-000000000032",
+      "course_id": "a1000000-0000-4000-8000-000000000003",
+      "type": "material",
+      "title": "Anatomi Sorting Kuadratik, Konsep In-Place & Stability",
+      "description": "Memahami kapan Insertion Sort justru sangat efisien (data hampir terurut atau ukuran kecil).",
+      "content": "## Ringkasan Modul 2\n\n- **Bubble Sort:** Menukar elemen bersebelahan; $O(n^2)$.\n- **Selection Sort:** Memilih elemen terkecil di tiap iterasi; tidak stabil, minim penulisan memori.\n- **Insertion Sort:** Menyisipkan elemen ke bagian terurut; **stabil** dan berjalan dalam $O(n)$ ketika array hampir terurut (*nearly sorted*).",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000322",
+      "section_id": "b2000000-0000-4000-8000-000000000032",
+      "course_id": "a1000000-0000-4000-8000-000000000003",
+      "type": "assessment",
+      "title": "Kuis Modul 2: Evaluasi Searching & Sorting Dasar",
+      "description": "Uji pemahaman mengenai Binary Search serta sifat algoritma sorting O(n²).",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 15,
+      "due_days": 21,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000331",
+      "section_id": "b2000000-0000-4000-8000-000000000033",
+      "course_id": "a1000000-0000-4000-8000-000000000003",
+      "type": "material",
+      "title": "Mekanisme Partitioning Quick Sort & Penggabungan Merge Sort",
+      "description": "Analisis perbandingan kasus rata-rata vs terburuk serta peran Randomized Pivot.",
+      "content": "## Ringkasan Modul 3\n\n- **Merge Sort:** Membagi dua array lalu menggabungkan (*merge*). Selalu $O(n \\log n)$, stabil, namun butuh ruang ekstra $O(n)$.\n- **Quick Sort:** Memilih *pivot* dan mempartisi array (*Lomuto/Hoare*). Rata-rata $O(n \\log n)$ in-place, namun terburuk $O(n^2)$ jika pivot selalu ekstrem (dimitigasi dengan *randomized pivot*).",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000332",
+      "section_id": "b2000000-0000-4000-8000-000000000033",
+      "course_id": "a1000000-0000-4000-8000-000000000003",
+      "type": "activity",
+      "title": "Tugas 2: Implementasi Merge Sort & Counting Inversions",
+      "description": "Implementasikan Merge Sort dan modifikasi fase merge untuk menghitung jumlah inversi pada array.",
+      "content": "### Instruksi Tugas:\n1. Implementasikan Merge Sort secara bersih.\n2. Tambahkan penghitung jumlah pasangan `(i, j)` di mana `i < j` namun `arr[i] > arr[j]` dalam waktu $O(n \\log n)$.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 29,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000341",
+      "section_id": "b2000000-0000-4000-8000-000000000034",
+      "course_id": "a1000000-0000-4000-8000-000000000003",
+      "type": "material",
+      "title": "Menembus Batas O(n log n): Counting Sort, Radix Sort & Bucket Sort",
+      "description": "Memahami batas bawah sorting berbasis perbandingan Ω(n log n) dan kapan sorting linear dapat dipakai.",
+      "content": "## Ringkasan Modul Akhir\n\nAlgoritma berbasis perbandingan memiliki batas bawah teoretis $\\Omega(n \\log n)$.\n\nUntuk data berjenis bilangan bulat dalam rentang kecil $k$, **Counting Sort** dan **Radix Sort** bekerja tanpa membandingkan dua elemen secara langsung sehingga mencapai $O(n + k)$ atau $O(d(n + b))$.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000342",
+      "section_id": "b2000000-0000-4000-8000-000000000034",
+      "course_id": "a1000000-0000-4000-8000-000000000003",
+      "type": "project",
+      "title": "Proyek Akhir: Suite Benchmark 6 Algoritma Sorting pada Dataset Nyata",
+      "description": "Bandingkan performa Insertion, Merge, Quick, dan Radix Sort pada dataset acak, terurut, dan terbalik.",
+      "content": "### Spesifikasi Proyek Akhir:\n1. Implementasikan minimal 4 algoritma sorting berbeda.\n2. Uji pada 3 distribusi dataset (random, sorted, reverse-sorted) untuk n = 10.000.\n3. Buat tabel analisis waktu dan rekomendasi penggunaan.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 30,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000343",
+      "section_id": "b2000000-0000-4000-8000-000000000034",
+      "course_id": "a1000000-0000-4000-8000-000000000003",
+      "type": "assessment",
+      "title": "Evaluasi Akhir: Searching & Sorting",
+      "description": "Ujian akhir untuk menutup seluruh modul Pencarian & Pengurutan.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 25,
+      "due_days": 35,
+      "status": "published",
+      "position": 3
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000411",
+      "section_id": "b2000000-0000-4000-8000-000000000041",
+      "course_id": "a1000000-0000-4000-8000-000000000004",
+      "type": "material",
+      "title": "Base Case, Recursive Case, Tail Recursion & Pohon Panggilan",
+      "description": "Memvisualisasikan alur tumpukan eksekusi fungsi rekursif dan menghindari Stack Overflow.",
+      "content": "## Ringkasan Modul 1\n\nSetiap fungsi rekursif wajib memiliki:\n1. **Base Case:** Kondisi berhenti yang tidak memanggil dirinya lagi.\n2. **Recursive Case:** Pemanggilan diri sendiri menuju *base case*.\n\nMenggambar *Recursion Tree* membantu memahami jumlah total panggilan dan kedalaman memori stack.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000412",
+      "section_id": "b2000000-0000-4000-8000-000000000041",
+      "course_id": "a1000000-0000-4000-8000-000000000004",
+      "type": "activity",
+      "title": "Tugas 1: Latihan Rekursi Dasar & Tower of Hanoi",
+      "description": "Implementasikan solusi rekursif untuk Tower of Hanoi dan pembalikan string tanpa perulangan eksplisit.",
+      "content": "### Instruksi Tugas:\n1. Buat fungsi `hanoi(n, from, to, aux)` yang mencetak langkah pemindahan cakram.\n2. Hitung dan verifikasi bahwa jumlah langkah untuk $n$ cakram adalah $2^n - 1$.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 19,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000421",
+      "section_id": "b2000000-0000-4000-8000-000000000042",
+      "course_id": "a1000000-0000-4000-8000-000000000004",
+      "type": "material",
+      "title": "Template Choose-Explore-Unchoose dalam Eksplorasi Ruang Solusi",
+      "description": "Membangkitkan seluruh himpunan bagian (Power Set), permutasi unik, dan kombinasi berjumlah target.",
+      "content": "## Ringkasan Modul 2\n\nBacktracking adalah teknik pencarian sistematis yang membangun kandidat solusi secara bertahap dan langsung membatalkan (*backtrack*) jalur yang tidak memenuhi syarat.\n\n### Pola Inti:\n1. **Choose:** Pilih satu kandidat keputusan.\n2. **Explore:** Rekursi ke langkah berikutnya.\n3. **Unchoose:** Kembalikan state seperti semula sebelum mencoba cabang lain.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000422",
+      "section_id": "b2000000-0000-4000-8000-000000000042",
+      "course_id": "a1000000-0000-4000-8000-000000000004",
+      "type": "assessment",
+      "title": "Kuis Modul 2: Pola Rekursi & Backtracking",
+      "description": "Uji pemahaman mengenai pohon keputusan, permutasi, dan subset.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 15,
+      "due_days": 21,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000431",
+      "section_id": "b2000000-0000-4000-8000-000000000043",
+      "course_id": "a1000000-0000-4000-8000-000000000004",
+      "type": "material",
+      "title": "Teknik Pruning (Pemangkasan Cabang) untuk Mempercepat Backtracking",
+      "description": "Menggunakan set/array boolean untuk memeriksa validitas baris, kolom, dan diagonal dalam O(1).",
+      "content": "## Ringkasan Modul 3\n\nTanpa pemangkasan (*pruning*), pencarian kombinatorial mudah meledak.\n\nPada **N-Queens**, kita menempatkan ratu baris demi baris dan langsung menolak posisi yang bentrok secara kolom maupun diagonal (`row - col` dan `row + col`). Validasi $O(1)$ memangkas jutaan cabang invalid sejak dini.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000432",
+      "section_id": "b2000000-0000-4000-8000-000000000043",
+      "course_id": "a1000000-0000-4000-8000-000000000004",
+      "type": "activity",
+      "title": "Tugas 2: Implementasi N-Queens & Word Search Grid",
+      "description": "Selesaikan masalah N-Queens untuk N=4 hingga N=8 serta pencarian kata dalam grid 2D.",
+      "content": "### Instruksi Tugas:\n1. Implementasikan solver N-Queens yang mengembalikan seluruh konfigurasi papan valid.\n2. Buat fungsi `exist(board, word)` untuk mencari kata pada matriks karakter 2D.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 29,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000441",
+      "section_id": "b2000000-0000-4000-8000-000000000044",
+      "course_id": "a1000000-0000-4000-8000-000000000004",
+      "type": "material",
+      "title": "Pencarian Jalur pada Labirin & Optimasi Constraint Propagation",
+      "description": "Menerapkan backtracking untuk mencari semua rute valid dari titik awal ke tujuan serta menandai sel terlewati.",
+      "content": "## Ringkasan Modul Akhir\n\nBacktracking sangat kuat untuk persoalan *Constraint Satisfaction Problems* (CSP) seperti penjadwalan, pewarnaan graf, teka-teki logika, dan eksplorasi labirin dengan rintangan.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000442",
+      "section_id": "b2000000-0000-4000-8000-000000000044",
+      "course_id": "a1000000-0000-4000-8000-000000000004",
+      "type": "project",
+      "title": "Proyek Akhir: Interactive Sudoku & Maze Pathfinding Solver",
+      "description": "Bangun program solver Sudoku 9x9 atau pencari rute labirin lengkap dengan pelacakan jumlah langkah backtrack.",
+      "content": "### Spesifikasi Proyek Akhir:\n1. Implementasikan solver Sudoku 9x9 dengan pruning baris, kolom, dan kotak 3x3.\n2. Tampilkan jumlah langkah rekursif sebelum vs sesudah optimasi urutan sel.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 30,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000443",
+      "section_id": "b2000000-0000-4000-8000-000000000044",
+      "course_id": "a1000000-0000-4000-8000-000000000004",
+      "type": "assessment",
+      "title": "Evaluasi Akhir: Rekursi & Backtracking",
+      "description": "Ujian akhir untuk menutup mata kuliah Rekursi & Backtracking.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 25,
+      "due_days": 35,
+      "status": "published",
+      "position": 3
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000511",
+      "section_id": "b2000000-0000-4000-8000-000000000051",
+      "course_id": "a1000000-0000-4000-8000-000000000005",
+      "type": "material",
+      "title": "Pre-Order, In-Order, Post-Order & Level-Order Traversal",
+      "description": "Memahami terminologi root, leaf, height, depth, dan penelusuran pohon secara rekursif maupun iteratif.",
+      "content": "## Ringkasan Modul 1\n\nPohon (*Tree*) adalah graf asiklik terhubung berakar.\n\n### Empat Traversal Utama:\n- **Pre-Order (Root-Left-Right):** Cocok untuk serialisasi struktur pohon.\n- **In-Order (Left-Root-Right):** Menghasilkan urutan terurut menaik pada BST.\n- **Post-Order (Left-Right-Root):** Cocok untuk menghapus pohon atau menghitung ukuran direktori.\n- **Level-Order (BFS dengan Queue):** Menelusuri pohon lapis demi lapis.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000512",
+      "section_id": "b2000000-0000-4000-8000-000000000051",
+      "course_id": "a1000000-0000-4000-8000-000000000005",
+      "type": "activity",
+      "title": "Tugas 1: Implementasi Tinggi Pohon & Level-Order Traversal",
+      "description": "Implementasikan fungsi menghitung kedalaman maksimum, diameter pohon, dan pencetakan per level.",
+      "content": "### Instruksi Tugas:\n1. Buat struktur `TreeNode`.\n2. Implementasikan `maxDepth(root)` dan `levelOrder(root)` yang mengembalikan array 2D tiap level.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 19,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000521",
+      "section_id": "b2000000-0000-4000-8000-000000000052",
+      "course_id": "a1000000-0000-4000-8000-000000000005",
+      "type": "material",
+      "title": "Operasi Pencarian, Penyisipan, Penghapusan & Rotasi Penyeimbang",
+      "description": "Menjaga tinggi pohon tetap O(log n) melalui operasi Left/Right Rotation.",
+      "content": "## Ringkasan Modul 2\n\nPada BST, operasi `search`, `insert`, dan `delete` berjalan dalam $O(h)$ di mana $h$ adalah tinggi pohon.\n\nJika data masuk secara terurut, $h = n$ (degenerate tree). **AVL Tree** mencegah hal ini dengan menjaga *balance factor* $\\in \\{-1, 0, 1\\}$ melalui rotasi LL, RR, LR, dan RL sehingga $h = O(\\log n)$ selalu terjamin.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000522",
+      "section_id": "b2000000-0000-4000-8000-000000000052",
+      "course_id": "a1000000-0000-4000-8000-000000000005",
+      "type": "assessment",
+      "title": "Kuis Modul 2: Pohon Biner & BST",
+      "description": "Uji pemahaman traversal pohon serta properti Binary Search Tree.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 15,
+      "due_days": 21,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000531",
+      "section_id": "b2000000-0000-4000-8000-000000000053",
+      "course_id": "a1000000-0000-4000-8000-000000000005",
+      "type": "material",
+      "title": "Representasi Array Complete Binary Tree, Sift-Up & Sift-Down",
+      "description": "Membangun Min-Heap dan Max-Heap dalam array serta memahami Heapify O(n).",
+      "content": "## Ringkasan Modul 3\n\nBinary Heap adalah *Complete Binary Tree* yang disimpan dalam array:\n- Parent indeks `i`: `(i - 1) / 2`\n- Anak kiri: `2i + 1`, anak kanan: `2i + 2`\n\n**Priority Queue** berbasis Min-Heap memungkinkan pengambilan elemen prioritas tertinggi dalam $O(1)$, serta `insert` dan `extractMin` dalam $O(\\log n)$.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000532",
+      "section_id": "b2000000-0000-4000-8000-000000000053",
+      "course_id": "a1000000-0000-4000-8000-000000000005",
+      "type": "activity",
+      "title": "Tugas 2: Implementasi MinHeap & Masalah K-Largest Elements",
+      "description": "Bangun class MinHeap dari nol dan gunakan untuk menemukan K elemen terbesar dari aliran data.",
+      "content": "### Instruksi Tugas:\n1. Implementasikan `insert`, `extractMin`, `siftUp`, dan `siftDown`.\n2. Selesaikan masalah *Top K Frequent Elements* atau *K-th Largest Element*.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 29,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000541",
+      "section_id": "b2000000-0000-4000-8000-000000000054",
+      "course_id": "a1000000-0000-4000-8000-000000000005",
+      "type": "material",
+      "title": "Aplikasi Priority Queue: Task Scheduler, Merge K Sorted Lists & Heap Sort",
+      "description": "Menyatukan konsep Tree dan Heap untuk membangun sistem antrian prioritas.",
+      "content": "## Ringkasan Modul Akhir\n\nPriority Queue menjadi tulang punggung penjadwal sistem operasi, algoritma Dijkstra, Huffman Coding, dan penggabungan K daftar terurut (*Merge K Sorted Lists*) dalam $O(N \\log K)$.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000542",
+      "section_id": "b2000000-0000-4000-8000-000000000054",
+      "course_id": "a1000000-0000-4000-8000-000000000005",
+      "type": "project",
+      "title": "Proyek Akhir: Sistem Penjadwal Antrian Prioritas & Median Stream",
+      "description": "Bangun aplikasi scheduler tugas berbasis prioritas dan pelacak median dinamis menggunakan dua Heap (Min-Heap + Max-Heap).",
+      "content": "### Spesifikasi Proyek Akhir:\n1. Implementasikan `MedianFinder` dengan kompleksitas `addNum` $O(\\log n)$ dan `findMedian` $O(1)$.\n2. Buat simulasi penjadwalan proses CPU berbasis prioritas dengan aging sederhana.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 30,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000543",
+      "section_id": "b2000000-0000-4000-8000-000000000054",
+      "course_id": "a1000000-0000-4000-8000-000000000005",
+      "type": "assessment",
+      "title": "Evaluasi Akhir: Pohon Biner, Heap & Priority Queue",
+      "description": "Ujian akhir untuk seluruh materi Tree, BST, dan Heap.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 25,
+      "due_days": 35,
+      "status": "published",
+      "position": 3
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000611",
+      "section_id": "b2000000-0000-4000-8000-000000000061",
+      "course_id": "a1000000-0000-4000-8000-000000000006",
+      "type": "material",
+      "title": "Memetakan Kunci ke Indeks Bucket & Polynomial Rolling Hash",
+      "description": "Memahami sifat fungsi hash yang baik (deterministik, cepat, distribusi merata) untuk string dan integer.",
+      "content": "## Ringkasan Modul 1\n\nHash Table memungkinkan operasi lookup, insert, dan delete rata-rata dalam $O(1)$.\n\n### Prinsip Fungsi Hash:\n1. **Deterministik:** Kunci yang sama selalu menghasilkan nilai hash yang sama.\n2. **Uniformity:** Menyebar kunci secara merata ke seluruh $M$ bucket untuk meminimalkan *collision*.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000612",
+      "section_id": "b2000000-0000-4000-8000-000000000061",
+      "course_id": "a1000000-0000-4000-8000-000000000006",
+      "type": "activity",
+      "title": "Tugas 1: Implementasi Fungsi Hash String & Deteksi Anagram",
+      "description": "Buat fungsi hash polinomial untuk string dan kelompokkan daftar kata menjadi grup anagram.",
+      "content": "### Instruksi Tugas:\n1. Tulis fungsi hash polinomial dengan basis prima (misal 31 atau 53) dan modulo bilangan prima.\n2. Uji distribusi hash terhadap 100 kata unik dan selesaikan masalah *Group Anagrams*.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 19,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000621",
+      "section_id": "b2000000-0000-4000-8000-000000000062",
+      "course_id": "a1000000-0000-4000-8000-000000000006",
+      "type": "material",
+      "title": "Separate Chaining, Linear Probing, Quadratic Probing & Double Hashing",
+      "description": "Menganalisis apa yang terjadi ketika dua kunci berbeda memetakan ke indeks bucket yang sama.",
+      "content": "## Ringkasan Modul 2\n\nMenurut *Pigeonhole Principle*, kolisi tidak dapat dihindari sepenuhnya.\n\n- **Separate Chaining:** Setiap bucket menyimpan Linked List atau tree berisi pasangan key-value.\n- **Open Addressing (Linear/Quadratic Probing):** Mencari slot kosong berikutnya langsung di dalam tabel array (hemat pointer, sensitif terhadap *clustering*).",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000622",
+      "section_id": "b2000000-0000-4000-8000-000000000062",
+      "course_id": "a1000000-0000-4000-8000-000000000006",
+      "type": "assessment",
+      "title": "Kuis Modul 2: Hashing & Resolusi Kolisi",
+      "description": "Uji pemahaman mengenai fungsi hash dan strategi penanganan tabrakan kunci.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 15,
+      "due_days": 21,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000631",
+      "section_id": "b2000000-0000-4000-8000-000000000063",
+      "course_id": "a1000000-0000-4000-8000-000000000006",
+      "type": "material",
+      "title": "Dynamic Resizing Hash Table & Desain LRU Cache O(1)",
+      "description": "Menggabungkan Hash Map + Doubly Linked List untuk membuat cache berkapasitas tetap.",
+      "content": "## Ringkasan Modul 3\n\n**Load Factor** $\\alpha = n / M$. Ketika $\\alpha$ melewati ambang batas (misal $0.75$), tabel melakukan **Rehashing** (memperbesar ukuran bucket $\\approx 2\\times$ dan memetakan ulang semua kunci).\n\n**LRU Cache** memadukan Hash Map (lookup $O(1)$) dan Doubly Linked List (memindahkan node terpakai ke depan & membuang elemen terlama di ekor dalam $O(1)$).",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000632",
+      "section_id": "b2000000-0000-4000-8000-000000000063",
+      "course_id": "a1000000-0000-4000-8000-000000000006",
+      "type": "activity",
+      "title": "Tugas 2: Implementasi HashMap Custom & LRU Cache",
+      "description": "Bangun struktur data LRUCache(capacity) dengan metode get(key) dan put(key, value) dalam O(1).",
+      "content": "### Instruksi Tugas:\n1. Implementasikan `LRUCache` menggunakan Map dan Doubly Linked List buatan sendiri.\n2. Verifikasi bahwa operasi `get` dan `put` selalu berjalan dalam waktu konstan $O(1)$.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 29,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000641",
+      "section_id": "b2000000-0000-4000-8000-000000000064",
+      "course_id": "a1000000-0000-4000-8000-000000000006",
+      "type": "material",
+      "title": "Pengenalan Bloom Filter, Count-Min Sketch & Consistent Hashing",
+      "description": "Menjelajahi struktur data probabilistik berkecepatan tinggi untuk sistem terdistribusi modern.",
+      "content": "## Ringkasan Modul Akhir\n\nDi skala jutaan data:\n- **Bloom Filter** mengecek keanggotaan dengan memori super kecil (tanpa *false negative*, bisa memiliki *false positive* kecil).\n- **Consistent Hashing** meminimalkan perpindahan kunci saat node server bertambah atau berkurang.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000642",
+      "section_id": "b2000000-0000-4000-8000-000000000064",
+      "course_id": "a1000000-0000-4000-8000-000000000006",
+      "type": "project",
+      "title": "Proyek Akhir: Mini In-Memory Key-Value Store dengan TTL & Bloom Filter",
+      "description": "Bangun engine Key-Value Store berbasis Hash Table dengan fitur rehashing otomatis, eviksi LRU, dan filter pengecekan kunci.",
+      "content": "### Spesifikasi Proyek Akhir:\n1. Implementasikan Hash Table dengan Separate Chaining dan auto-rehash saat Load Factor > 0.75.\n2. Tambahkan Bloom Filter sederhana untuk pre-check keberadaan kunci.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 30,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000643",
+      "section_id": "b2000000-0000-4000-8000-000000000064",
+      "course_id": "a1000000-0000-4000-8000-000000000006",
+      "type": "assessment",
+      "title": "Evaluasi Akhir: Hashing & Hash Table",
+      "description": "Ujian komprehensif untuk menyelesaikan mata kuliah Hashing.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 25,
+      "due_days": 35,
+      "status": "published",
+      "position": 3
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000711",
+      "section_id": "b2000000-0000-4000-8000-000000000071",
+      "course_id": "a1000000-0000-4000-8000-000000000007",
+      "type": "material",
+      "title": "Graf Berarah vs Tak Berarah, Berbobot & Adjacency List vs Matrix",
+      "description": "Memilih representasi graf paling efisien berdasarkan kepadatan sisi (sparse vs dense graph).",
+      "content": "## Ringkasan Modul 1\n\nGraf $G = (V, E)$ terdiri atas himpunan simpul (*Vertices*) dan sisi (*Edges*).\n\n- **Adjacency Matrix:** Ruang $O(V^2)$, cek keberadaan sisi dalam $O(1)$. Cocok untuk *dense graph*.\n- **Adjacency List:** Ruang $O(V + E)$, iterasi tetangga lebih cepat. Ideal untuk sebagian besar graf dunia nyata (*sparse graph*).",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000712",
+      "section_id": "b2000000-0000-4000-8000-000000000071",
+      "course_id": "a1000000-0000-4000-8000-000000000007",
+      "type": "activity",
+      "title": "Tugas 1: Membangun Kelas Graph & Konversi Representasi",
+      "description": "Implementasikan kelas Graph menggunakan Adjacency List serta konverter dari daftar sisi (Edge List).",
+      "content": "### Instruksi Tugas:\n1. Buat class Graph yang mendukung graf berarah maupun tak berarah.\n2. Hitung derajat (*in-degree* dan *out-degree*) setiap simpul.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 19,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000721",
+      "section_id": "b2000000-0000-4000-8000-000000000072",
+      "course_id": "a1000000-0000-4000-8000-000000000007",
+      "type": "material",
+      "title": "Menjelajahi Komponen Terhubung, Grid 2D & Topological Sort",
+      "description": "Menggunakan BFS untuk jarak terpendek tanpa bobot dan DFS untuk deteksi siklus serta pengurutan dependensi.",
+      "content": "## Ringkasan Modul 2\n\n- **BFS (dengan Queue):** Mengunjungi simpul berdasarkan jarak hop terdekat; menemukan jalur terpendek pada graf tanpa bobot dalam $O(V + E)$.\n- **DFS (Rekursif / Stack):** Menelusuri sedalam mungkin sebelum mundur; efektif untuk *Connected Components*, deteksi siklus, dan *Topological Sort* pada DAG (Directed Acyclic Graph).",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000722",
+      "section_id": "b2000000-0000-4000-8000-000000000072",
+      "course_id": "a1000000-0000-4000-8000-000000000007",
+      "type": "assessment",
+      "title": "Kuis Modul 2: Traversal Graf BFS & DFS",
+      "description": "Uji pemahaman mengenai kompleksitas dan penerapan BFS/DFS pada graf.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 15,
+      "due_days": 21,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000731",
+      "section_id": "b2000000-0000-4000-8000-000000000073",
+      "course_id": "a1000000-0000-4000-8000-000000000007",
+      "type": "material",
+      "title": "Relaksasi Sisi, Priority Queue pada Dijkstra & Penanganan Bobot Negatif",
+      "description": "Memahami kapan menggunakan Dijkstra O((V+E) log V) dan kapan harus memakai Bellman-Ford.",
+      "content": "## Ringkasan Modul 3\n\n**Algoritma Dijkstra** menggunakan *Min-Priority Queue* untuk memilih simpul dengan jarak sementara terkecil dan melakukan relaksasi sisi tetangga. Syarat mutlak Dijkstra: **tidak ada bobot sisi negatif**.\n\nJika terdapat bobot sisi negatif atau perlu mendeteksi *negative weight cycle*, gunakan **Bellman-Ford** dalam $O(V \\cdot E)$.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000732",
+      "section_id": "b2000000-0000-4000-8000-000000000073",
+      "course_id": "a1000000-0000-4000-8000-000000000007",
+      "type": "activity",
+      "title": "Tugas 2: Implementasi Dijkstra & Jalur Terpendek Peta Grid",
+      "description": "Implementasikan algoritma Dijkstra yang tidak hanya mengembalikan total jarak, tetapi juga rekonstruksi rute simpulnya.",
+      "content": "### Instruksi Tugas:\n1. Implementasikan Dijkstra menggunakan Priority Queue.\n2. Simpan array `parent[]` untuk merekonstruksi daftar kota dari simpul asal ke tujuan.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 29,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000741",
+      "section_id": "b2000000-0000-4000-8000-000000000074",
+      "course_id": "a1000000-0000-4000-8000-000000000007",
+      "type": "material",
+      "title": "Pengenalan A* Search & Floyd-Warshall (All-Pairs Shortest Path)",
+      "description": "Mengetahui perbandingan Single-Source vs All-Pairs Shortest Path dan heuristik pada pemetaan.",
+      "content": "## Ringkasan Modul Akhir\n\n- **Single-Source:** Dijkstra & Bellman-Ford.\n- **All-Pairs Shortest Path:** Floyd-Warshall dalam $O(V^3)$.\n- **Heuristik (A*):** Mempercepat pencarian rute peta dengan fungsi estimasi jarak Manhattan/Euclidean.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000742",
+      "section_id": "b2000000-0000-4000-8000-000000000074",
+      "course_id": "a1000000-0000-4000-8000-000000000007",
+      "type": "project",
+      "title": "Proyek Akhir: Sistem Navigasi Rute Transportasi Berbasis Graf",
+      "description": "Bangun simulator jaringan stasiun/halte dengan fitur pencarian rute transit minimum (BFS) dan waktu tempuh tercepat (Dijkstra).",
+      "content": "### Spesifikasi Proyek Akhir:\n1. Definisikan minimal 10 simpul stasiun beserta waktu tempuh antarsimpul.\n2. Sediakan 2 mode pencarian: Minimum Transit (BFS) dan Waktu Tercepat (Dijkstra).",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 30,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000743",
+      "section_id": "b2000000-0000-4000-8000-000000000074",
+      "course_id": "a1000000-0000-4000-8000-000000000007",
+      "type": "assessment",
+      "title": "Evaluasi Akhir: Algoritma Graf Dasar",
+      "description": "Ujian penutup untuk mata kuliah Algoritma Graf Dasar.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 25,
+      "due_days": 35,
+      "status": "published",
+      "position": 3
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000811",
+      "section_id": "b2000000-0000-4000-8000-000000000081",
+      "course_id": "a1000000-0000-4000-8000-000000000008",
+      "type": "material",
+      "title": "Membagi Masalah: Binary Exponentiation, Closest Pair & Karatsuba",
+      "description": "Memahami pola Divide, Conquer, and Combine pada perhitungan eksponen cepat dan geometri.",
+      "content": "## Ringkasan Modul 1\n\n**Divide & Conquer** memecah masalah menjadi submasalah independen yang lebih kecil:\n1. **Divide:** Pecah masalah.\n2. **Conquer:** Selesaikan submasalah secara rekursif.\n3. **Combine:** Gabungkan hasil submasalah.\n\nContoh klasik: menghitung $a^b \\bmod m$ dengan **Binary Exponentiation** dalam $O(\\log b)$.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000812",
+      "section_id": "b2000000-0000-4000-8000-000000000081",
+      "course_id": "a1000000-0000-4000-8000-000000000008",
+      "type": "activity",
+      "title": "Tugas 1: Implementasi Modular Binary Exponentiation & Maximum Subarray",
+      "description": "Implementasikan pemangkatan cepat O(log n) serta algoritma Maximum Subarray Sum berbasis Divide & Conquer.",
+      "content": "### Instruksi Tugas:\n1. Buat fungsi `modPow(base, exp, mod)` dalam $O(\\log \\text{exp})$.\n2. Implementasikan pencarian jumlah subarray maksimum dengan Divide & Conquer $O(n \\log n)$.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 19,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000821",
+      "section_id": "b2000000-0000-4000-8000-000000000082",
+      "course_id": "a1000000-0000-4000-8000-000000000008",
+      "type": "material",
+      "title": "Kapan Pilihan Lokal Menghasilkan Solusi Optimal Global?",
+      "description": "Membahas Activity Selection Problem, Fractional Knapsack, dan kompresi data Huffman.",
+      "content": "## Ringkasan Modul 2\n\nAlgoritma **Greedy** selalu memilih opsi terbaik pada langkah saat ini tanpa meninjau ulang.\n\nAgar Greedy valid, masalah harus memenuhi:\n- **Greedy Choice Property**\n- **Optimal Substructure**\n\nContoh: Pada *Activity Selection*, mengurutkan aktivitas berdasarkan **waktu selesai paling awal** (*earliest finish time*) selalu optimal.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000822",
+      "section_id": "b2000000-0000-4000-8000-000000000082",
+      "course_id": "a1000000-0000-4000-8000-000000000008",
+      "type": "assessment",
+      "title": "Kuis Modul 2: Divide & Conquer dan Greedy",
+      "description": "Uji pemahaman mengenai syarat validitas Greedy dan Binary Exponentiation.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 15,
+      "due_days": 21,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000831",
+      "section_id": "b2000000-0000-4000-8000-000000000083",
+      "course_id": "a1000000-0000-4000-8000-000000000008",
+      "type": "material",
+      "title": "Union-Find (Path Compression + Union by Rank), Kruskal & Prim",
+      "description": "Menghubungkan seluruh simpul graf berbobot dengan total biaya minimum tanpa membentuk siklus.",
+      "content": "## Ringkasan Modul 3\n\n**Minimum Spanning Tree (MST)** menghubungkan $V$ simpul menggunakan tepat $V - 1$ sisi dengan total bobot minimum.\n\n- **Kruskal:** Mengurutkan semua sisi dari bobot terkecil lalu menggabungkan komponen dengan **Disjoint Set Union (DSU)** ($O(E \\log E)$).\n- **Prim:** Menumbuhkan MST dari satu simpul awal menggunakan Min-Heap.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000832",
+      "section_id": "b2000000-0000-4000-8000-000000000083",
+      "course_id": "a1000000-0000-4000-8000-000000000008",
+      "type": "activity",
+      "title": "Tugas 2: Implementasi Union-Find (DSU) & Algoritma Kruskal",
+      "description": "Bangun struktur Disjoint Set dengan Path Compression + Union by Rank dan terapkan untuk mencari MST.",
+      "content": "### Instruksi Tugas:\n1. Implementasikan `find(x)` dengan Path Compression dan `union(a, b)` dengan Rank.\n2. Implementasikan algoritma Kruskal untuk menghitung total biaya MST.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 29,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000841",
+      "section_id": "b2000000-0000-4000-8000-000000000084",
+      "course_id": "a1000000-0000-4000-8000-000000000008",
+      "type": "material",
+      "title": "Perbandingan Kruskal vs Prim & Batasan Greedy pada 0/1 Knapsack",
+      "description": "Memahami kasus di mana Greedy gagal (seperti 0/1 Knapsack) sehingga memerlukan Dynamic Programming.",
+      "content": "## Ringkasan Modul Akhir\n\nTidak semua masalah optimasi dapat diselesaikan oleh Greedy. Contoh klasik: **Fractional Knapsack** dapat diselesaikan secara optimal oleh Greedy, sedangkan **0/1 Knapsack** membutuhkan Dynamic Programming.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000842",
+      "section_id": "b2000000-0000-4000-8000-000000000084",
+      "course_id": "a1000000-0000-4000-8000-000000000008",
+      "type": "project",
+      "title": "Proyek Akhir: Perencana Kabel Jaringan Antar-Gedung (MST Optimizer)",
+      "description": "Bangun program yang menerima peta biaya penarikan kabel antargedung dan menghasilkan rancangan koneksi paling hemat menggunakan Kruskal.",
+      "content": "### Spesifikasi Proyek Akhir:\n1. Baca daftar koneksi antargedung beserta biayanya.\n2. Hitung MST, tampilkan daftar kabel terpilih, total penghematan biaya, dan tangani graf tidak terhubung.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 30,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000843",
+      "section_id": "b2000000-0000-4000-8000-000000000084",
+      "course_id": "a1000000-0000-4000-8000-000000000008",
+      "type": "assessment",
+      "title": "Evaluasi Akhir: Greedy, Divide & Conquer & MST",
+      "description": "Ujian akhir untuk menuntaskan modul Greedy & MST.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 25,
+      "due_days": 35,
+      "status": "published",
+      "position": 3
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000911",
+      "section_id": "b2000000-0000-4000-8000-000000000091",
+      "course_id": "a1000000-0000-4000-8000-000000000009",
+      "type": "material",
+      "title": "Dua Syarat DP: Optimal Substructure & Overlapping Subproblems",
+      "description": "Mengubah rekursi eksponensial O(2^n) menjadi linear O(n) dengan menyimpan hasil submasalah.",
+      "content": "## Ringkasan Modul 1\n\nDynamic Programming (DP) menyimpan hasil submasalah agar tidak dihitung berulang kali.\n\n- **Top-Down (Memoization):** Rekursi + tabel cache (`memo`). Mudah ditulis sesuai definisi matematis.\n- **Bottom-Up (Tabulation):** Iterasi mengisi array `dp` dari kasus dasar ke target. Bebas overhead call stack.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000912",
+      "section_id": "b2000000-0000-4000-8000-000000000091",
+      "course_id": "a1000000-0000-4000-8000-000000000009",
+      "type": "activity",
+      "title": "Tugas 1: Climbing Stairs & House Robber dalam Memoization & Tabulation",
+      "description": "Selesaikan dua masalah DP 1D klasik dengan pendekatan Top-Down serta Bottom-Up teroptimasi O(1) space.",
+      "content": "### Instruksi Tugas:\n1. Tulis solusi rekursif dengan memoization untuk `House Robber`.\n2. Ubah menjadi iteratif Bottom-Up dengan dua variabel agar memori menjadi $O(1)$.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 19,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000921",
+      "section_id": "b2000000-0000-4000-8000-000000000092",
+      "course_id": "a1000000-0000-4000-8000-000000000009",
+      "type": "material",
+      "title": "Merumuskan State, Transisi & Base Case pada Matriks DP 2D",
+      "description": "Belajar teknik sistematis mendefinisikan `dp[i]` dan `dp[i][j]` untuk masalah jalur grid dan koin.",
+      "content": "## Ringkasan Modul 2\n\nKunci menguasai DP ada pada tiga langkah:\n1. **Definisi State:** Apa arti nilai `dp[i][j]`?\n2. **Persamaan Transisi:** Bagaimana `dp[i][j]` dihitung dari state sebelumnya?\n3. **Base Case:** Nilai awal pada kondisi batas (`i=0` atau `j=0`).\n\nContoh: `Coin Change` mencari jumlah koin minimum dengan `dp[x] = min(dp[x], 1 + dp[x - coin])`.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000922",
+      "section_id": "b2000000-0000-4000-8000-000000000092",
+      "course_id": "a1000000-0000-4000-8000-000000000009",
+      "type": "assessment",
+      "title": "Kuis Modul 2: Konsep Dasar Dynamic Programming",
+      "description": "Uji pemahaman mengenai Memoization, Tabulation, dan transisi state.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 15,
+      "due_days": 21,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000931",
+      "section_id": "b2000000-0000-4000-8000-000000000093",
+      "course_id": "a1000000-0000-4000-8000-000000000009",
+      "type": "material",
+      "title": "0/1 Knapsack, Unbounded Knapsack, LCS & Edit Distance",
+      "description": "Menyelesaikan pola DP dua dimensi paling sering muncul serta teknik kompresi ruang ke array 1D.",
+      "content": "## Ringkasan Modul 3\n\n- **0/1 Knapsack:** Setiap barang dipilih 0 atau 1 kali (`dp[i][w] = max(dp[i-1][w], val[i] + dp[i-1][w - wt[i]])`). Dapat dikompres menjadi array 1D dengan iterasi kapasitas **mundur**.\n- **LCS & Edit Distance:** Membandingkan dua string per karakter `s1[i]` dan `s2[j]` dalam $O(n \\cdot m)$.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000932",
+      "section_id": "b2000000-0000-4000-8000-000000000093",
+      "course_id": "a1000000-0000-4000-8000-000000000009",
+      "type": "activity",
+      "title": "Tugas 2: Implementasi 0/1 Knapsack & Edit Distance (Levenshtein)",
+      "description": "Implementasikan 0/1 Knapsack dengan rekonstruksi daftar barang terpilih dan jarak edit dua string.",
+      "content": "### Instruksi Tugas:\n1. Implementasikan 0/1 Knapsack dan cetak item apa saja yang masuk ke dalam tas.\n2. Hitung Levenshtein Edit Distance antara dua kata.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 29,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000941",
+      "section_id": "b2000000-0000-4000-8000-000000000094",
+      "course_id": "a1000000-0000-4000-8000-000000000009",
+      "type": "material",
+      "title": "Space Optimization pada DP 2D & Pola DP pada Pohon/DAG",
+      "description": "Meringkas teknik optimasi ruang O(N*W) ke O(W) dan studi kasus pengambilan keputusan optimal.",
+      "content": "## Ringkasan Modul Akhir\n\nBanyak tabel DP 2D `dp[i][j]` hanya bergantung pada baris sebelumnya `dp[i-1]`. Dengan teknik **Rolling Array**, kebutuhan memori dapat dipangkas drastis dari $O(N \\cdot M)$ menjadi $O(M)$.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000942",
+      "section_id": "b2000000-0000-4000-8000-000000000094",
+      "course_id": "a1000000-0000-4000-8000-000000000009",
+      "type": "project",
+      "title": "Proyek Akhir: Sistem Rekomendasi Portofolio Proyek dengan Anggaran Terbatas",
+      "description": "Bangun sistem perencana pemilihan proyek bernilai manfaat maksimal di bawah batas anggaran (variasi 0/1 Knapsack) dengan optimasi memori.",
+      "content": "### Spesifikasi Proyek Akhir:\n1. Input daftar proyek (nama, biaya, estimasi dampak) dan batas anggaran total.\n2. Hitung kombinasi proyek optimal menggunakan DP 2D (rekonstruksi item) dan bandingkan dengan versi Rolling Array 1D.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 30,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000000943",
+      "section_id": "b2000000-0000-4000-8000-000000000094",
+      "course_id": "a1000000-0000-4000-8000-000000000009",
+      "type": "assessment",
+      "title": "Evaluasi Akhir: Pemrograman Dinamis",
+      "description": "Ujian akhir komprehensif untuk seluruh materi Dynamic Programming.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 25,
+      "due_days": 35,
+      "status": "published",
+      "position": 3
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000001011",
+      "section_id": "b2000000-0000-4000-8000-000000000101",
+      "course_id": "a1000000-0000-4000-8000-000000000010",
+      "type": "material",
+      "title": "Mengapa Pencocokan Naive O(N*M) Lambat & Cara Kerja Array LPS (KMP)",
+      "description": "Memanfaatkan Longest Proper Prefix which is also Suffix untuk mencocokkan string dalam O(N + M).",
+      "content": "## Ringkasan Modul 1\n\nPencocokan pola naive dapat memakan waktu $O(N \\cdot M)$ ketika banyak kecocokan parsial berulang.\n\n**Knuth-Morris-Pratt (KMP)** membangun array **LPS** (*Longest Prefix Suffix*) berukuran $M$ sehingga pointer teks utama $i$ **tidak pernah mundur**, menjamin kompleksitas waktu linear $O(N + M)$.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000001012",
+      "section_id": "b2000000-0000-4000-8000-000000000101",
+      "course_id": "a1000000-0000-4000-8000-000000000010",
+      "type": "activity",
+      "title": "Tugas 1: Implementasi Pembangunan Tabel LPS & Pencarian KMP",
+      "description": "Implementasikan `buildLPS(pattern)` dan `kmpSearch(text, pattern)` untuk menemukan semua indeks kemunculan pola.",
+      "content": "### Instruksi Tugas:\n1. Tulis fungsi `buildLPS(pattern)` dan uji pada pola berulang seperti `'ABABCABAB'`.\n2. Kembalikan seluruh indeks awal di mana pola ditemukan dalam teks panjang.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 19,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000001021",
+      "section_id": "b2000000-0000-4000-8000-000000000102",
+      "course_id": "a1000000-0000-4000-8000-000000000010",
+      "type": "material",
+      "title": "Menghitung Hash Jendela Geser dalam O(1) untuk Multi-Pattern Search",
+      "description": "Memahami konsep Polynomial Rolling Hash dan penanganan spurious hits.",
+      "content": "## Ringkasan Modul 2\n\n**Algoritma Rabin-Karp** mengonversi substring menjadi angka hash dan menggeser jendela teks dalam $O(1)$ per langkah menggunakan *Rolling Hash*.\n\nSangat unggul ketika mencari **banyak pola sekaligus** atau mendeteksi kemiripan segmen dokumen (*document fingerprinting*).",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000001022",
+      "section_id": "b2000000-0000-4000-8000-000000000102",
+      "course_id": "a1000000-0000-4000-8000-000000000010",
+      "type": "assessment",
+      "title": "Kuis Modul 2: Pencocokan String KMP & Rabin-Karp",
+      "description": "Uji pemahaman mengenai LPS pada KMP dan Rolling Hash pada Rabin-Karp.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 15,
+      "due_days": 21,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000001031",
+      "section_id": "b2000000-0000-4000-8000-000000000103",
+      "course_id": "a1000000-0000-4000-8000-000000000010",
+      "type": "material",
+      "title": "Menyimpan Kamus Kata dalam Trie & Pencarian Awalan O(L)",
+      "description": "Membangun struktur TrieNode dengan operasi insert, search, startsWith, dan traversal saran kata.",
+      "content": "## Ringkasan Modul 3\n\n**Trie (Prefix Tree)** menyimpan karakter demi karakter pada tepi/node pohon sehingga kata dengan awalan sama berbagi lintasan.\n\nOperasi `insert`, `search`, dan `startsWith` hanya bergantung pada panjang kata $L$ ($O(L)$), **independen dari jumlah total kata** di kamus!",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000001032",
+      "section_id": "b2000000-0000-4000-8000-000000000103",
+      "course_id": "a1000000-0000-4000-8000-000000000010",
+      "type": "activity",
+      "title": "Tugas 2: Implementasi Trie & Saran Top-K Autocomplete",
+      "description": "Bangun kelas Trie lengkap dengan fitur mengembalikan daftar kata yang cocok dengan awalan tertentu.",
+      "content": "### Instruksi Tugas:\n1. Implementasikan `insert(word)`, `search(word)`, dan `startsWith(prefix)`.\n2. Tambahkan metode `autocomplete(prefix, limit)` yang mengembalikan saran kata terurut alfabetis.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 29,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000001041",
+      "section_id": "b2000000-0000-4000-8000-000000000104",
+      "course_id": "a1000000-0000-4000-8000-000000000010",
+      "type": "material",
+      "title": "Menggabungkan Trie + Frequency Ranking & Pengenalan Z-Algorithm",
+      "description": "Membangun sistem pencarian kata cepat dengan peringkat popularitas.",
+      "content": "## Ringkasan Modul Akhir\n\nDalam mesin pencari modern, Trie dipadukan dengan bobot frekuensi pencarian atau Min-Heap untuk menampilkan saran kata paling populer dalam hitungan milidetik.",
+      "max_score": 0,
+      "duration_minutes": null,
+      "due_days": null,
+      "status": "published",
+      "position": 1
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000001042",
+      "section_id": "b2000000-0000-4000-8000-000000000104",
+      "course_id": "a1000000-0000-4000-8000-000000000010",
+      "type": "project",
+      "title": "Proyek Akhir: Mini Search Autocomplete & Highlighting Engine",
+      "description": "Bangun modul autocomplete berbasis Trie (dengan ranking frekuensi) serta highlighter kata kunci memakai KMP.",
+      "content": "### Spesifikasi Proyek Akhir:\n1. Muat minimal 50 istilah teknologi/algoritma ke dalam Trie lengkap dengan skor frekuensi.\n2. Kembalikan 5 saran awalan terbaik dan soroti kemunculan kata dalam paragraf dengan KMP.",
+      "max_score": 100,
+      "duration_minutes": null,
+      "due_days": 30,
+      "status": "published",
+      "position": 2
+    },
+    {
+      "id": "c3000000-0000-4000-8000-000000001043",
+      "section_id": "b2000000-0000-4000-8000-000000000104",
+      "course_id": "a1000000-0000-4000-8000-000000000010",
+      "type": "assessment",
+      "title": "Evaluasi Akhir: Algoritma String & Trie",
+      "description": "Ujian akhir untuk menuntaskan mata kuliah Algoritma String & Trie.",
+      "content": "Pilih satu jawaban terbaik untuk setiap pertanyaan. Nilai dihitung otomatis.",
+      "max_score": 30,
+      "duration_minutes": 25,
+      "due_days": 35,
+      "status": "published",
+      "position": 3
+    }
+  ],
+  "questions": [
+    {
+      "id": "d4000000-0000-4000-8000-000000001231",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000122",
+      "question_text": "Manakah urutan kompleksitas waktu berikut yang paling cepat hingga paling lambat untuk n besar?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000001232",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000122",
+      "question_text": "Jika sebuah loop membagi nilai variabel kontrol dengan 2 pada setiap iterasi (i = i / 2) mulai dari n hingga 1, berapa kompleksitas waktunya?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000001233",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000122",
+      "question_text": "Apa arti notasi Big-Theta Θ(f(n)) dalam analisis algoritma?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000001441",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000143",
+      "question_text": "Kompleksitas waktu dari relasi rekurensi T(n) = 2T(n/2) + O(n) menurut Master Theorem adalah:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000001442",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000143",
+      "question_text": "Manakah pernyataan yang benar mengenai Space Complexity pada fungsi rekursif faktorial(n) standar?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000001443",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000143",
+      "question_text": "Teknik Prefix Sum mengubah kompleksitas tiap query penjumlahan subarray statis dari O(n) menjadi:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000002231",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000222",
+      "question_text": "Berapa kompleksitas waktu menyisipkan node baru di awal (head) Singly Linked List?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000002232",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000222",
+      "question_text": "Algoritma dua pointer (slow & fast) milik Floyd digunakan pada Linked List untuk:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000002233",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000222",
+      "question_text": "Apa kelebihan utama Doubly Linked List dibanding Singly Linked List?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000002441",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000243",
+      "question_text": "Struktur data mana yang paling tepat untuk memvalidasi kecocokan tanda kurung bersarang `{[()]}`?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000002442",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000243",
+      "question_text": "Mengapa Circular Queue berbasis array lebih efisien dibanding Queue array biasa saat dequeue?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000002443",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000243",
+      "question_text": "Pada Dynamic Array, apabila dilakukan n kali operasi push dengan strategi doubling capacity, berapa kompleksitas amortized per push?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000003231",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000322",
+      "question_text": "Algoritma sorting dasar mana yang memiliki performa terbaik O(n) saat input sudah hampir terurut?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000003232",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000322",
+      "question_text": "Apa yang dimaksud dengan algoritma sorting yang 'stabil' (stable sort)?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000003233",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000322",
+      "question_text": "Syarat mutlak agar Binary Search standar dapat diterapkan pada sebuah array adalah:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000003441",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000343",
+      "question_text": "Algoritma sorting manakah yang menjamin kompleksitas terburuk O(n log n) sekaligus bersifat stabil?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000003442",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000343",
+      "question_text": "Bagaimana cara mencegah kasus terburuk O(n²) pada Quick Sort ketika menerima array yang sudah terurut?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000003443",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000343",
+      "question_text": "Kapan Counting Sort lebih unggul dibandingkan Merge Sort?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000004231",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000422",
+      "question_text": "Berapa jumlah seluruh subset (Power Set) dari sebuah himpunan yang memiliki n elemen berbeda?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000004232",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000422",
+      "question_text": "Apa tujuan langkah 'Unchoose' (pop / undo state) setelah pemanggilan rekursif pada Backtracking?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000004233",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000422",
+      "question_text": "Berapa jumlah permutasi yang dapat dibentuk dari 4 huruf berbeda?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000004441",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000443",
+      "question_text": "Apa fungsi utama teknik 'pruning' dalam algoritma Backtracking?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000004442",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000443",
+      "question_text": "Jika sebuah fungsi rekursif lupa mendefinisikan base case, apa yang akan terjadi saat dieksekusi?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000004443",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000443",
+      "question_text": "Pada N-Queens, dua sel (r1, c1) dan (r2, c2) berada pada diagonal utama yang sama apabila:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000005231",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000522",
+      "question_text": "Struktur data pembantu apa yang digunakan untuk melakukan Level-Order Traversal pada Binary Tree?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000005232",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000522",
+      "question_text": "Dalam penghapusan node BST yang memiliki dua anak, nilai node tersebut dapat digantikan oleh:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000005233",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000522",
+      "question_text": "Berapa selisih tinggi maksimum antara subtree kiri dan kanan yang diperbolehkan pada AVL Tree?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000005441",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000543",
+      "question_text": "Pada Binary Heap berbasis array (indeks mulai 0), anak kiri dan kanan dari node pada indeks i berada di:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000005442",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000543",
+      "question_text": "Berapa kompleksitas waktu untuk membangun Binary Heap dari array acak berukuran n menggunakan algoritma bottom-up Heapify?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000005443",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000543",
+      "question_text": "Untuk menjaga nilai median secara real-time dari aliran angka yang masuk, kombinasi struktur data terbaik adalah:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000006231",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000622",
+      "question_text": "Apa yang terjadi ketika dua kunci berbeda menghasilkan indeks bucket yang sama pada Hash Table?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000006232",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000622",
+      "question_text": "Masalah 'Primary Clustering' (penumpukan slot berurutan yang terisi) sering muncul pada teknik:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000006233",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000622",
+      "question_text": "Dalam kondisi rata-rata dengan fungsi hash yang baik dan load factor terjaga, kompleksitas lookup Hash Table adalah:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000006441",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000643",
+      "question_text": "Kombinasi struktur data manakah yang memungkinkan implementasi LRU Cache dengan operasi get dan put masing-masing O(1)?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000006442",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000643",
+      "question_text": "Kapan sebuah Hash Table umumnya memicu proses Rehashing?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000006443",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000643",
+      "question_text": "Pernyataan mana yang benar mengenai struktur data Bloom Filter?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000007231",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000722",
+      "question_text": "Algoritma traversal mana yang menjamin ditemukannya jalur dengan jumlah sisi (hop) paling sedikit pada graf tak berbobot?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000007232",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000722",
+      "question_text": "Berapa kompleksitas waktu BFS/DFS pada graf yang direpresentasikan dengan Adjacency List?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000007233",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000722",
+      "question_text": "Topological Sort hanya dapat diterapkan secara valid pada jenis graf:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000007441",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000743",
+      "question_text": "Mengapa algoritma Dijkstra tidak boleh digunakan pada graf yang memiliki sisi berbobot negatif?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000007442",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000743",
+      "question_text": "Untuk graf sangat jarang (sparse graph) dengan V = 10.000 dan E = 15.000, representasi graf mana yang paling hemat memori?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000007443",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000743",
+      "question_text": "Algoritma mana yang mampu mendeteksi keberadaan siklus berbobot negatif (negative weight cycle) pada graf berarah?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000008231",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000822",
+      "question_text": "Pada masalah Activity Selection (memilih sebanyak mungkin jadwal yang tidak bertabrakan), kriteria pengurutan Greedy yang benar adalah:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000008232",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000822",
+      "question_text": "Kompleksitas waktu algoritma Binary Exponentiation untuk menghitung a^n adalah:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000008233",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000822",
+      "question_text": "Algoritma Huffman Coding menggunakan pendekatan Greedy bersama struktur data Min-Heap untuk tujuan:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000008441",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000843",
+      "question_text": "Berapa jumlah sisi (edges) pada Minimum Spanning Tree dari sebuah graf terhubung yang memiliki V simpul?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000008442",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000843",
+      "question_text": "Dua teknik optimasi yang membuat operasi find dan union pada Disjoint Set Union berjalan hampir O(1) teramortisasi (O(α(n))) adalah:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000008443",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000843",
+      "question_text": "Masalah manakah yang TIDAK selalu menghasilkan solusi optimal jika dikerjakan dengan pendekatan Greedy sederhana?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000009231",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000922",
+      "question_text": "Dua karakteristik utama yang harus dimiliki suatu masalah agar cocok diselesaikan dengan Dynamic Programming adalah:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000009232",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000922",
+      "question_text": "Apa perbedaan utama antara Memoization (Top-Down) dan Tabulation (Bottom-Up)?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000009233",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000922",
+      "question_text": "Pada masalah Coin Change (mencari jumlah koin minimum untuk nilai S), pendekatan Greedy sering gagal untuk pecahan koin acak. Metode yang selalu benar adalah:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000009441",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000943",
+      "question_text": "Pada 0/1 Knapsack versi optimasi array 1D dp[w], mengapa iterasi kapasitas w harus berjalan MUNDUR dari W ke wt[i]?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000009442",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000943",
+      "question_text": "Berapa kompleksitas waktu untuk menghitung Longest Common Subsequence (LCS) dari dua string berukuran m dan n?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000009443",
+      "learning_item_id": "c3000000-0000-4000-8000-000000000943",
+      "question_text": "Jika setiap submasalah Fibonacci(n) di-cache dengan memoization, berapa kompleksitas waktunya?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000010231",
+      "learning_item_id": "c3000000-0000-4000-8000-000000001022",
+      "question_text": "Berapa kompleksitas waktu terburuk algoritma Knuth-Morris-Pratt (KMP) untuk mencari pola panjang M di teks panjang N?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000010232",
+      "learning_item_id": "c3000000-0000-4000-8000-000000001022",
+      "question_text": "Apa fungsi tabel LPS (Longest Prefix Suffix) pada algoritma KMP?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000010233",
+      "learning_item_id": "c3000000-0000-4000-8000-000000001022",
+      "question_text": "Mengapa pada Rabin-Karp tetap dilakukan pengecekan karakter saat nilai hash jendela sama dengan hash pola?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000010441",
+      "learning_item_id": "c3000000-0000-4000-8000-000000001043",
+      "question_text": "Kompleksitas waktu untuk mencari apakah sebuah awalan (prefix) sepanjang L ada di dalam kamus berisi N kata menggunakan Trie adalah:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 1
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000010442",
+      "learning_item_id": "c3000000-0000-4000-8000-000000001043",
+      "question_text": "Struktur data manakah yang paling efisien untuk fitur Autocomplete berbasis awalan kata?",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 2
+    },
+    {
+      "id": "d4000000-0000-4000-8000-000000010443",
+      "learning_item_id": "c3000000-0000-4000-8000-000000001043",
+      "question_text": "Keunggulan utama teknik Rolling Hash pada Rabin-Karp adalah:",
+      "question_type": "multiple_choice",
+      "points": 10,
+      "position": 3
+    }
+  ],
+  "options": [
+    {
+      "id": "e5000000-0000-4000-8000-000000012311",
+      "question_id": "d4000000-0000-4000-8000-000000001231",
+      "option_text": "O(1) < O(log n) < O(n) < O(n log n) < O(n²)",
+      "is_correct": true,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000012312",
+      "question_id": "d4000000-0000-4000-8000-000000001231",
+      "option_text": "O(log n) < O(1) < O(n) < O(n²) < O(n log n)",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000012313",
+      "question_id": "d4000000-0000-4000-8000-000000001231",
+      "option_text": "O(1) < O(n) < O(log n) < O(n log n) < O(n²)",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000012314",
+      "question_id": "d4000000-0000-4000-8000-000000001231",
+      "option_text": "O(n) < O(n log n) < O(log n) < O(1) < O(n²)",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000012321",
+      "question_id": "d4000000-0000-4000-8000-000000001232",
+      "option_text": "O(1)",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000012322",
+      "question_id": "d4000000-0000-4000-8000-000000001232",
+      "option_text": "O(log n)",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000012323",
+      "question_id": "d4000000-0000-4000-8000-000000001232",
+      "option_text": "O(n)",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000012324",
+      "question_id": "d4000000-0000-4000-8000-000000001232",
+      "option_text": "O(n log n)",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000012331",
+      "question_id": "d4000000-0000-4000-8000-000000001233",
+      "option_text": "Hanya batas atas asimtotik",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000012332",
+      "question_id": "d4000000-0000-4000-8000-000000001233",
+      "option_text": "Hanya batas bawah asimtotik",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000012333",
+      "question_id": "d4000000-0000-4000-8000-000000001233",
+      "option_text": "Batas ketat (atas dan bawah) asimtotik",
+      "is_correct": true,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000012334",
+      "question_id": "d4000000-0000-4000-8000-000000001233",
+      "option_text": "Kompleksitas memori statis",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000014411",
+      "question_id": "d4000000-0000-4000-8000-000000001441",
+      "option_text": "O(n)",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000014412",
+      "question_id": "d4000000-0000-4000-8000-000000001441",
+      "option_text": "O(n log n)",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000014413",
+      "question_id": "d4000000-0000-4000-8000-000000001441",
+      "option_text": "O(n²)",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000014414",
+      "question_id": "d4000000-0000-4000-8000-000000001441",
+      "option_text": "O(log n)",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000014421",
+      "question_id": "d4000000-0000-4000-8000-000000001442",
+      "option_text": "O(1) karena tidak membuat array",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000014422",
+      "question_id": "d4000000-0000-4000-8000-000000001442",
+      "option_text": "O(log n)",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000014423",
+      "question_id": "d4000000-0000-4000-8000-000000001442",
+      "option_text": "O(n) karena kedalaman call stack",
+      "is_correct": true,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000014424",
+      "question_id": "d4000000-0000-4000-8000-000000001442",
+      "option_text": "O(n²)",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000014431",
+      "question_id": "d4000000-0000-4000-8000-000000001443",
+      "option_text": "O(1)",
+      "is_correct": true,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000014432",
+      "question_id": "d4000000-0000-4000-8000-000000001443",
+      "option_text": "O(log n)",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000014433",
+      "question_id": "d4000000-0000-4000-8000-000000001443",
+      "option_text": "O(n log n)",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000014434",
+      "question_id": "d4000000-0000-4000-8000-000000001443",
+      "option_text": "O(√n)",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000022311",
+      "question_id": "d4000000-0000-4000-8000-000000002231",
+      "option_text": "O(1)",
+      "is_correct": true,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000022312",
+      "question_id": "d4000000-0000-4000-8000-000000002231",
+      "option_text": "O(log n)",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000022313",
+      "question_id": "d4000000-0000-4000-8000-000000002231",
+      "option_text": "O(n)",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000022314",
+      "question_id": "d4000000-0000-4000-8000-000000002231",
+      "option_text": "O(n log n)",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000022321",
+      "question_id": "d4000000-0000-4000-8000-000000002232",
+      "option_text": "Mengurutkan elemen dalam O(1)",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000022322",
+      "question_id": "d4000000-0000-4000-8000-000000002232",
+      "option_text": "Mendeteksi adanya siklus (cycle) dan mencari titik tengah",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000022323",
+      "question_id": "d4000000-0000-4000-8000-000000002232",
+      "option_text": "Mengonversi array menjadi stack",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000022324",
+      "question_id": "d4000000-0000-4000-8000-000000002232",
+      "option_text": "Menghapus duplikat secara acak",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000022331",
+      "question_id": "d4000000-0000-4000-8000-000000002233",
+      "option_text": "Lebih hemat memori",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000022332",
+      "question_id": "d4000000-0000-4000-8000-000000002233",
+      "option_text": "Bisa menelusuri maju dan mundur serta menghapus node yang diketahui referensinya dalam O(1)",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000022333",
+      "question_id": "d4000000-0000-4000-8000-000000002233",
+      "option_text": "Mendukung akses indeks acak O(1)",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000022334",
+      "question_id": "d4000000-0000-4000-8000-000000002233",
+      "option_text": "Tidak membutuhkan pointer head",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000024411",
+      "question_id": "d4000000-0000-4000-8000-000000002441",
+      "option_text": "Queue",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000024412",
+      "question_id": "d4000000-0000-4000-8000-000000002441",
+      "option_text": "Stack",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000024413",
+      "question_id": "d4000000-0000-4000-8000-000000002441",
+      "option_text": "Hash Set",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000024414",
+      "question_id": "d4000000-0000-4000-8000-000000002441",
+      "option_text": "Binary Heap",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000024421",
+      "question_id": "d4000000-0000-4000-8000-000000002442",
+      "option_text": "Tidak perlu menggeser seluruh elemen setelah elemen depan dihapus (tetap O(1))",
+      "is_correct": true,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000024422",
+      "question_id": "d4000000-0000-4000-8000-000000002442",
+      "option_text": "Menggandakan kapasitas setiap dequeue",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000024423",
+      "question_id": "d4000000-0000-4000-8000-000000002442",
+      "option_text": "Menghapus kebutuhan indeks rear",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000024424",
+      "question_id": "d4000000-0000-4000-8000-000000002442",
+      "option_text": "Selalu terurut menaik",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000024431",
+      "question_id": "d4000000-0000-4000-8000-000000002443",
+      "option_text": "O(n)",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000024432",
+      "question_id": "d4000000-0000-4000-8000-000000002443",
+      "option_text": "O(log n)",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000024433",
+      "question_id": "d4000000-0000-4000-8000-000000002443",
+      "option_text": "O(1)",
+      "is_correct": true,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000024434",
+      "question_id": "d4000000-0000-4000-8000-000000002443",
+      "option_text": "O(n²)",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000032311",
+      "question_id": "d4000000-0000-4000-8000-000000003231",
+      "option_text": "Selection Sort",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000032312",
+      "question_id": "d4000000-0000-4000-8000-000000003231",
+      "option_text": "Insertion Sort",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000032313",
+      "question_id": "d4000000-0000-4000-8000-000000003231",
+      "option_text": "Quick Sort terburuk",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000032314",
+      "question_id": "d4000000-0000-4000-8000-000000003231",
+      "option_text": "Heap Sort",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000032321",
+      "question_id": "d4000000-0000-4000-8000-000000003232",
+      "option_text": "Selalu berjalan dalam O(n)",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000032322",
+      "question_id": "d4000000-0000-4000-8000-000000003232",
+      "option_text": "Tidak membutuhkan memori tambahan",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000032323",
+      "question_id": "d4000000-0000-4000-8000-000000003232",
+      "option_text": "Mempertahankan urutan relatif elemen yang memiliki kunci bernilai sama",
+      "is_correct": true,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000032324",
+      "question_id": "d4000000-0000-4000-8000-000000003232",
+      "option_text": "Selalu menggunakan rekursi",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000032331",
+      "question_id": "d4000000-0000-4000-8000-000000003233",
+      "option_text": "Array berukuran genap",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000032332",
+      "question_id": "d4000000-0000-4000-8000-000000003233",
+      "option_text": "Elemen array sudah terurut (monotonic)",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000032333",
+      "question_id": "d4000000-0000-4000-8000-000000003233",
+      "option_text": "Semua elemen bernilai positif",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000032334",
+      "question_id": "d4000000-0000-4000-8000-000000003233",
+      "option_text": "Tidak ada elemen berulang",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000034411",
+      "question_id": "d4000000-0000-4000-8000-000000003441",
+      "option_text": "Quick Sort",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000034412",
+      "question_id": "d4000000-0000-4000-8000-000000003441",
+      "option_text": "Merge Sort",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000034413",
+      "question_id": "d4000000-0000-4000-8000-000000003441",
+      "option_text": "Selection Sort",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000034414",
+      "question_id": "d4000000-0000-4000-8000-000000003441",
+      "option_text": "Heap Sort",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000034421",
+      "question_id": "d4000000-0000-4000-8000-000000003442",
+      "option_text": "Selalu pilih elemen pertama sebagai pivot",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000034422",
+      "question_id": "d4000000-0000-4000-8000-000000003442",
+      "option_text": "Gunakan Randomized Pivot atau Median-of-Three",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000034423",
+      "question_id": "d4000000-0000-4000-8000-000000003442",
+      "option_text": "Ubah array menjadi Linked List",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000034424",
+      "question_id": "d4000000-0000-4000-8000-000000003442",
+      "option_text": "Hilangkan langkah partisi",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000034431",
+      "question_id": "d4000000-0000-4000-8000-000000003443",
+      "option_text": "Ketika rentang nilai bilangan bulat k relatif kecil terhadap jumlah data n",
+      "is_correct": true,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000034432",
+      "question_id": "d4000000-0000-4000-8000-000000003443",
+      "option_text": "Ketika data berupa string dengan panjang tak terbatas",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000034433",
+      "question_id": "d4000000-0000-4000-8000-000000003443",
+      "option_text": "Ketika membutuhkan memori O(1)",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000034434",
+      "question_id": "d4000000-0000-4000-8000-000000003443",
+      "option_text": "Ketika data berisi bilangan desimal acak",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000042311",
+      "question_id": "d4000000-0000-4000-8000-000000004231",
+      "option_text": "n!",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000042312",
+      "question_id": "d4000000-0000-4000-8000-000000004231",
+      "option_text": "2^n",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000042313",
+      "question_id": "d4000000-0000-4000-8000-000000004231",
+      "option_text": "n²",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000042314",
+      "question_id": "d4000000-0000-4000-8000-000000004231",
+      "option_text": "2n",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000042321",
+      "question_id": "d4000000-0000-4000-8000-000000004232",
+      "option_text": "Menghentikan program seketika",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000042322",
+      "question_id": "d4000000-0000-4000-8000-000000004232",
+      "option_text": "Membersihkan pilihan cabang sebelumnya agar tidak mencemari cabang eksplorasi berikutnya",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000042323",
+      "question_id": "d4000000-0000-4000-8000-000000004232",
+      "option_text": "Mengurutkan hasil akhir secara otomatis",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000042324",
+      "question_id": "d4000000-0000-4000-8000-000000004232",
+      "option_text": "Menghapus base case",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000042331",
+      "question_id": "d4000000-0000-4000-8000-000000004233",
+      "option_text": "8",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000042332",
+      "question_id": "d4000000-0000-4000-8000-000000004233",
+      "option_text": "16",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000042333",
+      "question_id": "d4000000-0000-4000-8000-000000004233",
+      "option_text": "24",
+      "is_correct": true,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000042334",
+      "question_id": "d4000000-0000-4000-8000-000000004233",
+      "option_text": "64",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000044411",
+      "question_id": "d4000000-0000-4000-8000-000000004441",
+      "option_text": "Menambah kedalaman pohon keputusan",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000044412",
+      "question_id": "d4000000-0000-4000-8000-000000004441",
+      "option_text": "Menghentikan penelusuran cabang lebih awal jika sudah dipastikan melanggar batasan",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000044413",
+      "question_id": "d4000000-0000-4000-8000-000000004441",
+      "option_text": "Menyimpan seluruh cabang invalid ke database",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000044414",
+      "question_id": "d4000000-0000-4000-8000-000000004441",
+      "option_text": "Mengganti base case dengan infinite loop",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000044421",
+      "question_id": "d4000000-0000-4000-8000-000000004442",
+      "option_text": "Mengembalikan nilai 0 otomatis",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000044422",
+      "question_id": "d4000000-0000-4000-8000-000000004442",
+      "option_text": "Stack Overflow karena pemanggilan berulang tanpa henti",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000044423",
+      "question_id": "d4000000-0000-4000-8000-000000004442",
+      "option_text": "Berubah menjadi algoritma Greedy",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000044424",
+      "question_id": "d4000000-0000-4000-8000-000000004442",
+      "option_text": "Kompleksitas turun menjadi O(1)",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000044431",
+      "question_id": "d4000000-0000-4000-8000-000000004443",
+      "option_text": "r1 + c1 == r2 + c2 atau r1 - c1 == r2 - c2",
+      "is_correct": true,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000044432",
+      "question_id": "d4000000-0000-4000-8000-000000004443",
+      "option_text": "r1 * c1 == r2 * c2",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000044433",
+      "question_id": "d4000000-0000-4000-8000-000000004443",
+      "option_text": "r1 == c2",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000044434",
+      "question_id": "d4000000-0000-4000-8000-000000004443",
+      "option_text": "r1 - r2 == 2",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000052311",
+      "question_id": "d4000000-0000-4000-8000-000000005231",
+      "option_text": "Stack",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000052312",
+      "question_id": "d4000000-0000-4000-8000-000000005231",
+      "option_text": "Queue",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000052313",
+      "question_id": "d4000000-0000-4000-8000-000000005231",
+      "option_text": "Min-Heap",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000052314",
+      "question_id": "d4000000-0000-4000-8000-000000005231",
+      "option_text": "Disjoint Set",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000052321",
+      "question_id": "d4000000-0000-4000-8000-000000005232",
+      "option_text": "In-Order Successor (nilai terkecil di subtree kanan)",
+      "is_correct": true,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000052322",
+      "question_id": "d4000000-0000-4000-8000-000000005232",
+      "option_text": "Node daun terjauh di kiri root",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000052323",
+      "question_id": "d4000000-0000-4000-8000-000000005232",
+      "option_text": "Selalu nilai 0",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000052324",
+      "question_id": "d4000000-0000-4000-8000-000000005232",
+      "option_text": "Parent dari root",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000052331",
+      "question_id": "d4000000-0000-4000-8000-000000005233",
+      "option_text": "0",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000052332",
+      "question_id": "d4000000-0000-4000-8000-000000005233",
+      "option_text": "1",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000052333",
+      "question_id": "d4000000-0000-4000-8000-000000005233",
+      "option_text": "2",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000052334",
+      "question_id": "d4000000-0000-4000-8000-000000005233",
+      "option_text": "log n",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000054411",
+      "question_id": "d4000000-0000-4000-8000-000000005441",
+      "option_text": "i + 1 dan i + 2",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000054412",
+      "question_id": "d4000000-0000-4000-8000-000000005441",
+      "option_text": "2i + 1 dan 2i + 2",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000054413",
+      "question_id": "d4000000-0000-4000-8000-000000005441",
+      "option_text": "i / 2 dan i / 2 + 1",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000054414",
+      "question_id": "d4000000-0000-4000-8000-000000005441",
+      "option_text": "2i dan 2i - 1",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000054421",
+      "question_id": "d4000000-0000-4000-8000-000000005442",
+      "option_text": "O(n)",
+      "is_correct": true,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000054422",
+      "question_id": "d4000000-0000-4000-8000-000000005442",
+      "option_text": "O(n log n)",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000054423",
+      "question_id": "d4000000-0000-4000-8000-000000005442",
+      "option_text": "O(n²)",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000054424",
+      "question_id": "d4000000-0000-4000-8000-000000005442",
+      "option_text": "O(log n)",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000054431",
+      "question_id": "d4000000-0000-4000-8000-000000005443",
+      "option_text": "Dua buah Stack",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000054432",
+      "question_id": "d4000000-0000-4000-8000-000000005443",
+      "option_text": "Satu Max-Heap untuk paruh bawah dan satu Min-Heap untuk paruh atas",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000054433",
+      "question_id": "d4000000-0000-4000-8000-000000005443",
+      "option_text": "Satu Queue biasa",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000054434",
+      "question_id": "d4000000-0000-4000-8000-000000005443",
+      "option_text": "Linked List tanpa pointer tail",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000062311",
+      "question_id": "d4000000-0000-4000-8000-000000006231",
+      "option_text": "Stack Overflow",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000062312",
+      "question_id": "d4000000-0000-4000-8000-000000006231",
+      "option_text": "Collision (Kolisi)",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000062313",
+      "question_id": "d4000000-0000-4000-8000-000000006231",
+      "option_text": "Deadlock",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000062314",
+      "question_id": "d4000000-0000-4000-8000-000000006231",
+      "option_text": "Segmentation Fault",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000062321",
+      "question_id": "d4000000-0000-4000-8000-000000006232",
+      "option_text": "Separate Chaining",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000062322",
+      "question_id": "d4000000-0000-4000-8000-000000006232",
+      "option_text": "Linear Probing",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000062323",
+      "question_id": "d4000000-0000-4000-8000-000000006232",
+      "option_text": "AVL Rotation",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000062324",
+      "question_id": "d4000000-0000-4000-8000-000000006232",
+      "option_text": "Binary Search",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000062331",
+      "question_id": "d4000000-0000-4000-8000-000000006233",
+      "option_text": "O(1)",
+      "is_correct": true,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000062332",
+      "question_id": "d4000000-0000-4000-8000-000000006233",
+      "option_text": "O(log n)",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000062333",
+      "question_id": "d4000000-0000-4000-8000-000000006233",
+      "option_text": "O(n)",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000062334",
+      "question_id": "d4000000-0000-4000-8000-000000006233",
+      "option_text": "O(n log n)",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000064411",
+      "question_id": "d4000000-0000-4000-8000-000000006441",
+      "option_text": "Array dan Stack",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000064412",
+      "question_id": "d4000000-0000-4000-8000-000000006441",
+      "option_text": "Hash Table dan Doubly Linked List",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000064413",
+      "question_id": "d4000000-0000-4000-8000-000000006441",
+      "option_text": "Binary Search Tree dan Queue",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000064414",
+      "question_id": "d4000000-0000-4000-8000-000000006441",
+      "option_text": "Heap dan Trie",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000064421",
+      "question_id": "d4000000-0000-4000-8000-000000006442",
+      "option_text": "Setiap kali ada 1 elemen dihapus",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000064422",
+      "question_id": "d4000000-0000-4000-8000-000000006442",
+      "option_text": "Ketika Load Factor (n / kapasitas) melebihi ambang batas tertentu (misal 0.75)",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000064423",
+      "question_id": "d4000000-0000-4000-8000-000000006442",
+      "option_text": "Saat semua kunci bernilai unik",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000064424",
+      "question_id": "d4000000-0000-4000-8000-000000006442",
+      "option_text": "Hanya saat tabel kosong",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000064431",
+      "question_id": "d4000000-0000-4000-8000-000000006443",
+      "option_text": "Dapat menghasilkan False Positive, tetapi tidak pernah False Negative",
+      "is_correct": true,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000064432",
+      "question_id": "d4000000-0000-4000-8000-000000006443",
+      "option_text": "Dapat menghasilkan False Negative, tetapi tidak pernah False Positive",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000064433",
+      "question_id": "d4000000-0000-4000-8000-000000006443",
+      "option_text": "Mengembalikan nilai lengkap objek seperti Hash Map",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000064434",
+      "question_id": "d4000000-0000-4000-8000-000000006443",
+      "option_text": "Membutuhkan O(n) waktu untuk setiap query",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000072311",
+      "question_id": "d4000000-0000-4000-8000-000000007231",
+      "option_text": "Depth-First Search (DFS)",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000072312",
+      "question_id": "d4000000-0000-4000-8000-000000007231",
+      "option_text": "Breadth-First Search (BFS)",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000072313",
+      "question_id": "d4000000-0000-4000-8000-000000007231",
+      "option_text": "Topological Sort",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000072314",
+      "question_id": "d4000000-0000-4000-8000-000000007231",
+      "option_text": "Kruskal",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000072321",
+      "question_id": "d4000000-0000-4000-8000-000000007232",
+      "option_text": "O(V²)",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000072322",
+      "question_id": "d4000000-0000-4000-8000-000000007232",
+      "option_text": "O(V + E)",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000072323",
+      "question_id": "d4000000-0000-4000-8000-000000007232",
+      "option_text": "O(E log V)",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000072324",
+      "question_id": "d4000000-0000-4000-8000-000000007232",
+      "option_text": "O(V * E)",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000072331",
+      "question_id": "d4000000-0000-4000-8000-000000007233",
+      "option_text": "Graf tak berarah berbobot",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000072332",
+      "question_id": "d4000000-0000-4000-8000-000000007233",
+      "option_text": "Directed Acyclic Graph (DAG)",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000072333",
+      "question_id": "d4000000-0000-4000-8000-000000007233",
+      "option_text": "Graf lengkap (Complete Graph)",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000072334",
+      "question_id": "d4000000-0000-4000-8000-000000007233",
+      "option_text": "Graf yang pasti memiliki siklus",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000074411",
+      "question_id": "d4000000-0000-4000-8000-000000007441",
+      "option_text": "Karena memakan memori O(V³)",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000074412",
+      "question_id": "d4000000-0000-4000-8000-000000007441",
+      "option_text": "Karena Dijkstra mengasumsikan jarak ke simpul yang sudah dikeluarkan dari Priority Queue tidak akan berkurang lagi",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000074413",
+      "question_id": "d4000000-0000-4000-8000-000000007441",
+      "option_text": "Karena Dijkstra hanya bekerja pada Tree",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000074414",
+      "question_id": "d4000000-0000-4000-8000-000000007441",
+      "option_text": "Karena tidak menggunakan Queue",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000074421",
+      "question_id": "d4000000-0000-4000-8000-000000007442",
+      "option_text": "Adjacency Matrix",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000074422",
+      "question_id": "d4000000-0000-4000-8000-000000007442",
+      "option_text": "Adjacency List",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000074423",
+      "question_id": "d4000000-0000-4000-8000-000000007442",
+      "option_text": "Complete Matrix",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000074424",
+      "question_id": "d4000000-0000-4000-8000-000000007442",
+      "option_text": "Incidence Matrix",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000074431",
+      "question_id": "d4000000-0000-4000-8000-000000007443",
+      "option_text": "BFS",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000074432",
+      "question_id": "d4000000-0000-4000-8000-000000007443",
+      "option_text": "Dijkstra",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000074433",
+      "question_id": "d4000000-0000-4000-8000-000000007443",
+      "option_text": "Bellman-Ford",
+      "is_correct": true,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000074434",
+      "question_id": "d4000000-0000-4000-8000-000000007443",
+      "option_text": "Prim",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000082311",
+      "question_id": "d4000000-0000-4000-8000-000000008231",
+      "option_text": "Durasi terpanjang terlebih dahulu",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000082312",
+      "question_id": "d4000000-0000-4000-8000-000000008231",
+      "option_text": "Waktu mulai paling akhir",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000082313",
+      "question_id": "d4000000-0000-4000-8000-000000008231",
+      "option_text": "Waktu selesai paling awal (earliest finish time)",
+      "is_correct": true,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000082314",
+      "question_id": "d4000000-0000-4000-8000-000000008231",
+      "option_text": "Acak berdasarkan nama aktivitas",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000082321",
+      "question_id": "d4000000-0000-4000-8000-000000008232",
+      "option_text": "O(n)",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000082322",
+      "question_id": "d4000000-0000-4000-8000-000000008232",
+      "option_text": "O(log n)",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000082323",
+      "question_id": "d4000000-0000-4000-8000-000000008232",
+      "option_text": "O(n²)",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000082324",
+      "question_id": "d4000000-0000-4000-8000-000000008232",
+      "option_text": "O(1)",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000082331",
+      "question_id": "d4000000-0000-4000-8000-000000008233",
+      "option_text": "Enkripsi simetris",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000082332",
+      "question_id": "d4000000-0000-4000-8000-000000008233",
+      "option_text": "Kompresi teks lossless dengan prefix code optimal",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000082333",
+      "question_id": "d4000000-0000-4000-8000-000000008233",
+      "option_text": "Pencarian pola string",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000082334",
+      "question_id": "d4000000-0000-4000-8000-000000008233",
+      "option_text": "Penyeimbangan AVL Tree",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000084411",
+      "question_id": "d4000000-0000-4000-8000-000000008441",
+      "option_text": "V",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000084412",
+      "question_id": "d4000000-0000-4000-8000-000000008441",
+      "option_text": "V - 1",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000084413",
+      "question_id": "d4000000-0000-4000-8000-000000008441",
+      "option_text": "V + 1",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000084414",
+      "question_id": "d4000000-0000-4000-8000-000000008441",
+      "option_text": "2V",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000084421",
+      "question_id": "d4000000-0000-4000-8000-000000008442",
+      "option_text": "Path Compression dan Union by Rank/Size",
+      "is_correct": true,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000084422",
+      "question_id": "d4000000-0000-4000-8000-000000008442",
+      "option_text": "Bubble Sort dan Binary Search",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000084423",
+      "question_id": "d4000000-0000-4000-8000-000000008442",
+      "option_text": "Memoization dan Hashing",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000084424",
+      "question_id": "d4000000-0000-4000-8000-000000008442",
+      "option_text": "Pre-Order dan Post-Order",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000084431",
+      "question_id": "d4000000-0000-4000-8000-000000008443",
+      "option_text": "Fractional Knapsack",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000084432",
+      "question_id": "d4000000-0000-4000-8000-000000008443",
+      "option_text": "Minimum Spanning Tree",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000084433",
+      "question_id": "d4000000-0000-4000-8000-000000008443",
+      "option_text": "0/1 Knapsack",
+      "is_correct": true,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000084434",
+      "question_id": "d4000000-0000-4000-8000-000000008443",
+      "option_text": "Activity Selection",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000092311",
+      "question_id": "d4000000-0000-4000-8000-000000009231",
+      "option_text": "Randomness dan Uniqueness",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000092312",
+      "question_id": "d4000000-0000-4000-8000-000000009231",
+      "option_text": "Optimal Substructure dan Overlapping Subproblems",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000092313",
+      "question_id": "d4000000-0000-4000-8000-000000009231",
+      "option_text": "Sorting dan Hashing",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000092314",
+      "question_id": "d4000000-0000-4000-8000-000000009231",
+      "option_text": "In-Place dan Unbounded",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000092321",
+      "question_id": "d4000000-0000-4000-8000-000000009232",
+      "option_text": "Memoization memakai rekursi + cache, sedangkan Tabulation mengisi tabel secara iteratif dari base case",
+      "is_correct": true,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000092322",
+      "question_id": "d4000000-0000-4000-8000-000000009232",
+      "option_text": "Memoization selalu O(n²)",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000092323",
+      "question_id": "d4000000-0000-4000-8000-000000009232",
+      "option_text": "Tabulation tidak bisa menggunakan array",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000092324",
+      "question_id": "d4000000-0000-4000-8000-000000009232",
+      "option_text": "Keduanya selalu memakai Greedy",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000092331",
+      "question_id": "d4000000-0000-4000-8000-000000009233",
+      "option_text": "Bubble Sort",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000092332",
+      "question_id": "d4000000-0000-4000-8000-000000009233",
+      "option_text": "Dynamic Programming",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000092333",
+      "question_id": "d4000000-0000-4000-8000-000000009233",
+      "option_text": "DFS tanpa visited",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000092334",
+      "question_id": "d4000000-0000-4000-8000-000000009233",
+      "option_text": "Binary Search biasa",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000094411",
+      "question_id": "d4000000-0000-4000-8000-000000009441",
+      "option_text": "Agar barang yang sama tidak dihitung lebih dari satu kali dalam iterasi baris yang sama",
+      "is_correct": true,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000094412",
+      "question_id": "d4000000-0000-4000-8000-000000009441",
+      "option_text": "Untuk mempercepat akses CPU cache menjadi O(1)",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000094413",
+      "question_id": "d4000000-0000-4000-8000-000000009441",
+      "option_text": "Karena array 1D tidak bisa dibaca maju",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000094414",
+      "question_id": "d4000000-0000-4000-8000-000000009441",
+      "option_text": "Agar menjadi Unbounded Knapsack",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000094421",
+      "question_id": "d4000000-0000-4000-8000-000000009442",
+      "option_text": "O(m + n)",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000094422",
+      "question_id": "d4000000-0000-4000-8000-000000009442",
+      "option_text": "O(m * n)",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000094423",
+      "question_id": "d4000000-0000-4000-8000-000000009442",
+      "option_text": "O(2^(m+n))",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000094424",
+      "question_id": "d4000000-0000-4000-8000-000000009442",
+      "option_text": "O(log(m * n))",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000094431",
+      "question_id": "d4000000-0000-4000-8000-000000009443",
+      "option_text": "O(2^n)",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000094432",
+      "question_id": "d4000000-0000-4000-8000-000000009443",
+      "option_text": "O(n)",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000094433",
+      "question_id": "d4000000-0000-4000-8000-000000009443",
+      "option_text": "O(n²)",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000094434",
+      "question_id": "d4000000-0000-4000-8000-000000009443",
+      "option_text": "O(n log n)",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000102311",
+      "question_id": "d4000000-0000-4000-8000-000000010231",
+      "option_text": "O(N * M)",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000102312",
+      "question_id": "d4000000-0000-4000-8000-000000010231",
+      "option_text": "O(N + M)",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000102313",
+      "question_id": "d4000000-0000-4000-8000-000000010231",
+      "option_text": "O(N log M)",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000102314",
+      "question_id": "d4000000-0000-4000-8000-000000010231",
+      "option_text": "O(M²)",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000102321",
+      "question_id": "d4000000-0000-4000-8000-000000010232",
+      "option_text": "Mengurutkan karakter teks secara alfabetis",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000102322",
+      "question_id": "d4000000-0000-4000-8000-000000010232",
+      "option_text": "Menentukan seberapa jauh indeks pola dapat digeser tanpa memundurkan pointer teks utama",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000102323",
+      "question_id": "d4000000-0000-4000-8000-000000010232",
+      "option_text": "Menghapus spasi pada teks",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000102324",
+      "question_id": "d4000000-0000-4000-8000-000000010232",
+      "option_text": "Mengompresi teks menjadi biner",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000102331",
+      "question_id": "d4000000-0000-4000-8000-000000010233",
+      "option_text": "Untuk menghindari kesalahan akibat tabrakan hash (spurious hit)",
+      "is_correct": true,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000102332",
+      "question_id": "d4000000-0000-4000-8000-000000010233",
+      "option_text": "Karena Rolling Hash tidak akurat sama sekali",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000102333",
+      "question_id": "d4000000-0000-4000-8000-000000010233",
+      "option_text": "Agar kompleksitas naik menjadi O(N*M)",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000102334",
+      "question_id": "d4000000-0000-4000-8000-000000010233",
+      "option_text": "Untuk membalikkan string",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000104411",
+      "question_id": "d4000000-0000-4000-8000-000000010441",
+      "option_text": "O(N)",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000104412",
+      "question_id": "d4000000-0000-4000-8000-000000010441",
+      "option_text": "O(L)",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000104413",
+      "question_id": "d4000000-0000-4000-8000-000000010441",
+      "option_text": "O(N * L)",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000104414",
+      "question_id": "d4000000-0000-4000-8000-000000010441",
+      "option_text": "O(log N)",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000104421",
+      "question_id": "d4000000-0000-4000-8000-000000010442",
+      "option_text": "Queue",
+      "is_correct": false,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000104422",
+      "question_id": "d4000000-0000-4000-8000-000000010442",
+      "option_text": "Trie (Prefix Tree)",
+      "is_correct": true,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000104423",
+      "question_id": "d4000000-0000-4000-8000-000000010442",
+      "option_text": "Bubble Sort Array",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000104424",
+      "question_id": "d4000000-0000-4000-8000-000000010442",
+      "option_text": "Adjacency Matrix",
+      "is_correct": false,
+      "position": 4
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000104431",
+      "question_id": "d4000000-0000-4000-8000-000000010443",
+      "option_text": "Menghitung hash substring jendela berikutnya dalam O(1) dari hash jendela sebelumnya",
+      "is_correct": true,
+      "position": 1
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000104432",
+      "question_id": "d4000000-0000-4000-8000-000000010443",
+      "option_text": "Selalu bebas dari kolisi tanpa modulo",
+      "is_correct": false,
+      "position": 2
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000104433",
+      "question_id": "d4000000-0000-4000-8000-000000010443",
+      "option_text": "Hanya membutuhkan 1 bit memori",
+      "is_correct": false,
+      "position": 3
+    },
+    {
+      "id": "e5000000-0000-4000-8000-000000104434",
+      "question_id": "d4000000-0000-4000-8000-000000010443",
+      "option_text": "Tidak memerlukan panjang pola yang sama",
+      "is_correct": false,
+      "position": 4
+    }
+  ]
+}

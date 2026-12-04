@@ -1,18 +1,21 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { useAuth } from '@/lib/context/auth-context';
-import { UserRole, UserProfile } from '@/types';
+import { UserRole } from '@/types';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Shield, Search, UserCheck } from 'lucide-react';
+import { Shield, Search } from 'lucide-react';
 
 export default function AdminUsersPage() {
-  const { allProfiles, updateUserRole, role } = useAuth();
+  const { allProfiles, updateUserRole, refreshProfiles } = useAuth();
   const [search, setSearch] = useState('');
   const [notification, setNotification] = useState<string | null>(null);
+
+  useEffect(() => {
+    refreshProfiles();
+  }, [refreshProfiles]);
 
   const filteredUsers = allProfiles.filter(
     (p) =>
@@ -20,8 +23,8 @@ export default function AdminUsersPage() {
       p.email.toLowerCase().includes(search.toLowerCase())
   );
 
-  const handleRoleChange = (userId: string, newRole: UserRole, name: string) => {
-    updateUserRole(userId, newRole);
+  const handleRoleChange = async (userId: string, newRole: UserRole, name: string) => {
+    await updateUserRole(userId, newRole);
     setNotification(`Peran ${name} berhasil diubah menjadi ${newRole.toUpperCase()}`);
     setTimeout(() => setNotification(null), 3000);
   };

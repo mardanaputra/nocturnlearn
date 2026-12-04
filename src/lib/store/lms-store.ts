@@ -550,6 +550,93 @@ export class LMSStore {
     return rows.join('\n');
   }
 
+  // Merge any newly added catalog courses/sections/items/questions into localStorage
+  static ensureCatalogMerged(): void {
+    if (typeof window === 'undefined') return;
+
+    const mergeById = <T extends { id: string }>(key: string, initial: T[]): T[] => {
+      const existing = getStorage<T[] | null>(key, null);
+      if (!existing) return initial;
+      const existingIds = new Set(existing.map((x) => x.id));
+      const missing = initial.filter((x) => !existingIds.has(x.id));
+      if (missing.length > 0) {
+        const merged = [...existing, ...missing];
+        setStorage(key, merged);
+        return merged;
+      }
+      return existing;
+    };
+
+    mergeById(STORAGE_KEYS.COURSES, INITIAL_COURSES);
+    mergeById(STORAGE_KEYS.SECTIONS, INITIAL_SECTIONS);
+    mergeById(STORAGE_KEYS.ITEMS, INITIAL_ITEMS);
+    mergeById(STORAGE_KEYS.QUESTIONS, INITIAL_QUESTIONS);
+    mergeById(STORAGE_KEYS.MEMBERS, INITIAL_MEMBERS);
+  }
+
+  // Sync Supabase Auth profile ID with demo store records for matching seeded emails
+  static syncUserIdentity(profile: UserProfile): void {
+    if (typeof window === 'undefined') return;
+    this.ensureCatalogMerged();
+
+    const teacherMap: Record<string, string> = {
+      'budi@nocturnlearn.id': 'user-teacher-1',
+      'dewi@nocturnlearn.id': 'user-teacher-2',
+    };
+    const studentMap: Record<string, string> = {
+      'siti@nocturnlearn.id': 'user-student-1',
+      'ahmad@nocturnlearn.id': 'user-student-2',
+      'rizky@nocturnlearn.id': 'user-student-3',
+    };
+
+    const legacyTeacherId = teacherMap[profile.email];
+    if (legacyTeacherId) {
+      const courses = this.getCourses().map((c) =>
+        c.teacher_id === legacyTeacherId
+          ? { ...c, teacher_id: profile.id, teacher_name: profile.full_name }
+          : c
+      );
+      setStorage(STORAGE_KEYS.COURSES, courses);
+      return;
+    }
+
+    const legacyStudentId = studentMap[profile.email];
+    if (legacyStudentId) {
+      const members = this.getMembers().map((m) =>
+        m.student_id === legacyStudentId
+          ? { ...m, student_id: profile.id, student_name: profile.full_name }
+          : m
+      );
+      setStorage(STORAGE_KEYS.MEMBERS, members);
+
+      const subs = this.getSubmissions().map((s) =>
+        s.student_id === legacyStudentId
+          ? { ...s, student_id: profile.id, student_name: profile.full_name }
+          : s
+      );
+      setStorage(STORAGE_KEYS.SUBMISSIONS, subs);
+
+      const attempts = this.getAttempts().map((a) =>
+        a.student_id === legacyStudentId
+          ? { ...a, student_id: profile.id, student_name: profile.full_name }
+          : a
+      );
+      setStorage(STORAGE_KEYS.ATTEMPTS, attempts);
+
+      const grades = this.getGrades().map((g) =>
+        g.student_id === legacyStudentId
+          ? { ...g, student_id: profile.id, student_name: profile.full_name }
+          : g
+      );
+      setStorage(STORAGE_KEYS.GRADES, grades);
+
+      const reads = this.getReads().map((r) =>
+        r.student_id === legacyStudentId ? { ...r, student_id: profile.id } : r
+      );
+      setStorage(STORAGE_KEYS.READS, reads);
+    }
+  }
+
   // Reset to initial mock data (for quick reset in testing)
   static resetToDemoData(): void {
     if (typeof window === 'undefined') return;

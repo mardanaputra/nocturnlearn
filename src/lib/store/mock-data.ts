@@ -4,12 +4,14 @@ import {
   CourseMember,
   CourseSection,
   LearningItem,
+  LearningItemType,
   Submission,
   AssessmentQuestion,
   AssessmentAttempt,
   Grade,
   MaterialRead,
 } from '@/types';
+import algoCatalog from './algorithm-courses.json';
 
 export const INITIAL_PROFILES: UserProfile[] = [
   {
@@ -376,3 +378,86 @@ export const INITIAL_READS: MaterialRead[] = [
     completed_at: '2026-11-14T10:00:00Z',
   },
 ];
+
+// Merge 10 Algorithm Courses Catalog into INITIAL_* exports
+const ALGO_COURSES: Course[] = algoCatalog.courses.map((c) => ({
+  id: c.id,
+  teacher_id: c.teacher_id_mock,
+  teacher_name: c.teacher_name,
+  code: c.code,
+  title: c.title,
+  description: c.description,
+  status: 'published',
+  created_at: '2026-03-01T09:00:00Z',
+}));
+
+const ALGO_SECTIONS: CourseSection[] = algoCatalog.sections.map((s) => ({
+  id: s.id,
+  course_id: s.course_id,
+  title: s.title,
+  position: s.position,
+  created_at: '2026-03-01T09:05:00Z',
+}));
+
+const ALGO_ITEMS: LearningItem[] = algoCatalog.items.map((it) => ({
+  id: it.id,
+  section_id: it.section_id,
+  course_id: it.course_id,
+  type: it.type as LearningItemType,
+  title: it.title,
+  description: it.description,
+  content: it.content,
+  due_at: it.due_days
+    ? new Date(Date.now() + it.due_days * 24 * 60 * 60 * 1000).toISOString()
+    : undefined,
+  max_score: it.max_score,
+  duration_minutes: it.duration_minutes ?? undefined,
+  status: 'published',
+  position: it.position,
+  created_at: '2026-03-01T09:10:00Z',
+}));
+
+const ALGO_QUESTIONS: AssessmentQuestion[] = algoCatalog.questions.map((q) => ({
+  id: q.id,
+  learning_item_id: q.learning_item_id,
+  question_text: q.question_text,
+  question_type: 'multiple_choice',
+  points: q.points,
+  position: q.position,
+  options: algoCatalog.options
+    .filter((o) => o.question_id === q.id)
+    .map((o) => ({
+      id: o.id,
+      question_id: o.question_id,
+      option_text: o.option_text,
+      is_correct: o.is_correct,
+      position: o.position,
+    })),
+}));
+
+const ALGO_MEMBERS: CourseMember[] = ALGO_COURSES.flatMap((c, idx) => [
+  {
+    id: `mem-algo-siti-${idx + 1}`,
+    course_id: c.id,
+    student_id: 'user-student-1',
+    student_name: 'Siti Rahma',
+    student_email: 'siti@nocturnlearn.id',
+    status: 'active',
+    joined_at: '2026-03-02T08:00:00Z',
+  },
+  {
+    id: `mem-algo-ahmad-${idx + 1}`,
+    course_id: c.id,
+    student_id: 'user-student-2',
+    student_name: 'Ahmad Fauzan',
+    student_email: 'ahmad@nocturnlearn.id',
+    status: 'active',
+    joined_at: '2026-03-02T09:00:00Z',
+  },
+]);
+
+INITIAL_COURSES.push(...ALGO_COURSES);
+INITIAL_SECTIONS.push(...ALGO_SECTIONS);
+INITIAL_ITEMS.push(...ALGO_ITEMS);
+INITIAL_QUESTIONS.push(...ALGO_QUESTIONS);
+INITIAL_MEMBERS.push(...ALGO_MEMBERS);

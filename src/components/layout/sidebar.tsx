@@ -23,7 +23,7 @@ interface SidebarProps {
 
 export function Sidebar({ isOpen, onClose }: SidebarProps) {
   const pathname = usePathname();
-  const { role, user } = useAuth();
+  const { role, isSupabaseMode, logout } = useAuth();
 
   const studentLinks = [
     { href: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -105,7 +105,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
         {/* Footer info & tagline */}
         <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 space-y-2">
           <div className="text-[11px] text-neutral-400 font-mono flex items-center justify-between">
-            <span>NocturnLearn MVP</span>
+            <span>{isSupabaseMode ? 'Supabase Auth' : 'Demo Mode'}</span>
             <span className="text-emerald-500 flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
               Live
