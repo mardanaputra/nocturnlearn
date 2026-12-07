@@ -244,6 +244,59 @@ export class LMSStore {
     return newSection;
   }
 
+  static updateSection(
+    sectionId: string,
+    updates: { title?: string; position?: number }
+  ): void {
+    const allSections = this.getSections();
+    const target = allSections.find((s) => s.id === sectionId);
+    if (!target) return;
+
+    const updatedTitle = updates.title !== undefined ? updates.title : target.title;
+    const otherCourses = allSections.filter((s) => s.course_id !== target.course_id);
+    const courseSections = allSections
+      .filter((s) => s.course_id === target.course_id)
+      .sort((a, b) => a.position - b.position);
+
+    const withoutTarget = courseSections.filter((s) => s.id !== sectionId);
+    const desiredIndex =
+      updates.position !== undefined && !Number.isNaN(updates.position)
+        ? Math.max(0, Math.min(withoutTarget.length, Math.round(updates.position) - 1))
+        : courseSections.findIndex((s) => s.id === sectionId);
+
+    const updatedTarget: CourseSection = {
+      ...target,
+      title: updatedTitle,
+    };
+    withoutTarget.splice(desiredIndex < 0 ? withoutTarget.length : desiredIndex, 0, updatedTarget);
+
+    const renumbered = withoutTarget.map((s, idx) => ({
+      ...s,
+      position: idx + 1,
+    }));
+
+    setStorage(STORAGE_KEYS.SECTIONS, [...otherCourses, ...renumbered]);
+  }
+
+  static deleteSection(sectionId: string): void {
+    const allSections = this.getSections();
+    const target = allSections.find((s) => s.id === sectionId);
+    if (!target) return;
+
+    const sectionItems = this.getItems(target.course_id).filter(
+      (item) => item.section_id === sectionId
+    );
+    sectionItems.forEach((item) => this.deleteLearningItem(item.id));
+
+    const otherCourses = allSections.filter((s) => s.course_id !== target.course_id);
+    const remainingCourseSections = allSections
+      .filter((s) => s.course_id === target.course_id && s.id !== sectionId)
+      .sort((a, b) => a.position - b.position)
+      .map((s, idx) => ({ ...s, position: idx + 1 }));
+
+    setStorage(STORAGE_KEYS.SECTIONS, [...otherCourses, ...remainingCourseSections]);
+  }
+
   // Learning Items
   static getItems(courseId?: string): LearningItem[] {
     const items = getStorage<LearningItem[]>(STORAGE_KEYS.ITEMS, INITIAL_ITEMS);
@@ -278,6 +331,32 @@ export class LMSStore {
       i.id === itemId ? { ...i, ...updates, updated_at: new Date().toISOString() } : i
     );
     setStorage(STORAGE_KEYS.ITEMS, items);
+  }
+
+  static deleteLearningItem(itemId: string): void {
+    const items = this.getItems().filter((i) => i.id !== itemId);
+    setStorage(STORAGE_KEYS.ITEMS, items);
+
+    setStorage(
+      STORAGE_KEYS.READS,
+      this.getReads().filter((r) => r.learning_item_id !== itemId)
+    );
+    setStorage(
+      STORAGE_KEYS.SUBMISSIONS,
+      this.getSubmissions().filter((s) => s.learning_item_id !== itemId)
+    );
+    setStorage(
+      STORAGE_KEYS.QUESTIONS,
+      this.getQuestions().filter((q) => q.learning_item_id !== itemId)
+    );
+    setStorage(
+      STORAGE_KEYS.ATTEMPTS,
+      this.getAttempts().filter((a) => a.learning_item_id !== itemId)
+    );
+    setStorage(
+      STORAGE_KEYS.GRADES,
+      this.getGrades().filter((g) => g.learning_item_id !== itemId)
+    );
   }
 
   // Material Reads

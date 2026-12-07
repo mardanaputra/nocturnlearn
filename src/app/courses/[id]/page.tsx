@@ -6,13 +6,22 @@ import { useParams, useRouter } from 'next/navigation';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { useAuth } from '@/lib/context/auth-context';
 import { LMSStore } from '@/lib/store/lms-store';
+import {
+  LearningItemFormModal,
+  DeleteLearningItemModal,
+  LearningItemFormValues,
+  persistLearningItemForm,
+} from '@/components/courses/learning-item-modals';
+import {
+  SectionFormModal,
+  DeleteSectionModal,
+  SectionFormValues,
+} from '@/components/courses/course-section-modals';
 import { parseYouTubeVideo } from '@/lib/utils/video';
-import { Course, CourseSection, LearningItem, CourseMember, Grade, LearningItemType } from '@/types';
+import { Course, CourseSection, LearningItem, CourseMember, Grade } from '@/types';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Dialog } from '@/components/ui/dialog';
-import { Input, Textarea } from '@/components/ui/input';
 import {
   BookOpen,
   ClipboardList,
@@ -27,6 +36,7 @@ import {
   Calendar,
   Download,
   Trash2,
+  Pencil,
   ExternalLink,
   Clock,
   Sparkles,
@@ -48,19 +58,16 @@ export default function CourseDetailPage() {
   const [copiedCode, setCopiedCode] = useState(false);
 
   // Modals
-  const [isAddSectionOpen, setIsAddSectionOpen] = useState(false);
-  const [newSectionTitle, setNewSectionTitle] = useState('');
+  const [isSectionModalOpen, setIsSectionModalOpen] = useState(false);
+  const [sectionModalMode, setSectionModalMode] = useState<'create' | 'edit'>('create');
+  const [editingSection, setEditingSection] = useState<CourseSection | null>(null);
+  const [sectionToDelete, setSectionToDelete] = useState<CourseSection | null>(null);
 
-  const [isAddItemOpen, setIsAddItemOpen] = useState(false);
+  const [isItemModalOpen, setIsItemModalOpen] = useState(false);
+  const [itemModalMode, setItemModalMode] = useState<'create' | 'edit'>('create');
   const [selectedSectionId, setSelectedSectionId] = useState('');
-  const [itemType, setItemType] = useState<LearningItemType>('material');
-  const [itemTitle, setItemTitle] = useState('');
-  const [itemDesc, setItemDesc] = useState('');
-  const [itemContent, setItemContent] = useState('');
-  const [itemVideoUrl, setItemVideoUrl] = useState('');
-  const [itemMaxScore, setItemMaxScore] = useState(100);
-  const [itemDueAt, setItemDueAt] = useState('');
-  const [itemDuration, setItemDuration] = useState(20);
+  const [editingItem, setEditingItem] = useState<LearningItem | null>(null);
+  const [itemToDelete, setItemToDelete] = useState<LearningItem | null>(null);
 
   const loadCourseData = () => {
     const c = LMSStore.getCourse(courseId);
@@ -83,59 +90,69 @@ export default function CourseDetailPage() {
     setTimeout(() => setCopiedCode(false), 2000);
   };
 
-  const handleAddSection = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newSectionTitle.trim()) return;
-
-    LMSStore.createSection({
-      courseId,
-      title: newSectionTitle.trim(),
-    });
-
-    setNewSectionTitle('');
-    setIsAddSectionOpen(false);
-    loadCourseData();
+  const openCreateSectionModal = () => {
+    setSectionModalMode('create');
+    setEditingSection(null);
+    setIsSectionModalOpen(true);
   };
 
-  const handleAddItem = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!itemTitle.trim() || !selectedSectionId) return;
+  const openEditSectionModal = (section: CourseSection) => {
+    setSectionModalMode('edit');
+    setEditingSection(section);
+    setIsSectionModalOpen(true);
+  };
 
-    const newItem = LMSStore.createLearningItem({
-      course_id: courseId,
-      section_id: selectedSectionId,
-      type: itemType,
-      title: itemTitle.trim(),
-      description: itemDesc.trim(),
-      content: itemContent.trim(),
-      video_url: itemVideoUrl.trim() || undefined,
-      max_score: itemType === 'material' ? 0 : Number(itemMaxScore),
-      due_at: itemDueAt ? new Date(itemDueAt).toISOString() : undefined,
-      duration_minutes: itemType === 'assessment' ? Number(itemDuration) : undefined,
-      status: 'published',
-    });
-
-    // If assessment, generate default question
-    if (itemType === 'assessment') {
-      LMSStore.addQuestion({
-        learning_item_id: newItem.id,
-        question_text: 'Pertanyaan pertama untuk evaluasi ini:',
-        question_type: 'multiple_choice',
-        points: Number(itemMaxScore),
-        options: [
-          { id: `opt-${Date.now()}-1`, question_id: 'temp', option_text: 'Opsi Jawaban A (Benar)', is_correct: true, position: 1 },
-          { id: `opt-${Date.now()}-2`, question_id: 'temp', option_text: 'Opsi Jawaban B', is_correct: false, position: 2 },
-          { id: `opt-${Date.now()}-3`, question_id: 'temp', option_text: 'Opsi Jawaban C', is_correct: false, position: 3 },
-          { id: `opt-${Date.now()}-4`, question_id: 'temp', option_text: 'Opsi Jawaban D', is_correct: false, position: 4 },
-        ],
+  const handleSaveSection = (values: SectionFormValues) => {
+    if (sectionModalMode === 'edit' && editingSection) {
+      LMSStore.updateSection(editingSection.id, {
+        title: values.title,
+        position: values.position,
+      });
+    } else {
+      LMSStore.createSection({
+        courseId,
+        title: values.title,
       });
     }
 
-    setItemTitle('');
-    setItemDesc('');
-    setItemContent('');
-    setItemVideoUrl('');
-    setIsAddItemOpen(false);
+    setIsSectionModalOpen(false);
+    setEditingSection(null);
+    loadCourseData();
+  };
+
+  const handleConfirmDeleteSection = (section: CourseSection) => {
+    LMSStore.deleteSection(section.id);
+    setSectionToDelete(null);
+    loadCourseData();
+  };
+
+  const openCreateItemModal = (sectionId: string) => {
+    setItemModalMode('create');
+    setEditingItem(null);
+    setSelectedSectionId(sectionId);
+    setIsItemModalOpen(true);
+  };
+
+  const openEditItemModal = (item: LearningItem) => {
+    setItemModalMode('edit');
+    setEditingItem(item);
+    setSelectedSectionId(item.section_id);
+    setIsItemModalOpen(true);
+  };
+
+  const handleSaveItem = (values: LearningItemFormValues) => {
+    persistLearningItemForm(values, {
+      courseId,
+      editingItem: itemModalMode === 'edit' ? editingItem : null,
+    });
+    setIsItemModalOpen(false);
+    setEditingItem(null);
+    loadCourseData();
+  };
+
+  const handleConfirmDeleteItem = (item: LearningItem) => {
+    LMSStore.deleteLearningItem(item.id);
+    setItemToDelete(null);
     loadCourseData();
   };
 
@@ -225,7 +242,7 @@ export default function CourseDetailPage() {
                 <Button
                   size="sm"
                   variant="blue"
-                  onClick={() => setIsAddSectionOpen(true)}
+                  onClick={openCreateSectionModal}
                 >
                   <Plus className="w-4 h-4 mr-1" />
                   Tambah Modul
@@ -289,7 +306,7 @@ export default function CourseDetailPage() {
               <Card className="p-8 text-center space-y-3">
                 <p className="text-xs text-neutral-500">Belum ada modul pada kelas ini.</p>
                 {isTeacher && (
-                  <Button size="sm" onClick={() => setIsAddSectionOpen(true)}>
+                  <Button size="sm" onClick={openCreateSectionModal}>
                     Buat Modul Pertama
                   </Button>
                 )}
@@ -316,17 +333,34 @@ export default function CourseDetailPage() {
                       </div>
 
                       {isTeacher && (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => {
-                            setSelectedSectionId(section.id);
-                            setIsAddItemOpen(true);
-                          }}
-                        >
-                          <Plus className="w-3.5 h-3.5 mr-1" />
-                          Tambah Konten
-                        </Button>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => openEditSectionModal(section)}
+                            title="Edit Modul"
+                            aria-label={`Edit ${section.title}`}
+                            className="p-2 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-500 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 transition-colors"
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setSectionToDelete(section)}
+                            title="Hapus Modul"
+                            aria-label={`Hapus ${section.title}`}
+                            className="p-2 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-500 hover:text-red-600 hover:border-red-300 hover:bg-red-50/70 dark:hover:bg-red-950/40 transition-colors"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => openCreateItemModal(section.id)}
+                          >
+                            <Plus className="w-3.5 h-3.5 mr-1" />
+                            Tambah Konten
+                          </Button>
+                        </div>
                       )}
                     </div>
 
@@ -342,12 +376,15 @@ export default function CourseDetailPage() {
                           const studentAttempt = LMSStore.getStudentAttempt(item.id, user.id);
 
                           return (
-                            <Link
+                            <div
                               key={item.id}
-                              href={`/courses/${courseId}/items/${item.id}`}
                               className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-neutral-50 dark:hover:bg-neutral-800/40 transition-colors group"
                             >
-                              <div className="flex items-start gap-3.5">
+                              <Link
+                                href={`/courses/${courseId}/items/${item.id}`}
+                                className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0"
+                              >
+                                <div className="flex items-start gap-3.5 min-w-0">
                                 <div
                                   className={`mt-0.5 p-2.5 rounded-xl transition-colors ${
                                     item.type === 'material'
@@ -443,11 +480,35 @@ export default function CourseDetailPage() {
                                   </Badge>
                                 )}
 
-                                <span className="text-xs font-semibold text-neutral-400 group-hover:text-black dark:group-hover:text-white">
-                                  Buka →
-                                </span>
-                              </div>
-                            </Link>
+                                  <span className="text-xs font-semibold text-neutral-400 group-hover:text-black dark:group-hover:text-white">
+                                    Buka →
+                                  </span>
+                                </div>
+                              </Link>
+
+                              {isTeacher && (
+                                <div className="flex items-center gap-1.5 self-end sm:self-center shrink-0">
+                                  <button
+                                    type="button"
+                                    onClick={() => openEditItemModal(item)}
+                                    title="Edit Konten"
+                                    aria-label={`Edit ${item.title}`}
+                                    className="p-2 rounded-lg border border-neutral-200 dark:border-neutral-800 text-neutral-500 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 transition-colors"
+                                  >
+                                    <Pencil className="w-3.5 h-3.5" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setItemToDelete(item)}
+                                    title="Hapus Konten"
+                                    aria-label={`Hapus ${item.title}`}
+                                    className="p-2 rounded-lg border border-neutral-200 dark:border-neutral-800 text-neutral-500 hover:text-red-600 hover:border-red-300 hover:bg-red-50/70 dark:hover:bg-red-950/40 transition-colors"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
+                                </div>
+                              )}
+                            </div>
                           );
                         })
                       )}
@@ -620,136 +681,51 @@ export default function CourseDetailPage() {
         )}
       </div>
 
-      {/* Modal Tambah Section */}
-      <Dialog
-        isOpen={isAddSectionOpen}
-        onClose={() => setIsAddSectionOpen(false)}
-        title="Tambah Modul / Bab Baru"
-        description="Kelompokkan materi dan aktivitas pembelajaran dalam modul yang terstruktur."
-      >
-        <form onSubmit={handleAddSection} className="space-y-4">
-          <Input
-            label="Judul Modul"
-            placeholder="Misal: Modul 2: Dynamic Programming"
-            value={newSectionTitle}
-            onChange={(e) => setNewSectionTitle(e.target.value)}
-            required
-          />
-          <div className="flex justify-end gap-2 pt-2">
-            <Button type="button" variant="outline" onClick={() => setIsAddSectionOpen(false)}>
-              Batal
-            </Button>
-            <Button type="submit">Simpan Modul</Button>
-          </div>
-        </form>
-      </Dialog>
+      {/* Modal Tambah / Edit Modul */}
+      <SectionFormModal
+        isOpen={isSectionModalOpen}
+        onClose={() => {
+          setIsSectionModalOpen(false);
+          setEditingSection(null);
+        }}
+        onSubmit={handleSaveSection}
+        mode={sectionModalMode}
+        initialSection={editingSection}
+        totalSections={sections.length}
+      />
 
-      {/* Modal Tambah Item (Materi/Tugas/Project/Kuis) */}
-      <Dialog
-        isOpen={isAddItemOpen}
-        onClose={() => setIsAddItemOpen(false)}
-        title="Terbitkan Konten Pembelajaran"
-        description="Pilih tipe konten yang ingin Anda tambahkan ke dalam modul ini."
-        maxWidth="lg"
-      >
-        <form onSubmit={handleAddItem} className="space-y-4">
-          {/* Item Type Selector */}
-          <div className="space-y-1.5">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
-              Tipe Pembelajaran
-            </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {[
-                { type: 'material', label: 'Materi', icon: FileText },
-                { type: 'activity', label: 'Aktivitas/Tugas', icon: ClipboardList },
-                { type: 'project', label: 'Project', icon: BookOpen },
-                { type: 'assessment', label: 'Kuis Pilihan Ganda', icon: CheckSquare },
-              ].map((t) => (
-                <button
-                  key={t.type}
-                  type="button"
-                  onClick={() => setItemType(t.type as LearningItemType)}
-                  className={`p-3 rounded-xl border text-xs font-semibold flex flex-col items-center gap-1.5 transition-all ${
-                    itemType === t.type
-                      ? 'border-black bg-black text-white dark:border-white dark:bg-white dark:text-black shadow-sm'
-                      : 'border-neutral-200 dark:border-neutral-800 text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-800'
-                  }`}
-                >
-                  <t.icon className="w-4 h-4" />
-                  <span>{t.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
+      {/* Modal Konfirmasi Hapus Modul */}
+      <DeleteSectionModal
+        section={sectionToDelete}
+        itemCount={
+          sectionToDelete
+            ? items.filter((item) => item.section_id === sectionToDelete.id).length
+            : 0
+        }
+        onClose={() => setSectionToDelete(null)}
+        onConfirm={handleConfirmDeleteSection}
+      />
 
-          <Input
-            label="Judul Konten"
-            placeholder="Contoh: Implementasi DFS & BFS pada Graph"
-            value={itemTitle}
-            onChange={(e) => setItemTitle(e.target.value)}
-            required
-          />
+      {/* Modal Tambah / Edit Item (Materi/Tugas/Project/Kuis) */}
+      <LearningItemFormModal
+        isOpen={isItemModalOpen}
+        onClose={() => {
+          setIsItemModalOpen(false);
+          setEditingItem(null);
+        }}
+        onSubmit={handleSaveItem}
+        mode={itemModalMode}
+        initialItem={editingItem}
+        defaultSectionId={selectedSectionId}
+        sections={sections}
+      />
 
-          <Input
-            label="Deskripsi Singkat"
-            placeholder="Ringkasan atau tujuan dari konten ini..."
-            value={itemDesc}
-            onChange={(e) => setItemDesc(e.target.value)}
-          />
-
-          <Textarea
-            label="Isi Konten / Instruksi Lengkap (Mendukung Markdown)"
-            placeholder="Tuliskan instruksi tugas, teks materi, atau rincian spesifikasi..."
-            value={itemContent}
-            onChange={(e) => setItemContent(e.target.value)}
-            rows={5}
-          />
-
-          <Input
-            label="URL Video YouTube / Shorts (Opsional)"
-            placeholder="https://youtube.com/shorts/... atau https://www.youtube.com/watch?v=..."
-            value={itemVideoUrl}
-            onChange={(e) => setItemVideoUrl(e.target.value)}
-            helperText="Jika diisi, video akan otomatis tampil ter-embed di halaman materi/tugas."
-          />
-
-          {itemType !== 'material' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <Input
-                label="Skor Maksimum"
-                type="number"
-                value={itemMaxScore}
-                onChange={(e) => setItemMaxScore(Number(e.target.value))}
-                required
-              />
-
-              <Input
-                label="Tenggat Pengumpulan"
-                type="datetime-local"
-                value={itemDueAt}
-                onChange={(e) => setItemDueAt(e.target.value)}
-              />
-            </div>
-          )}
-
-          {itemType === 'assessment' && (
-            <Input
-              label="Durasi Pengerjaan (Menit)"
-              type="number"
-              value={itemDuration}
-              onChange={(e) => setItemDuration(Number(e.target.value))}
-              helperText="Kuis akan otomatis dinilai saat siswa mengumpulkan jawaban."
-            />
-          )}
-
-          <div className="flex justify-end gap-2 pt-3 border-t border-neutral-100 dark:border-neutral-800">
-            <Button type="button" variant="outline" onClick={() => setIsAddItemOpen(false)}>
-              Batal
-            </Button>
-            <Button type="submit">Terbitkan Konten</Button>
-          </div>
-        </form>
-      </Dialog>
+      {/* Modal Konfirmasi Hapus Konten */}
+      <DeleteLearningItemModal
+        item={itemToDelete}
+        onClose={() => setItemToDelete(null)}
+        onConfirm={handleConfirmDeleteItem}
+      />
     </DashboardLayout>
   );
 }

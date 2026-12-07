@@ -10,11 +10,18 @@ import { LMSStore } from '@/lib/store/lms-store';
 import {
   LearningItem,
   Course,
+  CourseSection,
   Submission,
   AssessmentQuestion,
   AssessmentAttempt,
   Grade,
 } from '@/types';
+import {
+  LearningItemFormModal,
+  DeleteLearningItemModal,
+  LearningItemFormValues,
+  persistLearningItemForm,
+} from '@/components/courses/learning-item-modals';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -36,6 +43,8 @@ import {
   Sparkles,
   PlayCircle,
   ExternalLink,
+  Pencil,
+  Trash2,
 } from 'lucide-react';
 import { parseYouTubeVideo } from '@/lib/utils/video';
 
@@ -47,8 +56,13 @@ export default function LearningItemDetailPage() {
   const { user, role } = useAuth();
 
   const [course, setCourse] = useState<Course | null>(null);
+  const [sections, setSections] = useState<CourseSection[]>([]);
   const [item, setItem] = useState<LearningItem | null>(null);
   const [isRead, setIsRead] = useState(false);
+
+  // Edit & Delete content modals (Teacher)
+  const [isEditItemOpen, setIsEditItemOpen] = useState(false);
+  const [itemToDelete, setItemToDelete] = useState<LearningItem | null>(null);
 
   // Activity / Project Submission state
   const [submissions, setSubmissions] = useState<Submission[]>([]);
@@ -80,6 +94,7 @@ export default function LearningItemDetailPage() {
     if (!c || !it) return;
 
     setCourse(c);
+    setSections(LMSStore.getSections(courseId));
     setItem(it);
     setIsRead(LMSStore.isMaterialRead(itemId, user.id));
 
@@ -209,13 +224,45 @@ export default function LearningItemDetailPage() {
     loadData();
   };
 
+  const handleUpdateItem = (values: LearningItemFormValues) => {
+    if (!item) return;
+    persistLearningItemForm(values, {
+      courseId,
+      editingItem: item,
+    });
+    setIsEditItemOpen(false);
+    loadData();
+  };
+
+  const handleConfirmDeleteItem = (target: LearningItem) => {
+    LMSStore.deleteLearningItem(target.id);
+    setItemToDelete(null);
+    router.push(`/courses/${courseId}`);
+  };
+
   if (!course || !item) {
     return (
       <DashboardLayout>
         <div className="py-12 text-center text-sm text-neutral-500">
           Konten tidak ditemukan.
         </div>
-      </DashboardLayout>
+        {/* Modal Edit Konten (Teacher) */}
+      <LearningItemFormModal
+        isOpen={isEditItemOpen}
+        onClose={() => setIsEditItemOpen(false)}
+        onSubmit={handleUpdateItem}
+        mode="edit"
+        initialItem={item}
+        sections={sections}
+      />
+
+      {/* Modal Konfirmasi Hapus Konten (Teacher) */}
+      <DeleteLearningItemModal
+        item={itemToDelete}
+        onClose={() => setItemToDelete(null)}
+        onConfirm={handleConfirmDeleteItem}
+      />
+    </DashboardLayout>
     );
   }
 
@@ -266,12 +313,36 @@ export default function LearningItemDetailPage() {
               )}
             </div>
 
-            {item.due_at && (
-              <span className="text-xs text-neutral-500 flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-neutral-400" />
-                Tenggat: {new Date(item.due_at).toLocaleString('id-ID')}
-              </span>
-            )}
+            <div className="flex flex-wrap items-center gap-2">
+              {item.due_at && (
+                <span className="text-xs text-neutral-500 flex items-center gap-1.5 mr-1">
+                  <Calendar className="w-4 h-4 text-neutral-400" />
+                  Tenggat: {new Date(item.due_at).toLocaleString('id-ID')}
+                </span>
+              )}
+              {isTeacher && (
+                <>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setIsEditItemOpen(true)}
+                  >
+                    <Pencil className="w-3.5 h-3.5" />
+                    <span>Edit Konten</span>
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="danger"
+                    onClick={() => setItemToDelete(item)}
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>Hapus</span>
+                  </Button>
+                </>
+              )}
+            </div>
           </div>
 
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
@@ -781,6 +852,22 @@ export default function LearningItemDetailPage() {
           </div>
         </form>
       </Dialog>
+      {/* Modal Edit Konten (Teacher) */}
+      <LearningItemFormModal
+        isOpen={isEditItemOpen}
+        onClose={() => setIsEditItemOpen(false)}
+        onSubmit={handleUpdateItem}
+        mode="edit"
+        initialItem={item}
+        sections={sections}
+      />
+
+      {/* Modal Konfirmasi Hapus Konten (Teacher) */}
+      <DeleteLearningItemModal
+        item={itemToDelete}
+        onClose={() => setItemToDelete(null)}
+        onConfirm={handleConfirmDeleteItem}
+      />
     </DashboardLayout>
   );
 }
