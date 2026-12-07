@@ -19,9 +19,17 @@ import {
 } from '@/components/courses/course-section-modals';
 import { DeleteCourseModal } from '@/components/courses/delete-course-modal';
 import { CourseFormModal, CourseFormValues } from '@/components/courses/course-form-modal';
+import { CourseActivityPanel } from '@/components/courses/course-activity-panel';
 import { parseYouTubeVideo } from '@/lib/utils/video';
 import { exportCourseGradebookCsv, printCourseGradebookPdf } from '@/lib/utils/grade-export';
-import { Course, CourseSection, LearningItem, CourseMember, Grade } from '@/types';
+import {
+  Course,
+  CourseActivitySummary,
+  CourseSection,
+  LearningItem,
+  CourseMember,
+  Grade,
+} from '@/types';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -45,6 +53,7 @@ import {
   Clock,
   Sparkles,
   PlayCircle,
+  ChevronDown,
 } from 'lucide-react';
 
 export default function CourseDetailPage() {
@@ -58,8 +67,9 @@ export default function CourseDetailPage() {
   const [items, setItems] = useState<LearningItem[]>([]);
   const [members, setMembers] = useState<CourseMember[]>([]);
   const [grades, setGrades] = useState<Grade[]>([]);
-  const [activeTab, setActiveTab] = useState<'curriculum' | 'members' | 'grades'>('curriculum');
+  const [activeTab, setActiveTab] = useState<'curriculum' | 'members' | 'activity' | 'grades'>('curriculum');
   const [copiedCode, setCopiedCode] = useState(false);
+  const [collapsedSections, setCollapsedSections] = useState<Record<string, boolean>>({});
 
   // Modals
   const [isSectionModalOpen, setIsSectionModalOpen] = useState(false);
@@ -169,9 +179,29 @@ export default function CourseDetailPage() {
       courseId,
       editingItem: itemModalMode === 'edit' ? editingItem : null,
     });
+    setCollapsedSections((prev) => ({ ...prev, [values.section_id]: false }));
     setIsItemModalOpen(false);
     setEditingItem(null);
     loadCourseData();
+  };
+
+  const toggleSectionCollapsed = (sectionId: string) => {
+    setCollapsedSections((prev) => ({
+      ...prev,
+      [sectionId]: !prev[sectionId],
+    }));
+  };
+
+  const areAllSectionsCollapsed =
+    sections.length > 0 && sections.every((s) => Boolean(collapsedSections[s.id]));
+
+  const handleToggleAllSections = () => {
+    const nextCollapsed = !areAllSectionsCollapsed;
+    const nextState: Record<string, boolean> = {};
+    sections.forEach((s) => {
+      nextState[s.id] = nextCollapsed;
+    });
+    setCollapsedSections(nextState);
   };
 
   const handleConfirmDeleteItem = (item: LearningItem) => {
@@ -187,14 +217,34 @@ export default function CourseDetailPage() {
     }
   };
 
+  const getActivitySummaries = (): Record<string, CourseActivitySummary> => {
+    const map: Record<string, CourseActivitySummary> = {};
+    members.forEach((m) => {
+      map[m.student_id] = LMSStore.getStudentCourseActivitySummary(courseId, m.student_id);
+    });
+    return map;
+  };
+
   const handleExportCSV = () => {
     const gradableItems = items.filter((i) => i.type !== 'material');
-    exportCourseGradebookCsv(course ?? undefined, members, gradableItems, grades);
+    exportCourseGradebookCsv(
+      course ?? undefined,
+      members,
+      gradableItems,
+      grades,
+      getActivitySummaries()
+    );
   };
 
   const handlePrintPDF = () => {
     const gradableItems = items.filter((i) => i.type !== 'material');
-    printCourseGradebookPdf(course ?? undefined, members, gradableItems, grades);
+    printCourseGradebookPdf(
+      course ?? undefined,
+      members,
+      gradableItems,
+      grades,
+      getActivitySummaries()
+    );
   };
 
   if (!course) {
@@ -346,8 +396,26 @@ export default function CourseDetailPage() {
           >
             Peserta ({members.length})
           </button>
+          {isTeacher && (
+            <button
+              onClick={() => {
+                loadCourseData();
+                setActiveTab('activity');
+              }}
+              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+                activeTab === 'activity'
+                  ? 'bg-slate-100 dark:bg-neutral-800 text-neutral-900 dark:text-white'
+                  : 'text-slate-500 hover:text-neutral-900 dark:hover:text-neutral-200'
+              }`}
+            >
+              Aktivitas &amp; Poin Plus
+            </button>
+          )}
           <button
-            onClick={() => setActiveTab('grades')}
+            onClick={() => {
+              loadCourseData();
+              setActiveTab('grades');
+            }}
             className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
               activeTab === 'grades'
                 ? 'bg-slate-100 dark:bg-neutral-800 text-neutral-900 dark:text-white'
@@ -360,7 +428,29 @@ export default function CourseDetailPage() {
 
         {/* TAB 1: CURRICULUM */}
         {activeTab === 'curriculum' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
+            {sections.length > 0 && (
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-xs font-medium text-neutral-500">
+                  Klik judul modul untuk menyembunyikan atau melihat kembali daftar materi di dalamnya.
+                </p>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={handleToggleAllSections}
+                  className="whitespace-nowrap shrink-0"
+                >
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                      areAllSectionsCollapsed ? '-rotate-90' : 'rotate-0'
+                    }`}
+                  />
+                  <span>{areAllSectionsCollapsed ? 'Tampilkan Semua Modul' : 'Sembunyikan Semua'}</span>
+                </Button>
+              </div>
+            )}
+
             {sections.length === 0 ? (
               <Card className="p-8 text-center space-y-3">
                 <p className="text-xs text-neutral-500">Belum ada modul pada kelas ini.</p>
@@ -373,58 +463,88 @@ export default function CourseDetailPage() {
             ) : (
               sections.map((section) => {
                 const sectionItems = items.filter((i) => i.section_id === section.id);
+                const isCollapsed = Boolean(collapsedSections[section.id]);
 
                 return (
                   <Card key={section.id} className="overflow-hidden">
-                    <div className="p-4 sm:p-5 bg-slate-50/90 dark:bg-neutral-900/80 border-b border-neutral-200/80 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div className="flex items-center gap-3 flex-1 min-w-0">
+                    <div
+                      className={`p-4 sm:p-5 bg-slate-50/90 dark:bg-neutral-900/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                        isCollapsed
+                          ? ''
+                          : 'border-b border-neutral-200/80 dark:border-neutral-800'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => toggleSectionCollapsed(section.id)}
+                        aria-expanded={!isCollapsed}
+                        className="flex items-center gap-3 flex-1 min-w-0 text-left group/toggle cursor-pointer"
+                      >
                         <div className="w-8 h-8 rounded-xl bg-blue-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 shadow-2xs">
                           {section.position}
                         </div>
                         <div className="space-y-0.5 min-w-0">
-                          <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 truncate">
+                          <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 truncate group-hover/toggle:text-blue-600 dark:group-hover/toggle:text-blue-400 transition-colors">
                             {section.title}
                           </h3>
                           <p className="text-[11px] text-neutral-500">
                             {sectionItems.length} Materi / Tugas / Evaluasi
+                            {isCollapsed ? ' • Disembunyikan (klik untuk lihat)' : ''}
                           </p>
                         </div>
-                      </div>
+                      </button>
 
-                      {isTeacher && (
-                        <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
-                          <button
-                            type="button"
-                            onClick={() => openEditSectionModal(section)}
-                            title="Edit Modul"
-                            aria-label={`Edit ${section.title}`}
-                            className="w-8 h-8 rounded-full inline-flex items-center justify-center border border-[#e2e5ea] dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-500 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 transition-colors shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
-                          >
-                            <Pencil className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setSectionToDelete(section)}
-                            title="Hapus Modul"
-                            aria-label={`Hapus ${section.title}`}
-                            className="w-8 h-8 rounded-full inline-flex items-center justify-center border border-[#e2e5ea] dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-500 hover:text-red-600 hover:border-red-300 hover:bg-red-50/70 dark:hover:bg-red-950/40 transition-colors shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            onClick={() => openCreateItemModal(section.id)}
-                            className="whitespace-nowrap"
-                          >
-                            <Plus className="w-3.5 h-3.5 mr-1" />
-                            Tambah Konten
-                          </Button>
-                        </div>
-                      )}
+                      <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+                        {isTeacher && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => openEditSectionModal(section)}
+                              title="Edit Modul"
+                              aria-label={`Edit ${section.title}`}
+                              className="w-8 h-8 rounded-full inline-flex items-center justify-center border border-[#e2e5ea] dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-500 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 transition-colors shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
+                            >
+                              <Pencil className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setSectionToDelete(section)}
+                              title="Hapus Modul"
+                              aria-label={`Hapus ${section.title}`}
+                              className="w-8 h-8 rounded-full inline-flex items-center justify-center border border-[#e2e5ea] dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-500 hover:text-red-600 hover:border-red-300 hover:bg-red-50/70 dark:hover:bg-red-950/40 transition-colors shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => openCreateItemModal(section.id)}
+                              className="whitespace-nowrap"
+                            >
+                              <Plus className="w-3.5 h-3.5 mr-1" />
+                              Tambah Konten
+                            </Button>
+                          </>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => toggleSectionCollapsed(section.id)}
+                          title={isCollapsed ? 'Lihat Isi Modul' : 'Sembunyikan Isi Modul'}
+                          aria-label={isCollapsed ? `Tampilkan isi ${section.title}` : `Sembunyikan isi ${section.title}`}
+                          aria-expanded={!isCollapsed}
+                          className="w-8 h-8 rounded-full inline-flex items-center justify-center border border-[#e2e5ea] dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-500 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 transition-colors shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
+                        >
+                          <ChevronDown
+                            className={`w-4 h-4 transition-transform duration-200 ${
+                              isCollapsed ? '-rotate-90' : 'rotate-0'
+                            }`}
+                          />
+                        </button>
+                      </div>
                     </div>
 
-                    <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                    {!isCollapsed && (
+                      <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
                       {sectionItems.length === 0 ? (
                         <div className="p-6 text-center text-xs text-neutral-400">
                           Belum ada item materi di modul ini.
@@ -572,7 +692,8 @@ export default function CourseDetailPage() {
                           );
                         })
                       )}
-                    </div>
+                      </div>
+                    )}
                   </Card>
                 );
               })
@@ -640,14 +761,25 @@ export default function CourseDetailPage() {
           </Card>
         )}
 
+        {/* TAB: STUDENT ACTIVITY & BONUS POINTS */}
+        {activeTab === 'activity' && isTeacher && (
+          <CourseActivityPanel
+            course={course}
+            members={members}
+            items={items}
+            grades={grades}
+            onBonusConfigUpdated={loadCourseData}
+          />
+        )}
+
         {/* TAB 3: GRADEBOOK */}
         {activeTab === 'grades' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className="text-sm font-semibold">Rekap Nilai Siswa</h3>
                 <p className="text-xs text-neutral-500">
-                  Ringkasan nilai aktivitas, project, dan evaluasi pilihan ganda per peserta.
+                  Ringkasan nilai tugas, project, kuis, serta poin plus aktivitas (login, cek materi, &amp; durasi video) yang otomatis masuk ke nilai evaluasi akhir.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -677,12 +809,17 @@ export default function CourseDetailPage() {
                           </span>
                         </th>
                       ))}
-                    <th className="p-3.5 pr-5 text-center">Rata-rata</th>
+                    <th className="p-3.5 text-center">Poin Plus</th>
+                    <th className="p-3.5 pr-5 text-center">Evaluasi Akhir</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
                   {members.map((member) => {
                     const nonMaterialItems = items.filter((i) => i.type !== 'material');
+                    const activitySummary = LMSStore.getStudentCourseActivitySummary(
+                      courseId,
+                      member.student_id
+                    );
                     let totalScore = 0;
                     let totalMax = 0;
 
@@ -721,21 +858,30 @@ export default function CourseDetailPage() {
                           );
                         })}
 
+                        <td className="p-3.5 text-center font-mono">
+                          <Badge size="sm" variant="yellow">
+                            +{activitySummary.bonus_points}
+                          </Badge>
+                        </td>
+
                         <td className="p-3.5 pr-5 text-center font-bold font-mono">
-                          {totalMax > 0 ? (
-                            <Badge
-                              variant={
-                                (totalScore / totalMax) * 100 >= 70
-                                  ? 'success'
-                                  : 'warning'
-                              }
-                              size="sm"
-                            >
-                              {((totalScore / totalMax) * 100).toFixed(0)}%
-                            </Badge>
-                          ) : (
-                            '0%'
-                          )}
+                          {(() => {
+                            const basePct = totalMax > 0 ? (totalScore / totalMax) * 100 : 0;
+                            const finalPct = Math.min(100, basePct + activitySummary.bonus_points);
+                            return (
+                              <div className="inline-flex flex-col items-center gap-0.5">
+                                <Badge
+                                  variant={finalPct >= 70 ? 'success' : 'warning'}
+                                  size="sm"
+                                >
+                                  {finalPct.toFixed(1)}%
+                                </Badge>
+                                <span className="text-[9px] font-normal text-neutral-400">
+                                  Dasar {basePct.toFixed(0)}% + {activitySummary.bonus_points}
+                                </span>
+                              </div>
+                            );
+                          })()}
                         </td>
                       </tr>
                     );

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import confetti from 'canvas-confetti';
@@ -48,6 +48,7 @@ import {
 } from 'lucide-react';
 import { parseYouTubeVideo } from '@/lib/utils/video';
 import { exportItemGradesCsv } from '@/lib/utils/grade-export';
+import { formatDuration } from '@/lib/utils/format';
 
 export default function LearningItemDetailPage() {
   const params = useParams();
@@ -89,6 +90,13 @@ export default function LearningItemDetailPage() {
   // Student's grade for this item
   const [myGrade, setMyGrade] = useState<Grade | null>(null);
 
+  // Material & Video engagement tracking
+  const [openSeconds, setOpenSeconds] = useState(0);
+  const [videoWatchSeconds, setVideoWatchSeconds] = useState(0);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const isVideoPlayingRef = useRef(false);
+  const videoIframeRef = useRef<HTMLIFrameElement | null>(null);
+
   const loadData = () => {
     const c = LMSStore.getCourse(courseId);
     const it = LMSStore.getItem(itemId);
@@ -127,6 +135,64 @@ export default function LearningItemDetailPage() {
   useEffect(() => {
     loadData();
   }, [courseId, itemId, user.id]);
+
+  useEffect(() => {
+    if (!courseId || !itemId || !user?.id || user.id === 'guest') return;
+
+    LMSStore.recordItemOpened(courseId, itemId, user.id);
+    const existing = LMSStore.getMaterialActivities(courseId).find(
+      (m) => m.learning_item_id === itemId && m.student_id === user.id
+    );
+    if (existing) {
+      setOpenSeconds(existing.open_seconds);
+      setVideoWatchSeconds(existing.video_watch_seconds);
+    }
+
+    const handleYoutubeMessage = (event: MessageEvent) => {
+      if (!event.origin.includes('youtube.com')) return;
+      try {
+        const parsed = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+        const playerState =
+          parsed?.event === 'onStateChange'
+            ? parsed.info
+            : parsed?.info?.playerState;
+        if (typeof playerState === 'number') {
+          const playing = playerState === 1;
+          isVideoPlayingRef.current = playing;
+          setIsVideoPlaying(playing);
+        }
+      } catch {
+        // Ignore non-JSON YouTube messages
+      }
+    };
+
+    window.addEventListener('message', handleYoutubeMessage);
+
+    const interval = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      const iframeFocused =
+        Boolean(videoIframeRef.current) && document.activeElement === videoIframeRef.current;
+      const watchTick = isVideoPlayingRef.current || iframeFocused ? 5 : 0;
+
+      LMSStore.trackMaterialTime({
+        courseId,
+        itemId,
+        studentId: user.id,
+        openSeconds: 5,
+        videoWatchSeconds: watchTick,
+      });
+
+      setOpenSeconds((prev) => prev + 5);
+      if (watchTick > 0) {
+        setVideoWatchSeconds((prev) => prev + watchTick);
+      }
+    }, 5000);
+
+    return () => {
+      window.removeEventListener('message', handleYoutubeMessage);
+      window.clearInterval(interval);
+    };
+  }, [courseId, itemId, user?.id]);
 
   const handleMarkAsRead = () => {
     LMSStore.markMaterialAsRead(itemId, user.id);
@@ -375,20 +441,28 @@ export default function LearningItemDetailPage() {
         {/* Content Body */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm flex items-center gap-2">
-              {youtubeVideo && <PlayCircle className="w-4 h-4 text-blue-600" />}
-              <span>{item.type === 'material' ? 'Isi Materi' : 'Instruksi & Panduan'}</span>
-            </CardTitle>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <CardTitle className="text-sm flex items-center gap-2">
+                {youtubeVideo && <PlayCircle className="w-4 h-4 text-blue-600" />}
+                <span>{item.type === 'material' ? 'Isi Materi' : 'Instruksi & Panduan'}</span>
+              </CardTitle>
+              <span className="text-[11px] font-mono text-neutral-500 bg-neutral-100 dark:bg-neutral-800 px-2.5 py-0.5 rounded-full">
+                Waktu buka: {formatDuration(openSeconds)}
+              </span>
+            </div>
           </CardHeader>
           <CardContent className="space-y-5">
             {youtubeVideo && (
               <div className="rounded-2xl border border-[#e6e8ec] dark:border-neutral-800 bg-slate-50/80 dark:bg-neutral-950/60 p-4 sm:p-6 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="blue" size="sm">
                       <PlayCircle className="w-3 h-3" />
                       {youtubeVideo.isShort ? 'Video Singkat (YouTube Shorts)' : 'Video Pembelajaran'}
                     </Badge>
+                    <span className="text-[11px] font-mono text-neutral-500 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-2.5 py-0.5 rounded-full">
+                      Ditonton: {formatDuration(videoWatchSeconds)}{isVideoPlaying ? ' • Aktif' : ''}
+                    </span>
                   </div>
                   <a
                     href={youtubeVideo.watchUrl}
@@ -409,11 +483,22 @@ export default function LearningItemDetailPage() {
                   }
                 >
                   <iframe
+                    ref={videoIframeRef}
                     src={youtubeVideo.embedUrl}
                     title={item.title}
                     className="w-full h-full"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
+                    onLoad={() => {
+                      try {
+                        videoIframeRef.current?.contentWindow?.postMessage(
+                          JSON.stringify({ event: 'listening', id: 1 }),
+                          'https://www.youtube.com'
+                        );
+                      } catch {
+                        // ignore cross-origin restrictions
+                      }
+                    }}
                   />
                 </div>
               </div>

@@ -149,3 +149,59 @@ export interface MaterialRead {
   student_id: string;
   completed_at: string;
 }
+
+export interface StudentActivityLog {
+  id: string;
+  student_id: string;
+  course_id?: string; // undefined = global session log, defined = per-course active time
+  login_count: number;
+  login_seconds: number;
+  last_login_at: string;
+  last_active_at: string;
+}
+
+export interface MaterialActivity {
+  id: string;
+  course_id: string;
+  learning_item_id: string;
+  student_id: string;
+  opened_count: number;
+  checked: boolean;
+  open_seconds: number;
+  video_watch_seconds: number;
+  last_opened_at: string;
+}
+
+export interface MaterialActivityItemDetail {
+  item_id: string;
+  title: string;
+  has_video: boolean;
+  checked: boolean;
+  is_completed: boolean;
+  opened_count: number;
+  open_seconds: number;
+  video_watch_seconds: number;
+  last_opened_at?: string;
+}
+
+export interface CourseActivitySummary {
+  student_id: string;
+  course_id: string;
+  login_count: number;
+  login_seconds: number;
+  class_seconds: number;
+  total_materials: number;
+  checked_materials: number;
+  material_open_seconds: number;
+  video_watch_seconds: number;
+  bonus_points: number;
+  max_bonus_points: number;
+  breakdown: {
+    material_check_points: number;
+    duration_points: number;
+    attendance_points: number;
+  };
+  last_login_at?: string;
+  last_active_at?: string;
+  items: MaterialActivityItemDetail[];
+}

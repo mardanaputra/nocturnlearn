@@ -11,6 +11,9 @@ import {
   AssessmentAttempt,
   Grade,
   MaterialRead,
+  StudentActivityLog,
+  MaterialActivity,
+  CourseActivitySummary,
   UserRole,
 } from '@/types';
 import {
@@ -24,8 +27,11 @@ import {
   INITIAL_ATTEMPTS,
   INITIAL_GRADES,
   INITIAL_READS,
+  INITIAL_ACTIVITY_LOGS,
+  INITIAL_MATERIAL_ACTIVITIES,
 } from './mock-data';
 import { buildCsvContent } from '@/lib/utils/grade-export';
+import { parseYouTubeVideo } from '@/lib/utils/video';
 
 const STORAGE_KEYS = {
   CURRENT_USER: 'nocturn_current_user',
@@ -39,6 +45,9 @@ const STORAGE_KEYS = {
   ATTEMPTS: 'nocturn_attempts',
   GRADES: 'nocturn_grades',
   READS: 'nocturn_reads',
+  ACTIVITY_LOGS: 'nocturn_activity_logs',
+  MATERIAL_ACTIVITIES: 'nocturn_material_activities',
+  BONUS_CONFIG: 'nocturn_course_bonus_config',
   DELETED_IDS: 'nocturn_deleted_ids',
 };
 
@@ -183,6 +192,14 @@ export class LMSStore {
     setStorage(
       STORAGE_KEYS.GRADES,
       this.getGrades().filter((g) => g.course_id !== courseId)
+    );
+    setStorage(
+      STORAGE_KEYS.ACTIVITY_LOGS,
+      this.getActivityLogs().filter((a) => a.course_id !== courseId)
+    );
+    setStorage(
+      STORAGE_KEYS.MATERIAL_ACTIVITIES,
+      this.getMaterialActivities().filter((m) => m.course_id !== courseId)
     );
   }
 
@@ -388,6 +405,10 @@ export class LMSStore {
       STORAGE_KEYS.GRADES,
       this.getGrades().filter((g) => g.learning_item_id !== itemId)
     );
+    setStorage(
+      STORAGE_KEYS.MATERIAL_ACTIVITIES,
+      this.getMaterialActivities().filter((m) => m.learning_item_id !== itemId)
+    );
   }
 
   // Material Reads
@@ -402,6 +423,24 @@ export class LMSStore {
   }
 
   static markMaterialAsRead(itemId: string, studentId: string): void {
+    const item = this.getItem(itemId);
+    if (item) {
+      const activities = this.getMaterialActivities();
+      const idx = activities.findIndex(
+        (m) => m.learning_item_id === itemId && m.student_id === studentId
+      );
+      if (idx >= 0) {
+        activities[idx] = {
+          ...activities[idx],
+          checked: true,
+          last_opened_at: new Date().toISOString(),
+        };
+        setStorage(STORAGE_KEYS.MATERIAL_ACTIVITIES, activities);
+      } else {
+        this.recordItemOpened(item.course_id, itemId, studentId);
+      }
+    }
+
     if (this.isMaterialRead(itemId, studentId)) return;
     const reads = this.getReads();
     reads.push({
@@ -411,6 +450,259 @@ export class LMSStore {
       completed_at: new Date().toISOString(),
     });
     setStorage(STORAGE_KEYS.READS, reads);
+  }
+
+  // Student Activity, Video Watch Time, & Bonus Points
+  static getCourseMaxBonusPoints(courseId: string): number {
+    const config = getStorage<Record<string, number>>(STORAGE_KEYS.BONUS_CONFIG, {});
+    const val = config[courseId];
+    return typeof val === 'number' && !Number.isNaN(val) ? Math.max(0, Math.min(30, val)) : 10;
+  }
+
+  static setCourseMaxBonusPoints(courseId: string, maxBonus: number): void {
+    const safe = Math.max(0, Math.min(30, Math.round(maxBonus)));
+    const config = getStorage<Record<string, number>>(STORAGE_KEYS.BONUS_CONFIG, {});
+    config[courseId] = safe;
+    setStorage(STORAGE_KEYS.BONUS_CONFIG, config);
+  }
+
+  static getActivityLogs(): StudentActivityLog[] {
+    return getStorage<StudentActivityLog[]>(STORAGE_KEYS.ACTIVITY_LOGS, INITIAL_ACTIVITY_LOGS);
+  }
+
+  static getMaterialActivities(courseId?: string): MaterialActivity[] {
+    const list = getStorage<MaterialActivity[]>(
+      STORAGE_KEYS.MATERIAL_ACTIVITIES,
+      INITIAL_MATERIAL_ACTIVITIES
+    );
+    return courseId ? list.filter((m) => m.course_id === courseId) : list;
+  }
+
+  static recordUserLogin(studentId: string): void {
+    if (typeof window === 'undefined' || !studentId) return;
+    const now = new Date().toISOString();
+    const logs = this.getActivityLogs();
+    const globalIdx = logs.findIndex((l) => l.student_id === studentId && !l.course_id);
+
+    if (globalIdx >= 0) {
+      logs[globalIdx] = {
+        ...logs[globalIdx],
+        login_count: logs[globalIdx].login_count + 1,
+        last_login_at: now,
+        last_active_at: now,
+      };
+    } else {
+      logs.push({
+        id: `act-global-${studentId}-${Date.now()}`,
+        student_id: studentId,
+        login_count: 1,
+        login_seconds: 0,
+        last_login_at: now,
+        last_active_at: now,
+      });
+    }
+    setStorage(STORAGE_KEYS.ACTIVITY_LOGS, logs);
+  }
+
+  static trackActiveTime(data: { studentId: string; courseId?: string; seconds: number }): void {
+    if (typeof window === 'undefined' || !data.studentId || data.seconds <= 0) return;
+    const now = new Date().toISOString();
+    const logs = this.getActivityLogs();
+
+    const upsertLog = (courseId?: string) => {
+      const idx = logs.findIndex(
+        (l) => l.student_id === data.studentId && (l.course_id || '') === (courseId || '')
+      );
+      if (idx >= 0) {
+        logs[idx] = {
+          ...logs[idx],
+          login_seconds: logs[idx].login_seconds + data.seconds,
+          last_active_at: now,
+        };
+      } else {
+        logs.push({
+          id: `act-${courseId || 'global'}-${data.studentId}-${Date.now()}`,
+          student_id: data.studentId,
+          course_id: courseId,
+          login_count: 1,
+          login_seconds: data.seconds,
+          last_login_at: now,
+          last_active_at: now,
+        });
+      }
+    };
+
+    upsertLog(undefined);
+    if (data.courseId) {
+      upsertLog(data.courseId);
+    }
+
+    setStorage(STORAGE_KEYS.ACTIVITY_LOGS, logs);
+  }
+
+  static recordItemOpened(courseId: string, itemId: string, studentId: string): void {
+    if (typeof window === 'undefined' || !courseId || !itemId || !studentId) return;
+    const now = new Date().toISOString();
+    const activities = this.getMaterialActivities();
+    const idx = activities.findIndex(
+      (m) => m.learning_item_id === itemId && m.student_id === studentId
+    );
+
+    if (idx >= 0) {
+      activities[idx] = {
+        ...activities[idx],
+        opened_count: activities[idx].opened_count + 1,
+        checked: true,
+        last_opened_at: now,
+      };
+    } else {
+      activities.push({
+        id: `mat-act-${itemId}-${studentId}-${Date.now()}`,
+        course_id: courseId,
+        learning_item_id: itemId,
+        student_id: studentId,
+        opened_count: 1,
+        checked: true,
+        open_seconds: 0,
+        video_watch_seconds: 0,
+        last_opened_at: now,
+      });
+    }
+    setStorage(STORAGE_KEYS.MATERIAL_ACTIVITIES, activities);
+  }
+
+  static trackMaterialTime(data: {
+    courseId: string;
+    itemId: string;
+    studentId: string;
+    openSeconds: number;
+    videoWatchSeconds: number;
+  }): void {
+    if (typeof window === 'undefined' || !data.studentId) return;
+    const now = new Date().toISOString();
+    const activities = this.getMaterialActivities();
+    const idx = activities.findIndex(
+      (m) => m.learning_item_id === data.itemId && m.student_id === data.studentId
+    );
+
+    if (idx >= 0) {
+      activities[idx] = {
+        ...activities[idx],
+        checked: true,
+        open_seconds: activities[idx].open_seconds + Math.max(0, data.openSeconds),
+        video_watch_seconds:
+          activities[idx].video_watch_seconds + Math.max(0, data.videoWatchSeconds),
+        last_opened_at: now,
+      };
+    } else {
+      activities.push({
+        id: `mat-act-${data.itemId}-${data.studentId}-${Date.now()}`,
+        course_id: data.courseId,
+        learning_item_id: data.itemId,
+        student_id: data.studentId,
+        opened_count: 1,
+        checked: true,
+        open_seconds: Math.max(0, data.openSeconds),
+        video_watch_seconds: Math.max(0, data.videoWatchSeconds),
+        last_opened_at: now,
+      });
+    }
+    setStorage(STORAGE_KEYS.MATERIAL_ACTIVITIES, activities);
+  }
+
+  static getStudentCourseActivitySummary(courseId: string, studentId: string): CourseActivitySummary {
+    const allLogs = this.getActivityLogs();
+    const globalLog = allLogs.find((l) => l.student_id === studentId && !l.course_id);
+    const courseLog = allLogs.find((l) => l.student_id === studentId && l.course_id === courseId);
+
+    const courseItems = this.getItems(courseId);
+    const materialItems = courseItems.filter((i) => i.type === 'material');
+    const reads = this.getReads();
+    const matActivities = this.getMaterialActivities(courseId).filter(
+      (m) => m.student_id === studentId
+    );
+
+    const itemDetails = materialItems.map((item) => {
+      const act = matActivities.find((m) => m.learning_item_id === item.id);
+      const isCompleted = reads.some(
+        (r) => r.learning_item_id === item.id && r.student_id === studentId
+      );
+      const checked = Boolean(act?.checked || isCompleted);
+      return {
+        item_id: item.id,
+        title: item.title,
+        has_video: Boolean(parseYouTubeVideo(item.video_url || item.file_url)),
+        checked,
+        is_completed: isCompleted,
+        opened_count: act?.opened_count || (isCompleted ? 1 : 0),
+        open_seconds: act?.open_seconds || 0,
+        video_watch_seconds: act?.video_watch_seconds || 0,
+        last_opened_at: act?.last_opened_at,
+      };
+    });
+
+    // Also include watch/open time recorded on non-material items if any have video
+    const otherVideoActivities = matActivities.filter(
+      (m) => !materialItems.some((mat) => mat.id === m.learning_item_id)
+    );
+
+    const checkedMaterials = itemDetails.filter((d) => d.checked).length;
+    const materialOpenSeconds =
+      itemDetails.reduce((sum, d) => sum + d.open_seconds, 0) +
+      otherVideoActivities.reduce((sum, m) => sum + m.open_seconds, 0);
+    const videoWatchSeconds =
+      itemDetails.reduce((sum, d) => sum + d.video_watch_seconds, 0) +
+      otherVideoActivities.reduce((sum, m) => sum + m.video_watch_seconds, 0);
+
+    const classSeconds = Math.max(
+      courseLog?.login_seconds || 0,
+      materialOpenSeconds
+    );
+
+    const maxBonusPoints = this.getCourseMaxBonusPoints(courseId);
+    const totalMaterials = materialItems.length;
+
+    const materialCheckPoints =
+      totalMaterials > 0
+        ? (checkedMaterials / totalMaterials) * (maxBonusPoints * 0.4)
+        : 0;
+
+    const targetContentSeconds = Math.max(120, totalMaterials * 120);
+    const totalContentSeconds = materialOpenSeconds + videoWatchSeconds;
+    const durationPoints =
+      totalContentSeconds > 0
+        ? Math.min(1, totalContentSeconds / targetContentSeconds) * (maxBonusPoints * 0.4)
+        : 0;
+
+    const attendancePoints =
+      classSeconds > 0
+        ? Math.min(1, classSeconds / 300) * (maxBonusPoints * 0.2)
+        : 0;
+
+    const rawTotal = materialCheckPoints + durationPoints + attendancePoints;
+    const bonusPoints = Math.min(maxBonusPoints, Number(rawTotal.toFixed(1)));
+
+    return {
+      student_id: studentId,
+      course_id: courseId,
+      login_count: globalLog?.login_count || courseLog?.login_count || 0,
+      login_seconds: globalLog?.login_seconds || classSeconds,
+      class_seconds: classSeconds,
+      total_materials: totalMaterials,
+      checked_materials: checkedMaterials,
+      material_open_seconds: materialOpenSeconds,
+      video_watch_seconds: videoWatchSeconds,
+      bonus_points: bonusPoints,
+      max_bonus_points: maxBonusPoints,
+      breakdown: {
+        material_check_points: Number(materialCheckPoints.toFixed(1)),
+        duration_points: Number(durationPoints.toFixed(1)),
+        attendance_points: Number(attendancePoints.toFixed(1)),
+      },
+      last_login_at: globalLog?.last_login_at || courseLog?.last_login_at,
+      last_active_at: courseLog?.last_active_at || globalLog?.last_active_at,
+      items: itemDetails,
+    };
   }
 
   // Submissions (Activities & Projects)
@@ -777,6 +1069,16 @@ export class LMSStore {
         r.student_id === legacyStudentId ? { ...r, student_id: profile.id } : r
       );
       setStorage(STORAGE_KEYS.READS, reads);
+
+      const activityLogs = this.getActivityLogs().map((a) =>
+        a.student_id === legacyStudentId ? { ...a, student_id: profile.id } : a
+      );
+      setStorage(STORAGE_KEYS.ACTIVITY_LOGS, activityLogs);
+
+      const materialActivities = this.getMaterialActivities().map((m) =>
+        m.student_id === legacyStudentId ? { ...m, student_id: profile.id } : m
+      );
+      setStorage(STORAGE_KEYS.MATERIAL_ACTIVITIES, materialActivities);
     }
   }
 
@@ -794,6 +1096,9 @@ export class LMSStore {
     window.localStorage.removeItem(STORAGE_KEYS.ATTEMPTS);
     window.localStorage.removeItem(STORAGE_KEYS.GRADES);
     window.localStorage.removeItem(STORAGE_KEYS.READS);
+    window.localStorage.removeItem(STORAGE_KEYS.ACTIVITY_LOGS);
+    window.localStorage.removeItem(STORAGE_KEYS.MATERIAL_ACTIVITIES);
+    window.localStorage.removeItem(STORAGE_KEYS.BONUS_CONFIG);
     window.localStorage.removeItem(STORAGE_KEYS.DELETED_IDS);
   }
 }

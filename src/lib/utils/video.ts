@@ -43,7 +43,7 @@ export function parseYouTubeVideo(url?: string | null): ParsedYouTubeVideo | nul
 
     return {
       videoId,
-      embedUrl: `https://www.youtube.com/embed/${videoId}?rel=0`,
+      embedUrl: `https://www.youtube.com/embed/${videoId}?rel=0&enablejsapi=1&playsinline=1`,
       watchUrl: isShort
         ? `https://www.youtube.com/shorts/${videoId}`
         : `https://www.youtube.com/watch?v=${videoId}`,

@@ -5,31 +5,61 @@ import Link from 'next/link';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { useAuth } from '@/lib/context/auth-context';
 import { LMSStore } from '@/lib/store/lms-store';
-import { Grade, Course } from '@/types';
+import { Grade, Course, CourseActivitySummary } from '@/types';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, MessageSquare, Download, Printer } from 'lucide-react';
+import { ArrowRight, MessageSquare, Download, Printer, Sparkles, Clock, PlayCircle, BookOpenCheck } from 'lucide-react';
 import { exportStudentGradesCsv, printStudentGradesPdf } from '@/lib/utils/grade-export';
+import { formatDuration } from '@/lib/utils/format';
 
 export default function MyGradesPage() {
   const { user } = useAuth();
   const [grades, setGrades] = useState<Grade[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
+  const [enrolledCourses, setEnrolledCourses] = useState<Course[]>([]);
   const [selectedCourseId, setSelectedCourseId] = useState<string>('all');
 
   useEffect(() => {
-    setGrades(LMSStore.getStudentGrades(user.id));
-    setCourses(LMSStore.getCourses());
+    const studentGrades = LMSStore.getStudentGrades(user.id);
+    const allCourses = LMSStore.getCourses();
+    const enrolled = LMSStore.getStudentEnrolledCourses(user.id);
+
+    setGrades(studentGrades);
+    setCourses(allCourses);
+    setEnrolledCourses(enrolled);
   }, [user.id]);
 
-  const studentCourseIds = Array.from(new Set(grades.map((g) => g.course_id)));
+  const studentCourseIds = Array.from(
+    new Set([...grades.map((g) => g.course_id), ...enrolledCourses.map((c) => c.id)])
+  );
   const studentCourses = courses.filter((c) => studentCourseIds.includes(c.id));
   const filteredGrades =
     selectedCourseId === 'all'
       ? grades
       : grades.filter((g) => g.course_id === selectedCourseId);
   const selectedCourse = courses.find((c) => c.id === selectedCourseId);
+
+  const relevantCourses =
+    selectedCourseId === 'all'
+      ? studentCourses
+      : studentCourses.filter((c) => c.id === selectedCourseId);
+
+  const activitySummaries: { course: Course; summary: CourseActivitySummary }[] =
+    relevantCourses.map((course) => ({
+      course,
+      summary: LMSStore.getStudentCourseActivitySummary(course.id, user.id),
+    }));
+
+  const effectiveBonusPoints =
+    activitySummaries.length > 0
+      ? Number(
+          (
+            activitySummaries.reduce((sum, entry) => sum + entry.summary.bonus_points, 0) /
+            activitySummaries.length
+          ).toFixed(1)
+        )
+      : 0;
 
   let totalEarned = 0;
   let totalMax = 0;
@@ -38,16 +68,17 @@ export default function MyGradesPage() {
     totalMax += g.max_score;
   });
 
-  const overallAverage = totalMax > 0 ? ((totalEarned / totalMax) * 100).toFixed(1) : '0';
+  const baseAverage = totalMax > 0 ? Number(((totalEarned / totalMax) * 100).toFixed(1)) : 0;
+  const finalAverage = Math.min(100, Number((baseAverage + effectiveBonusPoints).toFixed(1)));
 
   const handleDownloadCSV = () => {
-    if (filteredGrades.length === 0) return;
-    exportStudentGradesCsv(user, filteredGrades, courses, selectedCourse);
+    if (filteredGrades.length === 0 && activitySummaries.length === 0) return;
+    exportStudentGradesCsv(user, filteredGrades, courses, selectedCourse, effectiveBonusPoints);
   };
 
   const handlePrintPDF = () => {
-    if (filteredGrades.length === 0) return;
-    printStudentGradesPdf(user, filteredGrades, courses, selectedCourse);
+    if (filteredGrades.length === 0 && activitySummaries.length === 0) return;
+    printStudentGradesPdf(user, filteredGrades, courses, selectedCourse, effectiveBonusPoints);
   };
 
   return (
@@ -84,7 +115,7 @@ export default function MyGradesPage() {
               size="sm"
               variant="outline"
               onClick={handlePrintPDF}
-              disabled={filteredGrades.length === 0}
+              disabled={filteredGrades.length === 0 && activitySummaries.length === 0}
             >
               <Printer className="w-4 h-4 mr-1.5" />
               Cetak / PDF
@@ -93,7 +124,7 @@ export default function MyGradesPage() {
               size="sm"
               variant="blue"
               onClick={handleDownloadCSV}
-              disabled={filteredGrades.length === 0}
+              disabled={filteredGrades.length === 0 && activitySummaries.length === 0}
             >
               <Download className="w-4 h-4 mr-1.5" />
               Unduh Nilai (CSV)
@@ -102,10 +133,10 @@ export default function MyGradesPage() {
         </div>
 
         {/* Summary Card */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card className="p-5 border-t-2 border-t-blue-600">
             <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
-              Total Tugas & Kuis Dinilai
+              Total Tugas &amp; Kuis Dinilai
             </span>
             <div className="mt-2 text-3xl font-extrabold font-mono text-neutral-900 dark:text-neutral-100 tabular-nums">
               {filteredGrades.length}
@@ -121,20 +152,85 @@ export default function MyGradesPage() {
             </div>
           </Card>
 
-          <Card className="p-5 border-t-2 border-t-blue-600">
-            <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
-              Rata-rata Kumulatif
+          <Card className="p-5 border-t-2 border-t-amber-500">
+            <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              Poin Plus Aktivitas
             </span>
             <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-3xl font-extrabold font-mono text-blue-600 dark:text-blue-400 tabular-nums">
-                {overallAverage}%
+              <span className="text-3xl font-extrabold font-mono text-amber-600 dark:text-amber-400 tabular-nums">
+                +{effectiveBonusPoints}
               </span>
-              <Badge variant={Number(overallAverage) >= 75 ? 'success' : 'warning'} size="sm">
-                {Number(overallAverage) >= 75 ? 'Sangat Baik' : 'Cukup'}
-              </Badge>
+              <span className="text-xs text-neutral-400">poin</span>
             </div>
           </Card>
+
+          <Card className="p-5 border-t-2 border-t-blue-600">
+            <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
+              Nilai Evaluasi Akhir
+            </span>
+            <div className="mt-2 flex items-baseline gap-2 flex-wrap">
+              <span className="text-3xl font-extrabold font-mono text-blue-600 dark:text-blue-400 tabular-nums">
+                {finalAverage.toFixed(1)}%
+              </span>
+              <Badge variant={finalAverage >= 75 ? 'success' : 'warning'} size="sm">
+                {finalAverage >= 75 ? 'Sangat Baik' : 'Cukup'}
+              </Badge>
+            </div>
+            <p className="text-[10px] text-neutral-400 mt-1">
+              Dasar {baseAverage}% + Poin Plus {effectiveBonusPoints}
+            </p>
+          </Card>
         </div>
+
+        {/* Activity & Bonus Breakdown */}
+        {activitySummaries.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-sm flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-amber-500" />
+                <span>Poin Plus Aktivitas Belajar &amp; Tonton Video</span>
+              </CardTitle>
+              <CardDescription>
+                Keaktifan login di kelas, pengecekan materi, serta durasi membaca materi dan menonton video otomatis menambah nilai evaluasi Anda.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="p-0">
+              <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                {activitySummaries.map(({ course, summary }) => (
+                  <div
+                    key={course.id}
+                    className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                  >
+                    <div className="space-y-1">
+                      <div className="font-bold text-neutral-900 dark:text-neutral-100">
+                        [{course.code}] {course.title}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-neutral-500">
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="w-3.5 h-3.5 text-blue-600" />
+                          Login kelas: {formatDuration(summary.class_seconds)}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <BookOpenCheck className="w-3.5 h-3.5 text-emerald-500" />
+                          Materi dicek: {summary.checked_materials}/{summary.total_materials}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <PlayCircle className="w-3.5 h-3.5 text-indigo-500" />
+                          Video: {formatDuration(summary.video_watch_seconds)} • Baca: {formatDuration(summary.material_open_seconds)}
+                        </span>
+                      </div>
+                    </div>
+
+                    <Badge size="sm" variant="yellow" className="self-start sm:self-center shrink-0">
+                      +{summary.bonus_points} / {summary.max_bonus_points} Poin Plus
+                    </Badge>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Detailed Grades List */}
         <Card>

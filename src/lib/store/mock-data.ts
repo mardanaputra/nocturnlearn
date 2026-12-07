@@ -10,6 +10,8 @@ import {
   AssessmentAttempt,
   Grade,
   MaterialRead,
+  StudentActivityLog,
+  MaterialActivity,
 } from '@/types';
 import algoCatalog from './algorithm-courses.json';
 
@@ -397,6 +399,113 @@ export const INITIAL_READS: MaterialRead[] = [
     learning_item_id: 'item-1',
     student_id: 'user-student-1',
     completed_at: '2026-11-14T10:00:00Z',
+  },
+  {
+    id: 'read-2',
+    learning_item_id: 'item-video-sejarah-algo',
+    student_id: 'user-student-1',
+    completed_at: '2026-11-14T09:15:00Z',
+  },
+];
+
+export const INITIAL_ACTIVITY_LOGS: StudentActivityLog[] = [
+  {
+    id: 'act-global-siti',
+    student_id: 'user-student-1',
+    login_count: 8,
+    login_seconds: 2640,
+    last_login_at: '2026-12-07T08:30:00Z',
+    last_active_at: '2026-12-07T09:14:00Z',
+  },
+  {
+    id: 'act-c1-siti',
+    student_id: 'user-student-1',
+    course_id: 'course-1',
+    login_count: 5,
+    login_seconds: 1320,
+    last_login_at: '2026-12-07T08:30:00Z',
+    last_active_at: '2026-12-07T08:52:00Z',
+  },
+  {
+    id: 'act-global-ahmad',
+    student_id: 'user-student-2',
+    login_count: 4,
+    login_seconds: 960,
+    last_login_at: '2026-12-06T19:10:00Z',
+    last_active_at: '2026-12-06T19:26:00Z',
+  },
+  {
+    id: 'act-c1-ahmad',
+    student_id: 'user-student-2',
+    course_id: 'course-1',
+    login_count: 3,
+    login_seconds: 450,
+    last_login_at: '2026-12-06T19:10:00Z',
+    last_active_at: '2026-12-06T19:18:00Z',
+  },
+  {
+    id: 'act-global-rizky',
+    student_id: 'user-student-3',
+    login_count: 2,
+    login_seconds: 240,
+    last_login_at: '2026-12-05T14:05:00Z',
+    last_active_at: '2026-12-05T14:09:00Z',
+  },
+  {
+    id: 'act-c1-rizky',
+    student_id: 'user-student-3',
+    course_id: 'course-1',
+    login_count: 1,
+    login_seconds: 95,
+    last_login_at: '2026-12-05T14:05:00Z',
+    last_active_at: '2026-12-05T14:06:35Z',
+  },
+];
+
+export const INITIAL_MATERIAL_ACTIVITIES: MaterialActivity[] = [
+  {
+    id: 'mat-act-1',
+    course_id: 'course-1',
+    learning_item_id: 'item-video-sejarah-algo',
+    student_id: 'user-student-1',
+    opened_count: 3,
+    checked: true,
+    open_seconds: 185,
+    video_watch_seconds: 145,
+    last_opened_at: '2026-12-07T08:40:00Z',
+  },
+  {
+    id: 'mat-act-2',
+    course_id: 'course-1',
+    learning_item_id: 'item-1',
+    student_id: 'user-student-1',
+    opened_count: 4,
+    checked: true,
+    open_seconds: 420,
+    video_watch_seconds: 0,
+    last_opened_at: '2026-12-07T08:50:00Z',
+  },
+  {
+    id: 'mat-act-3',
+    course_id: 'course-1',
+    learning_item_id: 'item-video-sejarah-algo',
+    student_id: 'user-student-2',
+    opened_count: 1,
+    checked: true,
+    open_seconds: 90,
+    video_watch_seconds: 55,
+    last_opened_at: '2026-12-06T19:15:00Z',
+  },
+  {
+    id: 'mat-act-4',
+    course_id: 'course-1',
+    learning_item_id: 'item-1',
+    student_id: 'user-student-2',
+    opened_count: 1,
+    checked: true,
+    open_seconds: 110,
+    video_watch_seconds: 0,
+    last_opened_at: '2026-12-06T19:17:00Z',
   },
 ];
 

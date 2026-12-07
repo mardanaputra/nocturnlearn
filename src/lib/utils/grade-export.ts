@@ -1,12 +1,14 @@
 import {
   AssessmentAttempt,
   Course,
+  CourseActivitySummary,
   CourseMember,
   Grade,
   LearningItem,
   Submission,
   UserProfile,
 } from '@/types';
+import { formatDuration } from './format';
 
 type CellValue = string | number | undefined | null;
 
@@ -271,7 +273,8 @@ function printHtmlReport(options: {
 function buildCourseGradeMatrix(
   members: CourseMember[],
   gradableItems: LearningItem[],
-  grades: Grade[]
+  grades: Grade[],
+  activitySummaries?: Record<string, CourseActivitySummary>
 ) {
   const headers = [
     'No',
@@ -280,7 +283,9 @@ function buildCourseGradeMatrix(
     ...gradableItems.map((item) => `${item.title} (Maks ${item.max_score})`),
     'Total Skor',
     'Skor Maksimal',
-    'Rata-rata (%)',
+    'Nilai Dasar (%)',
+    'Poin Plus Aktivitas',
+    'Nilai Evaluasi Akhir (%)',
     'Predikat',
   ];
 
@@ -301,7 +306,9 @@ function buildCourseGradeMatrix(
       return 0;
     });
 
-    const avgPercent = totalMax > 0 ? Number(((totalEarned / totalMax) * 100).toFixed(1)) : 0;
+    const basePercent = totalMax > 0 ? Number(((totalEarned / totalMax) * 100).toFixed(1)) : 0;
+    const bonusPoints = activitySummaries?.[member.student_id]?.bonus_points ?? 0;
+    const finalPercent = Math.min(100, Number((basePercent + bonusPoints).toFixed(1)));
 
     return [
       index + 1,
@@ -310,8 +317,10 @@ function buildCourseGradeMatrix(
       ...itemScores,
       totalEarned,
       totalMax,
-      `${avgPercent}%`,
-      getGradePredicate(avgPercent),
+      `${basePercent}%`,
+      `+${bonusPoints}`,
+      `${finalPercent}%`,
+      getGradePredicate(finalPercent),
     ];
   });
 
@@ -322,9 +331,15 @@ export function exportCourseGradebookCsv(
   course: Course | undefined,
   members: CourseMember[],
   gradableItems: LearningItem[],
-  grades: Grade[]
+  grades: Grade[],
+  activitySummaries?: Record<string, CourseActivitySummary>
 ): void {
-  const { headers, rows } = buildCourseGradeMatrix(members, gradableItems, grades);
+  const { headers, rows } = buildCourseGradeMatrix(
+    members,
+    gradableItems,
+    grades,
+    activitySummaries
+  );
   const code = sanitizeFilenamePart(course?.code || 'kelas');
   downloadCsvFile(`rekap-nilai-${code}.csv`, [headers, ...rows]);
 }
@@ -333,21 +348,94 @@ export function printCourseGradebookPdf(
   course: Course | undefined,
   members: CourseMember[],
   gradableItems: LearningItem[],
-  grades: Grade[]
+  grades: Grade[],
+  activitySummaries?: Record<string, CourseActivitySummary>
 ): void {
-  const { headers, rows } = buildCourseGradeMatrix(members, gradableItems, grades);
+  const { headers, rows } = buildCourseGradeMatrix(
+    members,
+    gradableItems,
+    grades,
+    activitySummaries
+  );
   printHtmlReport({
     title: `Rekap Nilai Kelas ${course?.code || ''}`.trim(),
-    subtitle: course?.title || 'Daftar Nilai Peserta',
+    subtitle: course?.title || 'Daftar Nilai Peserta (Termasuk Poin Plus Aktivitas)',
     meta: [
       { label: 'Kode Kelas', value: course?.code || '-' },
       { label: 'Pengajar', value: course?.teacher_name || '-' },
       { label: 'Jumlah Siswa', value: `${members.length} Siswa` },
-      { label: 'Komponen Nilai', value: `${gradableItems.length} Tugas / Kuis` },
+      { label: 'Komponen Nilai', value: `${gradableItems.length} Tugas / Kuis + Poin Plus` },
     ],
     headers,
     rows,
   });
+}
+
+export function exportCourseActivityCsv(
+  course: Course | undefined,
+  members: CourseMember[],
+  summaries: Record<string, CourseActivitySummary>,
+  gradableItems: LearningItem[],
+  grades: Grade[]
+): void {
+  const headers: CellValue[] = [
+    'No',
+    'Nama Siswa',
+    'Email Siswa',
+    'Jumlah Login',
+    'Durasi Login Total',
+    'Durasi Belajar di Kelas',
+    'Materi Dicek',
+    'Total Materi',
+    'Durasi Buka Materi',
+    'Durasi Tonton Video',
+    'Poin Plus Aktivitas',
+    'Maks Poin Plus',
+    'Nilai Dasar (%)',
+    'Nilai Evaluasi Akhir (%)',
+    'Terakhir Aktif',
+  ];
+
+  const rows: CellValue[][] = members.map((member, idx) => {
+    const s = summaries[member.student_id];
+    let earned = 0;
+    let max = 0;
+    gradableItems.forEach((item) => {
+      const g = grades.find(
+        (gr) => gr.learning_item_id === item.id && gr.student_id === member.student_id
+      );
+      if (g) {
+        earned += g.score;
+        max += g.max_score;
+      } else {
+        max += item.max_score;
+      }
+    });
+    const basePct = max > 0 ? Number(((earned / max) * 100).toFixed(1)) : 0;
+    const bonus = s?.bonus_points ?? 0;
+    const finalPct = Math.min(100, Number((basePct + bonus).toFixed(1)));
+
+    return [
+      idx + 1,
+      member.student_name || '-',
+      member.student_email || '-',
+      s?.login_count ?? 0,
+      formatDuration(s?.login_seconds),
+      formatDuration(s?.class_seconds),
+      s?.checked_materials ?? 0,
+      s?.total_materials ?? 0,
+      formatDuration(s?.material_open_seconds),
+      formatDuration(s?.video_watch_seconds),
+      `+${bonus}`,
+      s?.max_bonus_points ?? 10,
+      `${basePct}%`,
+      `${finalPct}%`,
+      s?.last_active_at ? new Date(s.last_active_at).toLocaleString('id-ID') : '-',
+    ];
+  });
+
+  const code = sanitizeFilenamePart(course?.code || 'kelas');
+  downloadCsvFile(`aktivitas-poin-plus-${code}.csv`, [headers, ...rows]);
 }
 
 export function exportAllCoursesGradebookCsv(
@@ -457,23 +545,39 @@ export function exportStudentGradesCsv(
   student: UserProfile,
   grades: Grade[],
   courses: Course[],
-  selectedCourse?: Course
+  selectedCourse?: Course,
+  bonusPoints = 0
 ): void {
   const { headers, rows, totalEarned, totalMax, averagePercent } = buildStudentGradesTable(
     grades,
     courses
   );
 
+  const finalPercent = Math.min(100, Number((Number(averagePercent) + bonusPoints).toFixed(1)));
+
+  const bonusRow: CellValue[] = [
+    '',
+    selectedCourse ? selectedCourse.code : 'AKTIVITAS',
+    selectedCourse ? selectedCourse.title : 'Seluruh Kelas',
+    'POIN PLUS AKTIVITAS (LOGIN, CEK MATERI & TONTON VIDEO)',
+    'Poin Plus',
+    `+${bonusPoints}`,
+    '-',
+    `+${bonusPoints}%`,
+    'Otomatis ditambahkan ke nilai evaluasi akhir',
+    '',
+  ];
+
   const summaryRow: CellValue[] = [
     '',
     selectedCourse ? selectedCourse.code : 'SEMUA',
     selectedCourse ? selectedCourse.title : 'Semua Kelas',
-    'TOTAL / RATA-RATA KUMULATIF',
+    'NILAI EVALUASI AKHIR (NILAI DASAR + POIN PLUS)',
     '',
     totalEarned,
     totalMax,
-    `${averagePercent}%`,
-    getGradePredicate(Number(averagePercent)),
+    `${finalPercent}%`,
+    getGradePredicate(finalPercent),
     '',
   ];
 
@@ -481,19 +585,21 @@ export function exportStudentGradesCsv(
     ? sanitizeFilenamePart(selectedCourse.code)
     : sanitizeFilenamePart(student.full_name);
 
-  downloadCsvFile(`nilai-siswa-${suffix}.csv`, [headers, ...rows, summaryRow]);
+  downloadCsvFile(`nilai-siswa-${suffix}.csv`, [headers, ...rows, bonusRow, summaryRow]);
 }
 
 export function printStudentGradesPdf(
   student: UserProfile,
   grades: Grade[],
   courses: Course[],
-  selectedCourse?: Course
+  selectedCourse?: Course,
+  bonusPoints = 0
 ): void {
   const { headers, rows, totalEarned, totalMax, averagePercent } = buildStudentGradesTable(
     grades,
     courses
   );
+  const finalPercent = Math.min(100, Number((Number(averagePercent) + bonusPoints).toFixed(1)));
 
   printHtmlReport({
     title: 'Laporan Hasil Belajar Siswa',
@@ -503,12 +609,12 @@ export function printStudentGradesPdf(
     meta: [
       { label: 'Nama Siswa', value: student.full_name },
       { label: 'Email', value: student.email },
-      { label: 'Komponen Dinilai', value: `${grades.length} Item` },
-      { label: 'Rata-rata Kumulatif', value: `${averagePercent}% (${getGradePredicate(Number(averagePercent))})` },
+      { label: 'Nilai Dasar & Poin Plus', value: `${averagePercent}% + ${bonusPoints} Poin Plus` },
+      { label: 'Nilai Evaluasi Akhir', value: `${finalPercent}% (${getGradePredicate(finalPercent)})` },
     ],
     headers,
     rows,
-    summaryText: `Total Poin Terkumpul: ${totalEarned} / ${totalMax} (${averagePercent}%)`,
+    summaryText: `Total Skor Tugas/Kuis: ${totalEarned} / ${totalMax} (${averagePercent}%) • Poin Plus Aktivitas: +${bonusPoints} • Nilai Evaluasi Akhir: ${finalPercent}%`,
   });
 }
 

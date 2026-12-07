@@ -4,11 +4,12 @@ import React, { useState, useEffect } from 'react';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { useAuth } from '@/lib/context/auth-context';
 import { LMSStore } from '@/lib/store/lms-store';
-import { Course, CourseMember, LearningItem, Grade } from '@/types';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { Course, CourseActivitySummary, CourseMember, LearningItem, Grade } from '@/types';
+import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Download, Printer } from 'lucide-react';
+import { formatDuration } from '@/lib/utils/format';
 import {
   exportCourseGradebookCsv,
   exportAllCoursesGradebookCsv,
@@ -50,9 +51,19 @@ export default function GradebookPage() {
 
   const selectedCourse = courses.find((c) => c.id === selectedCourseId);
 
+  const activitySummaries: Record<string, CourseActivitySummary> = {};
+  if (selectedCourseId) {
+    filteredMembers.forEach((m) => {
+      activitySummaries[m.student_id] = LMSStore.getStudentCourseActivitySummary(
+        selectedCourseId,
+        m.student_id
+      );
+    });
+  }
+
   const handleExportCSV = () => {
     if (!selectedCourseId) return;
-    exportCourseGradebookCsv(selectedCourse, filteredMembers, items, grades);
+    exportCourseGradebookCsv(selectedCourse, filteredMembers, items, grades, activitySummaries);
   };
 
   const handleExportAllCoursesCSV = () => {
@@ -66,7 +77,7 @@ export default function GradebookPage() {
 
   const handlePrintPDF = () => {
     if (!selectedCourseId) return;
-    printCourseGradebookPdf(selectedCourse, filteredMembers, items, grades);
+    printCourseGradebookPdf(selectedCourse, filteredMembers, items, grades, activitySummaries);
   };
 
   return (
@@ -162,11 +173,15 @@ export default function GradebookPage() {
                       </span>
                     </th>
                   ))}
-                  <th className="p-3.5 pr-5 text-center">Rata-rata</th>
+                  <th className="p-3.5 text-center min-w-[130px]">
+                    Poin Plus Aktivitas
+                  </th>
+                  <th className="p-3.5 pr-5 text-center">Evaluasi Akhir</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
                 {filteredMembers.map((member) => {
+                  const activity = activitySummaries[member.student_id];
                   let totalEarned = 0;
                   let totalMax = 0;
 
@@ -213,21 +228,36 @@ export default function GradebookPage() {
                         );
                       })}
 
-                      <td className="p-3.5 pr-5 text-center font-bold font-mono">
-                        {totalMax > 0 ? (
-                          <Badge
-                            variant={
-                              (totalEarned / totalMax) * 100 >= 70
-                                ? 'success'
-                                : 'warning'
-                            }
-                            size="sm"
-                          >
-                            {((totalEarned / totalMax) * 100).toFixed(1)}%
+                      <td className="p-3.5 text-center font-mono">
+                        <div className="inline-flex flex-col items-center gap-0.5">
+                          <Badge size="sm" variant="yellow">
+                            +{activity?.bonus_points ?? 0}
                           </Badge>
-                        ) : (
-                          '0%'
-                        )}
+                          <span className="text-[9px] text-neutral-400 whitespace-nowrap">
+                            {activity?.checked_materials ?? 0}/{activity?.total_materials ?? 0} materi •{' '}
+                            {formatDuration(activity?.video_watch_seconds)} video
+                          </span>
+                        </div>
+                      </td>
+
+                      <td className="p-3.5 pr-5 text-center font-bold font-mono">
+                        {(() => {
+                          const basePct = totalMax > 0 ? (totalEarned / totalMax) * 100 : 0;
+                          const finalPct = Math.min(100, basePct + (activity?.bonus_points ?? 0));
+                          return (
+                            <div className="inline-flex flex-col items-center gap-0.5">
+                              <Badge
+                                variant={finalPct >= 70 ? 'success' : 'warning'}
+                                size="sm"
+                              >
+                                {finalPct.toFixed(1)}%
+                              </Badge>
+                              <span className="text-[9px] font-normal text-neutral-400">
+                                Dasar {basePct.toFixed(1)}% + {activity?.bonus_points ?? 0}
+                              </span>
+                            </div>
+                          );
+                        })()}
                       </td>
                     </tr>
                   );

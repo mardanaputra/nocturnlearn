@@ -234,6 +234,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return { success: false, error: 'Akun demo tidak ditemukan.' };
       }
       LMSStore.setCurrentUser(matched);
+      LMSStore.recordUserLogin(matched.id);
       setUser(matched);
       setIsAuthenticated(true);
       return { success: true };
@@ -250,6 +251,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     if (data.user) {
       const profile = await loadSupabaseProfile(data.user);
+      LMSStore.recordUserLogin(profile.id);
       setUser(profile);
       setIsAuthenticated(true);
     }

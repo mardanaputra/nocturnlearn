@@ -6,13 +6,14 @@ import { usePathname, useRouter } from 'next/navigation';
 import { Navbar } from './navbar';
 import { Sidebar } from './sidebar';
 import { useAuth } from '@/lib/context/auth-context';
+import { LMSStore } from '@/lib/store/lms-store';
 import { NocturnLogo } from '@/components/ui/nocturn-logo';
 import { Button } from '@/components/ui/button';
 import { ShieldAlert, ArrowLeft } from 'lucide-react';
 
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const { isAuthenticated, isLoading, role } = useAuth();
+  const { isAuthenticated, isLoading, role, user } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
 
@@ -22,6 +23,24 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
       router.replace(`/login${nextParam}`);
     }
   }, [isLoading, isAuthenticated, pathname, router]);
+
+  useEffect(() => {
+    if (!isAuthenticated || !user?.id || user.id === 'guest') return;
+
+    const courseMatch = pathname.match(/^\/courses\/([^/]+)/);
+    const activeCourseId = courseMatch ? courseMatch[1] : undefined;
+
+    const interval = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      LMSStore.trackActiveTime({
+        studentId: user.id,
+        courseId: activeCourseId,
+        seconds: 5,
+      });
+    }, 5000);
+
+    return () => window.clearInterval(interval);
+  }, [isAuthenticated, user?.id, pathname]);
 
   if (isLoading || !isAuthenticated) {
     return (
