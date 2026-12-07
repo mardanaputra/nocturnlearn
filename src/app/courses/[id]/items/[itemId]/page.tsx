@@ -340,6 +340,7 @@ export default function LearningItemDetailPage() {
                     size="sm"
                     variant="outline"
                     onClick={() => setIsEditItemOpen(true)}
+                    className="whitespace-nowrap"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                     <span>Edit Konten</span>
@@ -347,8 +348,9 @@ export default function LearningItemDetailPage() {
                   <Button
                     type="button"
                     size="sm"
-                    variant="danger"
+                    variant="outline"
                     onClick={() => setItemToDelete(item)}
+                    className="whitespace-nowrap border-red-200/90 text-red-600 hover:bg-red-50 hover:border-red-300 dark:border-red-900/60 dark:text-red-400 dark:hover:bg-red-950/40"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Hapus</span>

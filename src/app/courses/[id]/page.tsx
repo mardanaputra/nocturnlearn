@@ -233,8 +233,8 @@ export default function CourseDetailPage() {
         <div className="relative overflow-hidden rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/90 dark:border-neutral-800 shadow-sm">
           <div className="h-1.5 w-full bg-gradient-to-r from-blue-600 via-blue-500 to-amber-400" />
           <div className="p-6 sm:p-8 space-y-4">
-          <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
-            <div className="space-y-2">
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
+            <div className="flex-1 min-w-0 space-y-2.5">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-blue-600 text-white shadow-2xs">
                   {course.code}
@@ -273,12 +273,13 @@ export default function CourseDetailPage() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-2 md:pt-0">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
               {isTeacher && (
                 <Button
                   size="sm"
                   variant="blue"
                   onClick={openCreateSectionModal}
+                  className="whitespace-nowrap"
                 >
                   <Plus className="w-4 h-4 mr-1" />
                   Tambah Modul
@@ -290,14 +291,16 @@ export default function CourseDetailPage() {
                     size="sm"
                     variant="outline"
                     onClick={() => setIsEditCourseOpen(true)}
+                    className="whitespace-nowrap"
                   >
                     <Pencil className="w-3.5 h-3.5 mr-1" />
                     Edit Kelas
                   </Button>
                   <Button
                     size="sm"
-                    variant="danger"
+                    variant="outline"
                     onClick={() => setIsDeleteCourseOpen(true)}
+                    className="whitespace-nowrap border-red-200/90 text-red-600 hover:bg-red-50 hover:border-red-300 dark:border-red-900/60 dark:text-red-400 dark:hover:bg-red-950/40"
                   >
                     <Trash2 className="w-3.5 h-3.5 mr-1" />
                     Hapus Kelas
@@ -373,13 +376,13 @@ export default function CourseDetailPage() {
 
                 return (
                   <Card key={section.id} className="overflow-hidden">
-                    <div className="p-4 sm:p-5 bg-slate-50/90 dark:bg-neutral-900/80 border-b border-neutral-200/80 dark:border-neutral-800 flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
+                    <div className="p-4 sm:p-5 bg-slate-50/90 dark:bg-neutral-900/80 border-b border-neutral-200/80 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex items-center gap-3 flex-1 min-w-0">
                         <div className="w-8 h-8 rounded-xl bg-blue-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 shadow-2xs">
                           {section.position}
                         </div>
-                        <div className="space-y-0.5">
-                          <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                        <div className="space-y-0.5 min-w-0">
+                          <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 truncate">
                             {section.title}
                           </h3>
                           <p className="text-[11px] text-neutral-500">
@@ -389,13 +392,13 @@ export default function CourseDetailPage() {
                       </div>
 
                       {isTeacher && (
-                        <div className="flex items-center gap-1.5 shrink-0">
+                        <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
                           <button
                             type="button"
                             onClick={() => openEditSectionModal(section)}
                             title="Edit Modul"
                             aria-label={`Edit ${section.title}`}
-                            className="p-2 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-500 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 transition-colors"
+                            className="w-8 h-8 rounded-full inline-flex items-center justify-center border border-[#e2e5ea] dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-500 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 transition-colors shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
                           >
                             <Pencil className="w-3.5 h-3.5" />
                           </button>
@@ -404,7 +407,7 @@ export default function CourseDetailPage() {
                             onClick={() => setSectionToDelete(section)}
                             title="Hapus Modul"
                             aria-label={`Hapus ${section.title}`}
-                            className="p-2 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-500 hover:text-red-600 hover:border-red-300 hover:bg-red-50/70 dark:hover:bg-red-950/40 transition-colors"
+                            className="w-8 h-8 rounded-full inline-flex items-center justify-center border border-[#e2e5ea] dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-500 hover:text-red-600 hover:border-red-300 hover:bg-red-50/70 dark:hover:bg-red-950/40 transition-colors shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -412,6 +415,7 @@ export default function CourseDetailPage() {
                             size="sm"
                             variant="outline"
                             onClick={() => openCreateItemModal(section.id)}
+                            className="whitespace-nowrap"
                           >
                             <Plus className="w-3.5 h-3.5 mr-1" />
                             Tambah Konten
@@ -549,7 +553,7 @@ export default function CourseDetailPage() {
                                     onClick={() => openEditItemModal(item)}
                                     title="Edit Konten"
                                     aria-label={`Edit ${item.title}`}
-                                    className="p-2 rounded-lg border border-neutral-200 dark:border-neutral-800 text-neutral-500 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 transition-colors"
+                                    className="w-8 h-8 rounded-full inline-flex items-center justify-center border border-[#e2e5ea] dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-500 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 transition-colors shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
                                   >
                                     <Pencil className="w-3.5 h-3.5" />
                                   </button>
@@ -558,7 +562,7 @@ export default function CourseDetailPage() {
                                     onClick={() => setItemToDelete(item)}
                                     title="Hapus Konten"
                                     aria-label={`Hapus ${item.title}`}
-                                    className="p-2 rounded-lg border border-neutral-200 dark:border-neutral-800 text-neutral-500 hover:text-red-600 hover:border-red-300 hover:bg-red-50/70 dark:hover:bg-red-950/40 transition-colors"
+                                    className="w-8 h-8 rounded-full inline-flex items-center justify-center border border-[#e2e5ea] dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-500 hover:text-red-600 hover:border-red-300 hover:bg-red-50/70 dark:hover:bg-red-950/40 transition-colors shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
                                   </button>
