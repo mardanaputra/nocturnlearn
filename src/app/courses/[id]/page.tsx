@@ -17,7 +17,10 @@ import {
   DeleteSectionModal,
   SectionFormValues,
 } from '@/components/courses/course-section-modals';
+import { DeleteCourseModal } from '@/components/courses/delete-course-modal';
+import { CourseFormModal, CourseFormValues } from '@/components/courses/course-form-modal';
 import { parseYouTubeVideo } from '@/lib/utils/video';
+import { exportCourseGradebookCsv, printCourseGradebookPdf } from '@/lib/utils/grade-export';
 import { Course, CourseSection, LearningItem, CourseMember, Grade } from '@/types';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -35,6 +38,7 @@ import {
   ArrowLeft,
   Calendar,
   Download,
+  Printer,
   Trash2,
   Pencil,
   ExternalLink,
@@ -62,6 +66,8 @@ export default function CourseDetailPage() {
   const [sectionModalMode, setSectionModalMode] = useState<'create' | 'edit'>('create');
   const [editingSection, setEditingSection] = useState<CourseSection | null>(null);
   const [sectionToDelete, setSectionToDelete] = useState<CourseSection | null>(null);
+  const [isEditCourseOpen, setIsEditCourseOpen] = useState(false);
+  const [isDeleteCourseOpen, setIsDeleteCourseOpen] = useState(false);
 
   const [isItemModalOpen, setIsItemModalOpen] = useState(false);
   const [itemModalMode, setItemModalMode] = useState<'create' | 'edit'>('create');
@@ -126,6 +132,24 @@ export default function CourseDetailPage() {
     loadCourseData();
   };
 
+  const handleUpdateCourse = (values: CourseFormValues) => {
+    if (!course) return;
+    LMSStore.updateCourse(course.id, {
+      title: values.title,
+      description: values.description,
+      code: values.code,
+      status: values.status,
+    });
+    setIsEditCourseOpen(false);
+    loadCourseData();
+  };
+
+  const handleConfirmDeleteCourse = (target: Course) => {
+    LMSStore.deleteCourse(target.id);
+    setIsDeleteCourseOpen(false);
+    router.push('/courses');
+  };
+
   const openCreateItemModal = (sectionId: string) => {
     setItemModalMode('create');
     setEditingItem(null);
@@ -164,15 +188,13 @@ export default function CourseDetailPage() {
   };
 
   const handleExportCSV = () => {
-    const csvData = LMSStore.exportGradesCSV(courseId);
-    const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.setAttribute('download', `rekap-nilai-${course?.code || 'kelas'}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    const gradableItems = items.filter((i) => i.type !== 'material');
+    exportCourseGradebookCsv(course ?? undefined, members, gradableItems, grades);
+  };
+
+  const handlePrintPDF = () => {
+    const gradableItems = items.filter((i) => i.type !== 'material');
+    printCourseGradebookPdf(course ?? undefined, members, gradableItems, grades);
   };
 
   if (!course) {
@@ -191,6 +213,7 @@ export default function CourseDetailPage() {
   }
 
   const isTeacher = role === 'teacher' || role === 'admin';
+  const canManageCourse = role === 'admin' || (role === 'teacher' && course.teacher_id === user.id);
 
   return (
     <DashboardLayout>
@@ -223,8 +246,21 @@ export default function CourseDetailPage() {
                   {copiedCode ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedCode ? 'Disalin' : 'Salin Kode'}</span>
                 </button>
-                <Badge variant="success" size="sm">
-                  Aktif
+                <Badge
+                  variant={
+                    course.status === 'draft'
+                      ? 'warning'
+                      : course.status === 'archived'
+                      ? 'outline'
+                      : 'success'
+                  }
+                  size="sm"
+                >
+                  {course.status === 'draft'
+                    ? 'Draft'
+                    : course.status === 'archived'
+                    ? 'Diarsipkan'
+                    : 'Aktif'}
                 </Badge>
               </div>
 
@@ -237,7 +273,7 @@ export default function CourseDetailPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-2 pt-2 md:pt-0">
+            <div className="flex flex-wrap items-center gap-2 pt-2 md:pt-0">
               {isTeacher && (
                 <Button
                   size="sm"
@@ -247,6 +283,26 @@ export default function CourseDetailPage() {
                   <Plus className="w-4 h-4 mr-1" />
                   Tambah Modul
                 </Button>
+              )}
+              {canManageCourse && (
+                <>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setIsEditCourseOpen(true)}
+                  >
+                    <Pencil className="w-3.5 h-3.5 mr-1" />
+                    Edit Kelas
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="danger"
+                    onClick={() => setIsDeleteCourseOpen(true)}
+                  >
+                    <Trash2 className="w-3.5 h-3.5 mr-1" />
+                    Hapus Kelas
+                  </Button>
+                </>
               )}
             </div>
           </div>
@@ -590,10 +646,16 @@ export default function CourseDetailPage() {
                   Ringkasan nilai aktivitas, project, dan evaluasi pilihan ganda per peserta.
                 </p>
               </div>
-              <Button onClick={handleExportCSV} size="sm" variant="outline">
-                <Download className="w-4 h-4 mr-1.5" />
-                Ekspor ke CSV
-              </Button>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button onClick={handlePrintPDF} size="sm" variant="outline" disabled={members.length === 0}>
+                  <Printer className="w-4 h-4 mr-1.5" />
+                  Cetak / PDF
+                </Button>
+                <Button onClick={handleExportCSV} size="sm" variant="blue" disabled={members.length === 0}>
+                  <Download className="w-4 h-4 mr-1.5" />
+                  Unduh Nilai (CSV)
+                </Button>
+              </div>
             </div>
 
             <Card className="overflow-x-auto">
@@ -725,6 +787,25 @@ export default function CourseDetailPage() {
         item={itemToDelete}
         onClose={() => setItemToDelete(null)}
         onConfirm={handleConfirmDeleteItem}
+      />
+
+      {/* Modal Edit Kelas */}
+      <CourseFormModal
+        isOpen={isEditCourseOpen}
+        onClose={() => setIsEditCourseOpen(false)}
+        onSubmit={handleUpdateCourse}
+        mode="edit"
+        initialCourse={course}
+      />
+
+      {/* Modal Konfirmasi Hapus Kelas */}
+      <DeleteCourseModal
+        course={isDeleteCourseOpen ? course : null}
+        sectionsCount={sections.length}
+        itemsCount={items.length}
+        membersCount={members.length}
+        onClose={() => setIsDeleteCourseOpen(false)}
+        onConfirm={handleConfirmDeleteCourse}
       />
     </DashboardLayout>
   );

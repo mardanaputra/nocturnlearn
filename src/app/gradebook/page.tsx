@@ -8,7 +8,12 @@ import { Course, CourseMember, LearningItem, Grade } from '@/types';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Download, BookOpen, Search, Award } from 'lucide-react';
+import { Download, Printer } from 'lucide-react';
+import {
+  exportCourseGradebookCsv,
+  exportAllCoursesGradebookCsv,
+  printCourseGradebookPdf,
+} from '@/lib/utils/grade-export';
 
 export default function GradebookPage() {
   const { user, role } = useAuth();
@@ -38,23 +43,31 @@ export default function GradebookPage() {
     }
   }, [selectedCourseId]);
 
+  const filteredMembers = members.filter((m) =>
+    (m.student_name || '').toLowerCase().includes(search.toLowerCase()) ||
+    (m.student_email || '').toLowerCase().includes(search.toLowerCase())
+  );
+
+  const selectedCourse = courses.find((c) => c.id === selectedCourseId);
+
   const handleExportCSV = () => {
     if (!selectedCourseId) return;
-    const course = courses.find((c) => c.id === selectedCourseId);
-    const csv = LMSStore.exportGradesCSV(selectedCourseId);
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.setAttribute('download', `buku-nilai-${course?.code || 'kelas'}.csv`);
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    exportCourseGradebookCsv(selectedCourse, filteredMembers, items, grades);
   };
 
-  const filteredMembers = members.filter((m) =>
-    (m.student_name || '').toLowerCase().includes(search.toLowerCase())
-  );
+  const handleExportAllCoursesCSV = () => {
+    if (courses.length === 0) return;
+    exportAllCoursesGradebookCsv(courses, (cid) => ({
+      members: LMSStore.getCourseMembers(cid),
+      items: LMSStore.getItems(cid),
+      grades: LMSStore.getCourseGrades(cid),
+    }));
+  };
+
+  const handlePrintPDF = () => {
+    if (!selectedCourseId) return;
+    printCourseGradebookPdf(selectedCourse, filteredMembers, items, grades);
+  };
 
   return (
     <DashboardLayout>
@@ -69,10 +82,35 @@ export default function GradebookPage() {
             </p>
           </div>
 
-          <Button variant="blue" onClick={handleExportCSV} disabled={members.length === 0} size="sm">
-            <Download className="w-4 h-4 mr-1.5" />
-            Ekspor Rekap CSV
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="outline"
+              onClick={handleExportAllCoursesCSV}
+              disabled={courses.length === 0}
+              size="sm"
+            >
+              <Download className="w-4 h-4 mr-1.5" />
+              Semua Kelas (CSV)
+            </Button>
+            <Button
+              variant="outline"
+              onClick={handlePrintPDF}
+              disabled={filteredMembers.length === 0}
+              size="sm"
+            >
+              <Printer className="w-4 h-4 mr-1.5" />
+              Cetak / PDF
+            </Button>
+            <Button
+              variant="blue"
+              onClick={handleExportCSV}
+              disabled={filteredMembers.length === 0}
+              size="sm"
+            >
+              <Download className="w-4 h-4 mr-1.5" />
+              Unduh Nilai Kelas (CSV)
+            </Button>
+          </div>
         </div>
 
         {/* Course Selector & Search Controls */}

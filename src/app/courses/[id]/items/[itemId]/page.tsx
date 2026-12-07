@@ -47,6 +47,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { parseYouTubeVideo } from '@/lib/utils/video';
+import { exportItemGradesCsv } from '@/lib/utils/grade-export';
 
 export default function LearningItemDetailPage() {
   const params = useParams();
@@ -238,6 +239,18 @@ export default function LearningItemDetailPage() {
     LMSStore.deleteLearningItem(target.id);
     setItemToDelete(null);
     router.push(`/courses/${courseId}`);
+  };
+
+  const handleDownloadItemGradesCSV = () => {
+    if (!course || !item) return;
+    exportItemGradesCsv(
+      course,
+      item,
+      LMSStore.getCourseMembers(courseId),
+      LMSStore.getCourseGrades(courseId),
+      submissions,
+      allAttempts
+    );
   };
 
   if (!course || !item) {
@@ -550,14 +563,25 @@ export default function LearningItemDetailPage() {
             {isTeacher && (
               <Card>
                 <CardHeader>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <CardTitle className="text-sm">Submission Peserta Kelas</CardTitle>
                       <CardDescription>
                         Tinjau kiriman jawaban siswa dan berikan penilaian serta catatan feedback.
                       </CardDescription>
                     </div>
-                    <Badge variant="outline">{submissions.length} Terkumpul</Badge>
+                    <div className="flex items-center gap-2">
+                      <Badge variant="outline">{submissions.length} Terkumpul</Badge>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={handleDownloadItemGradesCSV}
+                      >
+                        <Download className="w-3.5 h-3.5 mr-1" />
+                        Unduh Nilai (CSV)
+                      </Button>
+                    </div>
                   </div>
                 </CardHeader>
                 <CardContent className="p-0">
@@ -765,14 +789,25 @@ export default function LearningItemDetailPage() {
             {isTeacher && (
               <Card>
                 <CardHeader>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <CardTitle className="text-sm">Riwayat Pengerjaan Evaluasi Siswa</CardTitle>
                       <CardDescription>
                         Hasil evaluasi otomatis pilihan ganda peserta kelas ini.
                       </CardDescription>
                     </div>
-                    <Badge variant="outline">{allAttempts.length} Percobaan</Badge>
+                    <div className="flex items-center gap-2">
+                      <Badge variant="outline">{allAttempts.length} Percobaan</Badge>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={handleDownloadItemGradesCSV}
+                      >
+                        <Download className="w-3.5 h-3.5 mr-1" />
+                        Unduh Nilai (CSV)
+                      </Button>
+                    </div>
                   </div>
                 </CardHeader>
                 <CardContent className="p-0">

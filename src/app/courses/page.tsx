@@ -5,22 +5,23 @@ import Link from 'next/link';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { useAuth } from '@/lib/context/auth-context';
 import { LMSStore } from '@/lib/store/lms-store';
+import { DeleteCourseModal } from '@/components/courses/delete-course-modal';
+import { CourseFormModal, CourseFormValues } from '@/components/courses/course-form-modal';
 import { Course } from '@/types';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Dialog } from '@/components/ui/dialog';
-import { Input, Textarea } from '@/components/ui/input';
+import { Input } from '@/components/ui/input';
 import {
   BookOpen,
   Plus,
   KeyRound,
-  Users,
   Copy,
   Check,
   Search,
-  ArrowRight,
-  Filter,
+  Pencil,
+  Trash2,
 } from 'lucide-react';
 
 export default function CoursesPage() {
@@ -30,12 +31,13 @@ export default function CoursesPage() {
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   // Modal states
-  const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [isCourseModalOpen, setIsCourseModalOpen] = useState(false);
+  const [courseModalMode, setCourseModalMode] = useState<'create' | 'edit'>('create');
+  const [editingCourse, setEditingCourse] = useState<Course | null>(null);
   const [isJoinOpen, setIsJoinOpen] = useState(false);
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
   const [joinCode, setJoinCode] = useState('');
   const [joinStatus, setJoinStatus] = useState<{ text: string; error?: boolean } | null>(null);
+  const [courseToDelete, setCourseToDelete] = useState<Course | null>(null);
 
   const loadCourses = () => {
     if (role === 'teacher') {
@@ -57,20 +59,39 @@ export default function CoursesPage() {
     setTimeout(() => setCopiedCode(null), 2000);
   };
 
-  const handleCreate = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!title.trim()) return;
+  const openCreateCourseModal = () => {
+    setCourseModalMode('create');
+    setEditingCourse(null);
+    setIsCourseModalOpen(true);
+  };
 
-    LMSStore.createCourse({
-      title: title.trim(),
-      description: description.trim(),
-      teacherId: user.id,
-      teacherName: user.full_name,
-    });
+  const openEditCourseModal = (course: Course) => {
+    setCourseModalMode('edit');
+    setEditingCourse(course);
+    setIsCourseModalOpen(true);
+  };
 
-    setTitle('');
-    setDescription('');
-    setIsCreateOpen(false);
+  const handleSaveCourse = (values: CourseFormValues) => {
+    if (courseModalMode === 'edit' && editingCourse) {
+      LMSStore.updateCourse(editingCourse.id, {
+        title: values.title,
+        description: values.description,
+        code: values.code,
+        status: values.status,
+      });
+    } else {
+      LMSStore.createCourse({
+        title: values.title,
+        description: values.description,
+        code: values.code || undefined,
+        status: values.status,
+        teacherId: user.id,
+        teacherName: user.full_name,
+      });
+    }
+
+    setIsCourseModalOpen(false);
+    setEditingCourse(null);
     loadCourses();
   };
 
@@ -90,6 +111,12 @@ export default function CoursesPage() {
     } else {
       setJoinStatus({ text: res.message, error: true });
     }
+  };
+
+  const handleConfirmDeleteCourse = (target: Course) => {
+    LMSStore.deleteCourse(target.id);
+    setCourseToDelete(null);
+    loadCourses();
   };
 
   const filteredCourses = courses.filter((c) =>
@@ -113,7 +140,7 @@ export default function CoursesPage() {
 
           <div className="flex items-center gap-3">
             {role === 'teacher' && (
-              <Button variant="blue" onClick={() => setIsCreateOpen(true)} size="sm">
+              <Button variant="blue" onClick={openCreateCourseModal} size="sm">
                 <Plus className="w-4 h-4 mr-1" />
                 Buat Kelas
               </Button>
@@ -189,10 +216,26 @@ export default function CoursesPage() {
                       </div>
 
                       <Badge
-                        variant={isFeatured ? 'blue' : idx % 2 === 0 ? 'success' : 'yellow'}
+                        variant={
+                          course.status === 'draft'
+                            ? 'warning'
+                            : course.status === 'archived'
+                            ? 'outline'
+                            : isFeatured
+                            ? 'blue'
+                            : idx % 2 === 0
+                            ? 'success'
+                            : 'yellow'
+                        }
                         size="sm"
                       >
-                        {isFeatured ? 'Populer' : 'Aktif'}
+                        {course.status === 'draft'
+                          ? 'Draft'
+                          : course.status === 'archived'
+                          ? 'Diarsipkan'
+                          : isFeatured
+                          ? 'Populer'
+                          : 'Aktif'}
                       </Badge>
                     </div>
 
@@ -221,11 +264,35 @@ export default function CoursesPage() {
                   </CardContent>
 
                   <CardFooter>
-                    <Link href={`/courses/${course.id}`} className="w-full">
-                      <Button variant={isFeatured ? 'blue' : 'outline'} size="md" className="w-full">
-                        Buka Kelas
-                      </Button>
-                    </Link>
+                    <div className="flex items-center gap-2 w-full">
+                      <Link href={`/courses/${course.id}`} className="flex-1">
+                        <Button variant={isFeatured ? 'blue' : 'outline'} size="md" className="w-full">
+                          Buka Kelas
+                        </Button>
+                      </Link>
+                      {(role === 'admin' || (role === 'teacher' && course.teacher_id === user.id)) && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => openEditCourseModal(course)}
+                            title="Edit Kelas"
+                            aria-label={`Edit kelas ${course.title}`}
+                            className="p-2.5 rounded-full border border-neutral-200 dark:border-neutral-700 text-neutral-500 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50/80 dark:hover:bg-blue-950/40 transition-colors shrink-0"
+                          >
+                            <Pencil className="w-4 h-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setCourseToDelete(course)}
+                            title="Hapus Kelas"
+                            aria-label={`Hapus kelas ${course.title}`}
+                            className="p-2.5 rounded-full border border-neutral-200 dark:border-neutral-700 text-neutral-500 hover:text-red-600 hover:border-red-300 hover:bg-red-50/80 dark:hover:bg-red-950/40 transition-colors shrink-0"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </>
+                      )}
+                    </div>
                   </CardFooter>
                 </Card>
               );
@@ -234,36 +301,17 @@ export default function CoursesPage() {
         )}
       </div>
 
-      {/* Modal Buat Kelas */}
-      <Dialog
-        isOpen={isCreateOpen}
-        onClose={() => setIsCreateOpen(false)}
-        title="Buat Kelas Baru"
-        description="Lengkapi informasi kelas pembelajaran Anda."
-      >
-        <form onSubmit={handleCreate} className="space-y-4">
-          <Input
-            label="Nama Kelas"
-            placeholder="Misal: Basis Data Relasional & SQL"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            required
-          />
-          <Textarea
-            label="Deskripsi Singkat"
-            placeholder="Jelaskan tujuan dan materi inti yang akan dipelajari..."
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            rows={3}
-          />
-          <div className="flex justify-end gap-2 pt-2">
-            <Button type="button" variant="outline" onClick={() => setIsCreateOpen(false)}>
-              Batal
-            </Button>
-            <Button type="submit">Buat Kelas</Button>
-          </div>
-        </form>
-      </Dialog>
+      {/* Modal Buat / Edit Kelas */}
+      <CourseFormModal
+        isOpen={isCourseModalOpen}
+        onClose={() => {
+          setIsCourseModalOpen(false);
+          setEditingCourse(null);
+        }}
+        onSubmit={handleSaveCourse}
+        mode={courseModalMode}
+        initialCourse={editingCourse}
+      />
 
       {/* Modal Gabung Kelas */}
       <Dialog
@@ -300,6 +348,15 @@ export default function CoursesPage() {
           </div>
         </form>
       </Dialog>
+      {/* Modal Konfirmasi Hapus Kelas */}
+      <DeleteCourseModal
+        course={courseToDelete}
+        sectionsCount={courseToDelete ? LMSStore.getSections(courseToDelete.id).length : 0}
+        itemsCount={courseToDelete ? LMSStore.getItems(courseToDelete.id).length : 0}
+        membersCount={courseToDelete ? LMSStore.getCourseMembers(courseToDelete.id).length : 0}
+        onClose={() => setCourseToDelete(null)}
+        onConfirm={handleConfirmDeleteCourse}
+      />
     </DashboardLayout>
   );
 }

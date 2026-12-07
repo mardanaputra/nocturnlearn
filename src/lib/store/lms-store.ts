@@ -25,6 +25,7 @@ import {
   INITIAL_GRADES,
   INITIAL_READS,
 } from './mock-data';
+import { buildCsvContent } from '@/lib/utils/grade-export';
 
 const STORAGE_KEYS = {
   CURRENT_USER: 'nocturn_current_user',
@@ -38,6 +39,7 @@ const STORAGE_KEYS = {
   ATTEMPTS: 'nocturn_attempts',
   GRADES: 'nocturn_grades',
   READS: 'nocturn_reads',
+  DELETED_IDS: 'nocturn_deleted_ids',
 };
 
 // Helper for safe localStorage access in SSR/Next.js
@@ -124,6 +126,8 @@ export class LMSStore {
     description: string;
     teacherId: string;
     teacherName: string;
+    code?: string;
+    status?: Course['status'];
   }): Course {
     const courses = this.getCourses();
     const randomCode = `NOC-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
@@ -131,10 +135,10 @@ export class LMSStore {
       id: `course-${Date.now()}`,
       teacher_id: data.teacherId,
       teacher_name: data.teacherName,
-      code: randomCode,
+      code: data.code?.trim().toUpperCase() || randomCode,
       title: data.title,
       description: data.description,
-      status: 'published',
+      status: data.status || 'published',
       created_at: new Date().toISOString(),
     };
 
@@ -155,6 +159,31 @@ export class LMSStore {
       c.id === id ? { ...c, ...updates, updated_at: new Date().toISOString() } : c
     );
     setStorage(STORAGE_KEYS.COURSES, courses);
+  }
+
+  static deleteCourse(courseId: string): void {
+    const courseItems = this.getItems(courseId);
+    courseItems.forEach((item) => this.deleteLearningItem(item.id));
+
+    const courseSections = this.getSections(courseId);
+    this.markDeletedIds([courseId, ...courseSections.map((s) => s.id)]);
+
+    setStorage(
+      STORAGE_KEYS.COURSES,
+      this.getCourses().filter((c) => c.id !== courseId)
+    );
+    setStorage(
+      STORAGE_KEYS.SECTIONS,
+      this.getSections().filter((s) => s.course_id !== courseId)
+    );
+    setStorage(
+      STORAGE_KEYS.MEMBERS,
+      this.getMembers().filter((m) => m.course_id !== courseId)
+    );
+    setStorage(
+      STORAGE_KEYS.GRADES,
+      this.getGrades().filter((g) => g.course_id !== courseId)
+    );
   }
 
   // Course Members
@@ -287,6 +316,7 @@ export class LMSStore {
       (item) => item.section_id === sectionId
     );
     sectionItems.forEach((item) => this.deleteLearningItem(item.id));
+    this.markDeletedIds([sectionId]);
 
     const otherCourses = allSections.filter((s) => s.course_id !== target.course_id);
     const remainingCourseSections = allSections
@@ -334,6 +364,7 @@ export class LMSStore {
   }
 
   static deleteLearningItem(itemId: string): void {
+    this.markDeletedIds([itemId]);
     const items = this.getItems().filter((i) => i.id !== itemId);
     setStorage(STORAGE_KEYS.ITEMS, items);
 
@@ -597,16 +628,22 @@ export class LMSStore {
 
   // Export CSV
   static exportGradesCSV(courseId: string): string {
-    const course = this.getCourse(courseId);
     const members = this.getCourseMembers(courseId);
     const items = this.getItems(courseId).filter((i) => i.type !== 'material');
     const grades = this.getCourseGrades(courseId);
 
-    // Headers
-    const headers = ['Nama Siswa', 'Email Siswa', ...items.map((i) => `"${i.title} (Max ${i.max_score})"`), 'Total Rata-rata'];
-    const rows: string[] = [headers.join(',')];
+    const headers = [
+      'No',
+      'Nama Siswa',
+      'Email Siswa',
+      ...items.map((i) => `${i.title} (Max ${i.max_score})`),
+      'Total Skor',
+      'Skor Maksimal',
+      'Total Rata-rata',
+    ];
+    const rows: (string | number)[][] = [headers];
 
-    members.forEach((member) => {
+    members.forEach((member, idx) => {
       let totalEarned = 0;
       let totalMax = 0;
       const scores = items.map((item) => {
@@ -616,28 +653,55 @@ export class LMSStore {
         if (g) {
           totalEarned += g.score;
           totalMax += g.max_score;
-          return g.score.toString();
+          return g.score;
         }
         totalMax += item.max_score;
-        return '0';
+        return 0;
       });
 
       const avgPercent = totalMax > 0 ? ((totalEarned / totalMax) * 100).toFixed(1) + '%' : '0%';
-      rows.push([`"${member.student_name}"`, member.student_email, ...scores, avgPercent].join(','));
+      rows.push([
+        idx + 1,
+        member.student_name || '-',
+        member.student_email || '-',
+        ...scores,
+        totalEarned,
+        totalMax,
+        avgPercent,
+      ]);
     });
 
-    return rows.join('\n');
+    return `\uFEFF${buildCsvContent(rows)}`;
+  }
+
+  private static getDeletedIds(): string[] {
+    return getStorage<string[]>(STORAGE_KEYS.DELETED_IDS, []);
+  }
+
+  private static markDeletedIds(ids: string[]): void {
+    if (ids.length === 0) return;
+    const merged = Array.from(new Set([...this.getDeletedIds(), ...ids]));
+    setStorage(STORAGE_KEYS.DELETED_IDS, merged);
   }
 
   // Merge any newly added catalog courses/sections/items/questions into localStorage
   static ensureCatalogMerged(): void {
     if (typeof window === 'undefined') return;
+    const deleted = new Set(this.getDeletedIds());
 
-    const mergeById = <T extends { id: string }>(key: string, initial: T[]): T[] => {
+    const mergeById = <T extends { id: string; course_id?: string }>(
+      key: string,
+      initial: T[]
+    ): T[] => {
       const existing = getStorage<T[] | null>(key, null);
       if (!existing) return initial;
       const existingIds = new Set(existing.map((x) => x.id));
-      const missing = initial.filter((x) => !existingIds.has(x.id));
+      const missing = initial.filter(
+        (x) =>
+          !existingIds.has(x.id) &&
+          !deleted.has(x.id) &&
+          (!x.course_id || !deleted.has(x.course_id))
+      );
       if (missing.length > 0) {
         const merged = [...existing, ...missing];
         setStorage(key, merged);
@@ -730,5 +794,6 @@ export class LMSStore {
     window.localStorage.removeItem(STORAGE_KEYS.ATTEMPTS);
     window.localStorage.removeItem(STORAGE_KEYS.GRADES);
     window.localStorage.removeItem(STORAGE_KEYS.READS);
+    window.localStorage.removeItem(STORAGE_KEYS.DELETED_IDS);
   }
 }

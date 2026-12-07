@@ -5,32 +5,50 @@ import Link from 'next/link';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { useAuth } from '@/lib/context/auth-context';
 import { LMSStore } from '@/lib/store/lms-store';
-import { Grade, Course, LearningItem } from '@/types';
+import { Grade, Course } from '@/types';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Award, ArrowRight, BookOpen, Sparkles, MessageSquare } from 'lucide-react';
+import { ArrowRight, MessageSquare, Download, Printer } from 'lucide-react';
+import { exportStudentGradesCsv, printStudentGradesPdf } from '@/lib/utils/grade-export';
 
 export default function MyGradesPage() {
   const { user } = useAuth();
   const [grades, setGrades] = useState<Grade[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
-  const [items, setItems] = useState<LearningItem[]>([]);
+  const [selectedCourseId, setSelectedCourseId] = useState<string>('all');
 
   useEffect(() => {
     setGrades(LMSStore.getStudentGrades(user.id));
     setCourses(LMSStore.getCourses());
-    setItems(LMSStore.getItems());
   }, [user.id]);
+
+  const studentCourseIds = Array.from(new Set(grades.map((g) => g.course_id)));
+  const studentCourses = courses.filter((c) => studentCourseIds.includes(c.id));
+  const filteredGrades =
+    selectedCourseId === 'all'
+      ? grades
+      : grades.filter((g) => g.course_id === selectedCourseId);
+  const selectedCourse = courses.find((c) => c.id === selectedCourseId);
 
   let totalEarned = 0;
   let totalMax = 0;
-  grades.forEach((g) => {
+  filteredGrades.forEach((g) => {
     totalEarned += g.score;
     totalMax += g.max_score;
   });
 
   const overallAverage = totalMax > 0 ? ((totalEarned / totalMax) * 100).toFixed(1) : '0';
+
+  const handleDownloadCSV = () => {
+    if (filteredGrades.length === 0) return;
+    exportStudentGradesCsv(user, filteredGrades, courses, selectedCourse);
+  };
+
+  const handlePrintPDF = () => {
+    if (filteredGrades.length === 0) return;
+    printStudentGradesPdf(user, filteredGrades, courses, selectedCourse);
+  };
 
   return (
     <DashboardLayout>
@@ -45,6 +63,42 @@ export default function MyGradesPage() {
               Catatan nilai resmi dari tugas praktikum, proyek akhir, dan evaluasi pilihan ganda.
             </p>
           </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {studentCourses.length > 1 && (
+              <select
+                value={selectedCourseId}
+                onChange={(e) => setSelectedCourseId(e.target.value)}
+                aria-label="Filter berdasarkan kelas"
+                className="px-3 py-1.5 text-xs rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-100 font-medium focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+              >
+                <option value="all">Semua Kelas</option>
+                {studentCourses.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.code} - {c.title}
+                  </option>
+                ))}
+              </select>
+            )}
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={handlePrintPDF}
+              disabled={filteredGrades.length === 0}
+            >
+              <Printer className="w-4 h-4 mr-1.5" />
+              Cetak / PDF
+            </Button>
+            <Button
+              size="sm"
+              variant="blue"
+              onClick={handleDownloadCSV}
+              disabled={filteredGrades.length === 0}
+            >
+              <Download className="w-4 h-4 mr-1.5" />
+              Unduh Nilai (CSV)
+            </Button>
+          </div>
         </div>
 
         {/* Summary Card */}
@@ -54,7 +108,7 @@ export default function MyGradesPage() {
               Total Tugas & Kuis Dinilai
             </span>
             <div className="mt-2 text-3xl font-extrabold font-mono text-neutral-900 dark:text-neutral-100 tabular-nums">
-              {grades.length}
+              {filteredGrades.length}
             </div>
           </Card>
 
@@ -92,12 +146,12 @@ export default function MyGradesPage() {
           </CardHeader>
           <CardContent className="p-0">
             <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
-              {grades.length === 0 ? (
+              {filteredGrades.length === 0 ? (
                 <div className="p-12 text-center text-xs text-neutral-400">
                   Belum ada nilai yang diterbitkan untuk akun Anda.
                 </div>
               ) : (
-                grades.map((grade) => {
+                filteredGrades.map((grade) => {
                   const course = courses.find((c) => c.id === grade.course_id);
                   const percentage = ((grade.score / grade.max_score) * 100).toFixed(0);
 
