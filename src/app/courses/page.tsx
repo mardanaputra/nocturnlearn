@@ -277,7 +277,7 @@ export default function CoursesPage() {
                             onClick={() => openEditCourseModal(course)}
                             title="Edit Kelas"
                             aria-label={`Edit kelas ${course.title}`}
-                            className="p-2.5 rounded-full border border-neutral-200 dark:border-neutral-700 text-neutral-500 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50/80 dark:hover:bg-blue-950/40 transition-colors shrink-0"
+                            className="w-10 h-10 inline-flex items-center justify-center rounded-full border border-[#e2e5ea] dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-500 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50/80 dark:hover:bg-blue-950/40 transition-colors shrink-0 shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
                           >
                             <Pencil className="w-4 h-4" />
                           </button>
@@ -286,7 +286,7 @@ export default function CoursesPage() {
                             onClick={() => setCourseToDelete(course)}
                             title="Hapus Kelas"
                             aria-label={`Hapus kelas ${course.title}`}
-                            className="p-2.5 rounded-full border border-neutral-200 dark:border-neutral-700 text-neutral-500 hover:text-red-600 hover:border-red-300 hover:bg-red-50/80 dark:hover:bg-red-950/40 transition-colors shrink-0"
+                            className="w-10 h-10 inline-flex items-center justify-center rounded-full border border-[#e2e5ea] dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-500 hover:text-red-600 hover:border-red-300 hover:bg-red-50/80 dark:hover:bg-red-950/40 transition-colors shrink-0 shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
