@@ -9,6 +9,7 @@ NocturnLearn menggunakan Supabase PostgreSQL sebagai *source of truth* database 
    - `supabase/migrations/20261116000000_initial_schema.sql` — Skema 12 tabel, indeks, RLS dasar, trigger signup, dan bucket storage (`materials`, `submissions`).
    - `supabase/migrations/20261204000000_auth_security_and_functions.sql` — Penguatan keamanan role (anti-eskalasi hak akses), `updated_at` triggers, view opsi kuis tanpa kunci jawaban (`assessment_options_public`), fungsi RPC server-side grading (`submit_assessment_attempt`), RPC gabung kelas (`join_course_by_code`), dan penguatan policy storage.
    - `supabase/migrations/20261204010000_seed_10_algorithm_courses.sql` — Data migration 10 mata kuliah algoritma (`NOC-ALG101` s/d `NOC-ALG110`) beserta 40 modul lengkap, 90 learning items, 60 soal evaluasi, 240 opsi jawaban, dan enrollment siswa.
+   - `supabase/migrations/20261207000000_add_video_url_to_learning_items.sql` — Menambahkan kolom `video_url` pada `public.learning_items` serta memasukkan materi video embed *Sejarah Algoritma* (`https://youtube.com/shorts/QT3ZDNoObpc`) ke Modul 1 kelas `NOC-ALGO1`.
 
 ## 2. Isi Data Dummy (Seeding)
 Ada dua cara mengisi data dummy ke seluruh 12 tabel:

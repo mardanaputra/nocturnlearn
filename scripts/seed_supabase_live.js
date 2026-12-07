@@ -27,6 +27,7 @@ const IDS = {
     db1: '22222222-2222-4222-8222-222222222204',
   },
   items: {
+    algoVideoSejarah: '33333333-3333-4333-8333-333333333000',
     algoMat1: '33333333-3333-4333-8333-333333333301',
     algoAct1: '33333333-3333-4333-8333-333333333302',
     algoQuiz1: '33333333-3333-4333-8333-333333333303',
@@ -300,7 +301,29 @@ async function seed() {
   console.log('\n6️⃣  Menyiapkan materi, aktivitas, project, dan kuis...');
   const futureDate = (days) => new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
 
+  const { error: videoColErr } = await supabase
+    .from('learning_items')
+    .select('video_url')
+    .limit(1);
+  const hasVideoUrlColumn = !videoColErr;
+
   const itemsPayload = [
+    {
+      id: IDS.items.algoVideoSejarah,
+      section_id: IDS.sections.algo1,
+      course_id: resolvedCourseIds.algo,
+      type: 'material',
+      title: 'Video Pembelajaran: Sejarah Algoritma',
+      description: 'Video singkat mengenai asal-usul kata algoritma dari Muhammad ibn Musa al-Khwarizmi dan perkembangannya hingga era komputasi modern.',
+      content: 'Tonton video pembelajaran berikut untuk memahami sejarah lahirnya konsep algoritma dari karya ilmuwan Muhammad ibn Musa al-Khwarizmi hingga menjadi fondasi ilmu komputer modern.',
+      ...(hasVideoUrlColumn
+        ? { video_url: 'https://youtube.com/shorts/QT3ZDNoObpc', file_url: null }
+        : { file_url: 'https://youtube.com/shorts/QT3ZDNoObpc' }),
+      file_name: null,
+      max_score: 0,
+      status: 'published',
+      position: 0,
+    },
     {
       id: IDS.items.algoMat1,
       section_id: IDS.sections.algo1,

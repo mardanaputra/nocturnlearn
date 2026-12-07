@@ -34,7 +34,10 @@ import {
   Edit3,
   Check,
   Sparkles,
+  PlayCircle,
+  ExternalLink,
 } from 'lucide-react';
+import { parseYouTubeVideo } from '@/lib/utils/video';
 
 export default function LearningItemDetailPage() {
   const params = useParams();
@@ -217,6 +220,7 @@ export default function LearningItemDetailPage() {
   }
 
   const isTeacher = role === 'teacher' || role === 'admin';
+  const youtubeVideo = parseYouTubeVideo(item.video_url || item.file_url);
 
   return (
     <DashboardLayout>
@@ -285,11 +289,50 @@ export default function LearningItemDetailPage() {
         {/* Content Body */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm">
-              {item.type === 'material' ? 'Isi Materi' : 'Instruksi & Panduan'}
+            <CardTitle className="text-sm flex items-center gap-2">
+              {youtubeVideo && <PlayCircle className="w-4 h-4 text-blue-600" />}
+              <span>{item.type === 'material' ? 'Isi Materi' : 'Instruksi & Panduan'}</span>
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-5">
+            {youtubeVideo && (
+              <div className="rounded-2xl border border-[#e6e8ec] dark:border-neutral-800 bg-slate-50/80 dark:bg-neutral-950/60 p-4 sm:p-6 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Badge variant="blue" size="sm">
+                      <PlayCircle className="w-3 h-3" />
+                      {youtubeVideo.isShort ? 'Video Singkat (YouTube Shorts)' : 'Video Pembelajaran'}
+                    </Badge>
+                  </div>
+                  <a
+                    href={youtubeVideo.watchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline"
+                  >
+                    <span>Buka di YouTube</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+
+                <div
+                  className={
+                    youtubeVideo.isShort
+                      ? 'w-full max-w-[360px] mx-auto aspect-[9/16] rounded-2xl overflow-hidden bg-black shadow-md border border-neutral-200 dark:border-neutral-800'
+                      : 'w-full aspect-video rounded-2xl overflow-hidden bg-black shadow-md border border-neutral-200 dark:border-neutral-800'
+                  }
+                >
+                  <iframe
+                    src={youtubeVideo.embedUrl}
+                    title={item.title}
+                    className="w-full h-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                </div>
+              </div>
+            )}
+
             <div className="prose dark:prose-invert max-w-none text-xs sm:text-sm leading-relaxed whitespace-pre-line text-neutral-800 dark:text-neutral-200">
               {item.content || 'Tidak ada teks isi konten tambahan.'}
             </div>

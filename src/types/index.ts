@@ -59,6 +59,7 @@ export interface LearningItem {
   title: string;
   description?: string;
   content?: string;
+  video_url?: string;
   file_url?: string;
   file_name?: string;
   due_at?: string;

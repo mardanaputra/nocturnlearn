@@ -6,6 +6,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { useAuth } from '@/lib/context/auth-context';
 import { LMSStore } from '@/lib/store/lms-store';
+import { parseYouTubeVideo } from '@/lib/utils/video';
 import { Course, CourseSection, LearningItem, CourseMember, Grade, LearningItemType } from '@/types';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -29,6 +30,7 @@ import {
   ExternalLink,
   Clock,
   Sparkles,
+  PlayCircle,
 } from 'lucide-react';
 
 export default function CourseDetailPage() {
@@ -55,6 +57,7 @@ export default function CourseDetailPage() {
   const [itemTitle, setItemTitle] = useState('');
   const [itemDesc, setItemDesc] = useState('');
   const [itemContent, setItemContent] = useState('');
+  const [itemVideoUrl, setItemVideoUrl] = useState('');
   const [itemMaxScore, setItemMaxScore] = useState(100);
   const [itemDueAt, setItemDueAt] = useState('');
   const [itemDuration, setItemDuration] = useState(20);
@@ -105,6 +108,7 @@ export default function CourseDetailPage() {
       title: itemTitle.trim(),
       description: itemDesc.trim(),
       content: itemContent.trim(),
+      video_url: itemVideoUrl.trim() || undefined,
       max_score: itemType === 'material' ? 0 : Number(itemMaxScore),
       due_at: itemDueAt ? new Date(itemDueAt).toISOString() : undefined,
       duration_minutes: itemType === 'assessment' ? Number(itemDuration) : undefined,
@@ -130,6 +134,7 @@ export default function CourseDetailPage() {
     setItemTitle('');
     setItemDesc('');
     setItemContent('');
+    setItemVideoUrl('');
     setIsAddItemOpen(false);
     loadCourseData();
   };
@@ -352,14 +357,14 @@ export default function CourseDetailPage() {
                                       : 'bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 group-hover:bg-neutral-950 group-hover:text-white'
                                   }`}
                                 >
-                                  {item.type === 'material' && <FileText className="w-4 h-4" />}
+                                  {item.type === 'material' && (parseYouTubeVideo(item.video_url || item.file_url) ? <PlayCircle className="w-4 h-4" /> : <FileText className="w-4 h-4" />)}
                                   {item.type === 'activity' && <ClipboardList className="w-4 h-4" />}
                                   {item.type === 'project' && <BookOpen className="w-4 h-4" />}
                                   {item.type === 'assessment' && <CheckSquare className="w-4 h-4" />}
                                 </div>
 
                                 <div className="space-y-1">
-                                  <div className="flex items-center gap-2">
+                                  <div className="flex items-center gap-2 flex-wrap">
                                     <Badge
                                       size="sm"
                                       variant={
@@ -378,6 +383,12 @@ export default function CourseDetailPage() {
                                         ? 'Project'
                                         : 'Evaluasi Kuis'}
                                     </Badge>
+                                    {Boolean(parseYouTubeVideo(item.video_url || item.file_url)) && (
+                                      <Badge size="sm" variant="blue">
+                                        <PlayCircle className="w-3 h-3" />
+                                        Video Embed
+                                      </Badge>
+                                    )}
                                     {item.due_at && (
                                       <span className="text-[11px] text-neutral-400 flex items-center gap-1">
                                         <Calendar className="w-3 h-3" />
@@ -692,6 +703,14 @@ export default function CourseDetailPage() {
             value={itemContent}
             onChange={(e) => setItemContent(e.target.value)}
             rows={5}
+          />
+
+          <Input
+            label="URL Video YouTube / Shorts (Opsional)"
+            placeholder="https://youtube.com/shorts/... atau https://www.youtube.com/watch?v=..."
+            value={itemVideoUrl}
+            onChange={(e) => setItemVideoUrl(e.target.value)}
+            helperText="Jika diisi, video akan otomatis tampil ter-embed di halaman materi/tugas."
           />
 
           {itemType !== 'material' && (

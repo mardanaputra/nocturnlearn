@@ -168,6 +168,27 @@ export const INITIAL_SECTIONS: CourseSection[] = [
 
 export const INITIAL_ITEMS: LearningItem[] = [
   {
+    id: 'item-video-sejarah-algo',
+    section_id: 'sec-1',
+    course_id: 'course-1',
+    type: 'material',
+    title: 'Video Pembelajaran: Sejarah Algoritma',
+    description: 'Mengenal asal-usul kata algoritma dari Muhammad ibn Musa al-Khwarizmi hingga perannya dalam komputasi modern.',
+    content: `## Sejarah Singkat Algoritma
+
+Tonton video pengantar di atas untuk memahami bagaimana istilah **algoritma** lahir dari nama ilmuwan matematika **Muhammad ibn Musa al-Khwarizmi** pada abad ke-9 dan berkembang menjadi fondasi seluruh perangkat lunak serta struktur data modern.
+
+### Poin Penting:
+- Asal-usul istilah *Algorismi* / *Algorithm* dari karya al-Khwarizmi tentang sistem desimal dan langkah penyelesaian sistematis.
+- Evolusi algoritma dari perhitungan matematis manual hingga instruksi terstruktur pada komputer modern.
+- Mengapa efisiensi algoritma menjadi kunci sebelum mempelajari struktur data seperti Binary Search Tree.`,
+    video_url: 'https://youtube.com/shorts/QT3ZDNoObpc',
+    max_score: 0,
+    status: 'published',
+    position: 0,
+    created_at: '2026-02-10T09:45:00Z',
+  },
+  {
     id: 'item-1',
     section_id: 'sec-1',
     course_id: 'course-1',
