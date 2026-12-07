@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { useAuth } from '@/lib/context/auth-context';
 import { LMSStore } from '@/lib/store/lms-store';
+import { LearningAnalytics } from '@/components/dashboard/learning-analytics';
 import { Course, LearningItem, Submission } from '@/types';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -216,6 +217,9 @@ export default function DashboardPage() {
             </div>
           </Card>
         </div>
+
+        {/* Learning Analytics Section */}
+        <LearningAnalytics courses={courses} user={user} role={role} />
 
         {/* Main Courses Section */}
         <div className="space-y-4">
