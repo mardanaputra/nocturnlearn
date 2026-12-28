@@ -13,6 +13,8 @@ import {
   Users,
   User,
   Shield,
+  ShieldCheck,
+  Database,
   GraduationCap,
 } from 'lucide-react';
 
@@ -30,6 +32,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     { href: '/courses', label: 'Kelas Saya', icon: BookOpen },
     { href: '/tasks', label: 'Aktivitas & Project', icon: ClipboardList },
     { href: '/assessments', label: 'Evaluasi & Kuis', icon: CheckSquare },
+    { href: '/exams', label: 'Ujian Proctored', icon: ShieldCheck },
     { href: '/my-grades', label: 'Nilai Saya', icon: Award },
     { href: '/profile', label: 'Profil Saya', icon: User },
   ];
@@ -39,6 +42,8 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     { href: '/courses', label: 'Kelas Pembelajaran', icon: BookOpen },
     { href: '/tasks', label: 'Aktivitas & Project', icon: ClipboardList },
     { href: '/assessments', label: 'Evaluasi & Kuis', icon: CheckSquare },
+    { href: '/exams', label: 'Ujian Proctored', icon: ShieldCheck },
+    { href: '/dashboard/question-bank', label: 'Bank Soal TI', icon: Database },
     { href: '/gradebook', label: 'Buku Nilai', icon: Award },
     { href: '/profile', label: 'Profil Pengajar', icon: User },
   ];
@@ -47,6 +52,8 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     { href: '/', label: 'Dashboard Overview', icon: LayoutDashboard },
     { href: '/admin/users', label: 'Pengguna & Peran', icon: Users },
     { href: '/courses', label: 'Semua Kelas', icon: BookOpen },
+    { href: '/exams', label: 'Ujian Proctored', icon: ShieldCheck },
+    { href: '/dashboard/question-bank', label: 'Bank Soal TI', icon: Database },
     { href: '/gradebook', label: 'Pantau Nilai', icon: Award },
   ];
 

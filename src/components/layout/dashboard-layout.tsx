@@ -57,9 +57,11 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
   // Role-based access control (PRD AUTH-04)
   const isAdminRoute = pathname.startsWith('/admin');
   const isGradebookRoute = pathname.startsWith('/gradebook');
+  const isQuestionBankRoute = pathname.startsWith('/dashboard/question-bank');
   const isUnauthorized =
     (isAdminRoute && role !== 'admin') ||
-    (isGradebookRoute && role === 'student');
+    (isGradebookRoute && role === 'student') ||
+    (isQuestionBankRoute && role === 'student');
 
   return (
     <div className="min-h-screen bg-neutral-50/50 dark:bg-black text-neutral-900 dark:text-neutral-100 flex flex-col">
