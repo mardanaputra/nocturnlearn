@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { resolveRequestSupabase } from '@/lib/supabase/server';
+import {
+  formatMissingSupabaseEnvMessage,
+  resolveRequestSupabase,
+} from '@/lib/supabase/server';
 import { finalizeAndSummarizeAttempt } from '@/lib/exam/grading';
 
 export const dynamic = 'force-dynamic';
@@ -18,7 +21,11 @@ export async function POST(
     }
     if (!ctx.hasServiceRole || !ctx.db) {
       return NextResponse.json(
-        { error: 'SUPABASE_SERVICE_ROLE_KEY belum diatur di server.' },
+        {
+          error:
+            formatMissingSupabaseEnvMessage(true) ||
+            'SUPABASE_SERVICE_ROLE_KEY belum diatur di server.',
+        },
         { status: 503 }
       );
     }

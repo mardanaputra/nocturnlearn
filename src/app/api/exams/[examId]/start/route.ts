@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { resolveRequestSupabase } from '@/lib/supabase/server';
+import {
+  formatMissingSupabaseEnvMessage,
+  resolveRequestSupabase,
+} from '@/lib/supabase/server';
 import { verifySebHeaders } from '@/lib/exam/seb-verify';
 import { verifyExamEntitlement } from '@/lib/exam/entitlement';
 import {
@@ -27,7 +30,8 @@ export async function POST(
       return NextResponse.json(
         {
           error:
-            'SUPABASE_SERVICE_ROLE_KEY belum diatur di Environment Variables server (Vercel / .env.local). Diperlukan untuk memulai ujian proctored secara aman.',
+            formatMissingSupabaseEnvMessage(true) ||
+            'SUPABASE_SERVICE_ROLE_KEY belum diatur di server.',
         },
         { status: 503 }
       );

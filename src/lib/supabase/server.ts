@@ -19,15 +19,57 @@ export interface RequestSupabaseContext {
   configError?: string;
 }
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-const supabaseAnonKey =
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-  '';
-const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+function cleanEnv(value?: string): string {
+  return (value || '').trim().replace(/^['"]|['"]$/g, '');
+}
+
+export function getServerSupabaseEnv() {
+  const url = cleanEnv(
+    process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL
+  );
+  const publicKey = cleanEnv(
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      process.env.SUPABASE_PUBLISHABLE_KEY ||
+      process.env.SUPABASE_ANON_KEY
+  );
+  const serviceRoleKey = cleanEnv(
+    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY
+  );
+
+  return {
+    url,
+    publicKey,
+    serviceRoleKey,
+  };
+}
+
+export function formatMissingSupabaseEnvMessage(requireServiceRole = false): string {
+  const { url, publicKey, serviceRoleKey } = getServerSupabaseEnv();
+  const missing: string[] = [];
+
+  if (!url) {
+    missing.push('NEXT_PUBLIC_SUPABASE_URL');
+  }
+  if (!publicKey) {
+    missing.push('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (atau NEXT_PUBLIC_SUPABASE_ANON_KEY)');
+  }
+  if (requireServiceRole && !serviceRoleKey) {
+    missing.push('SUPABASE_SERVICE_ROLE_KEY');
+  }
+
+  if (missing.length === 0) {
+    return '';
+  }
+
+  return `Konfigurasi Supabase server belum lengkap. Variabel kosong/tidak terbaca: ${missing.join(
+    ', '
+  )}. Pastikan seluruh variabel tersebut diset di Vercel Project Settings → Environment Variables (Production & Preview) lalu lakukan Redeploy (karena variabel NEXT_PUBLIC_* dibaca saat build).`;
+}
 
 export function isServerSupabaseReady(): boolean {
-  return Boolean(supabaseUrl && supabaseServiceRoleKey);
+  const { url, serviceRoleKey } = getServerSupabaseEnv();
+  return Boolean(url && serviceRoleKey);
 }
 
 /**
@@ -35,12 +77,14 @@ export function isServerSupabaseReady(): boolean {
  * inside audited Next.js Route Handlers — never exposed to the browser).
  */
 export function createSupabaseAdminClient(): SupabaseClient {
-  if (!supabaseUrl || !supabaseServiceRoleKey) {
+  const { url, serviceRoleKey } = getServerSupabaseEnv();
+  if (!url || !serviceRoleKey) {
     throw new Error(
-      'Konfigurasi server belum lengkap: NEXT_PUBLIC_SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY wajib diatur di Environment Variables (Vercel / .env.local).'
+      formatMissingSupabaseEnvMessage(true) ||
+        'NEXT_PUBLIC_SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY wajib diatur di server.'
     );
   }
-  return createClient(supabaseUrl, supabaseServiceRoleKey, {
+  return createClient(url, serviceRoleKey, {
     auth: {
       persistSession: false,
       autoRefreshToken: false,
@@ -48,8 +92,12 @@ export function createSupabaseAdminClient(): SupabaseClient {
   });
 }
 
-function createUserScopedClient(accessToken: string): SupabaseClient {
-  return createClient(supabaseUrl, supabaseAnonKey, {
+function createUserScopedClient(
+  url: string,
+  publicKey: string,
+  accessToken: string
+): SupabaseClient {
+  return createClient(url, publicKey, {
     global: {
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -64,24 +112,26 @@ function createUserScopedClient(accessToken: string): SupabaseClient {
 
 /**
  * Resolves the authenticated Supabase user + appropriate server Supabase client.
- * Verifies JWT with `SUPABASE_SERVICE_ROLE_KEY` if available, OR `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` / `ANON_KEY`
- * so routes like `/api/exams` and `/api/question-bank` never falsely fail with 401 when service key isn't set on Vercel.
+ * Supports `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
+ * and `SUPABASE_SERVICE_ROLE_KEY`.
  */
 export async function resolveRequestSupabase(
   request: NextRequest
 ): Promise<RequestSupabaseContext> {
-  if (!supabaseUrl || (!supabaseAnonKey && !supabaseServiceRoleKey)) {
+  const { url, publicKey, serviceRoleKey } = getServerSupabaseEnv();
+  const hasServiceRole = Boolean(serviceRoleKey);
+
+  if (!url || (!publicKey && !serviceRoleKey)) {
     return {
       user: null,
       db: null,
-      hasServiceRole: false,
-      configError: 'NEXT_PUBLIC_SUPABASE_URL atau key Supabase belum dikonfigurasi di server.',
+      hasServiceRole,
+      configError: formatMissingSupabaseEnvMessage(!serviceRoleKey),
     };
   }
 
-  const hasServiceRole = Boolean(supabaseServiceRoleKey);
-  const authVerifierKey = supabaseAnonKey || supabaseServiceRoleKey;
-  const authClient = createClient(supabaseUrl, authVerifierKey, {
+  const authVerifierKey = publicKey || serviceRoleKey;
+  const authClient = createClient(url, authVerifierKey, {
     auth: {
       persistSession: false,
       autoRefreshToken: false,
@@ -111,9 +161,9 @@ export async function resolveRequestSupabase(
     }
   }
 
-  if (!authUserId && supabaseAnonKey) {
+  if (!authUserId && publicKey) {
     try {
-      const ssrClient = createServerClient(supabaseUrl, supabaseAnonKey, {
+      const ssrClient = createServerClient(url, publicKey, {
         cookies: {
           getAll() {
             return request.cookies.getAll();
@@ -151,8 +201,8 @@ export async function resolveRequestSupabase(
 
   const db = hasServiceRole
     ? createSupabaseAdminClient()
-    : accessToken && supabaseAnonKey
-    ? createUserScopedClient(accessToken)
+    : accessToken && publicKey
+    ? createUserScopedClient(url, publicKey, accessToken)
     : null;
 
   let profile: { id: string; email: string; full_name: string; role: string } | null = null;
