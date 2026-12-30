@@ -1,26 +1,28 @@
 import { NextRequest, NextResponse } from 'next/server';
-import {
-  createSupabaseAdminClient,
-  getAuthenticatedRequestUser,
-} from '@/lib/supabase/server';
+import { resolveRequestSupabase } from '@/lib/supabase/server';
+
+export const dynamic = 'force-dynamic';
 
 export async function GET(
   request: NextRequest,
   context: { params: { examId: string } }
 ) {
   try {
-    const authUser = await getAuthenticatedRequestUser(request);
-    if (!authUser) {
+    const ctx = await resolveRequestSupabase(request);
+    if (ctx.configError) {
+      return NextResponse.json({ error: ctx.configError }, { status: 503 });
+    }
+    if (!ctx.user || !ctx.db) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    if (authUser.role !== 'teacher' && authUser.role !== 'admin') {
+    if (ctx.user.role !== 'teacher' && ctx.user.role !== 'admin') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
     const { examId } = context.params;
-    const admin = createSupabaseAdminClient();
+    const db = ctx.db;
 
-    const { data: exam } = await admin
+    const { data: exam } = await db
       .from('exams')
       .select('*')
       .eq('id', examId)
@@ -30,7 +32,7 @@ export async function GET(
       return NextResponse.json({ error: 'Ujian tidak ditemukan.' }, { status: 404 });
     }
 
-    const { data: attempts, error } = await admin
+    const { data: attempts, error } = await db
       .from('exam_attempts')
       .select(
         '*, student:profiles!exam_attempts_student_id_fkey(id, full_name, email)'
@@ -45,7 +47,7 @@ export async function GET(
     const attemptIds = (attempts || []).map((a) => a.id);
 
     const { data: telemetry } = attemptIds.length
-      ? await admin
+      ? await db
           .from('exam_telemetry_events')
           .select('*')
           .in('attempt_id', attemptIds)
@@ -54,7 +56,7 @@ export async function GET(
       : { data: [] };
 
     const { data: pendingAnswers } = attemptIds.length
-      ? await admin
+      ? await db
           .from('exam_answers')
           .select(
             'id, attempt_id, question_id, answer_payload, points_awarded, needs_manual_review, question:question_bank(prompt_md, points, explanation_md)'
@@ -77,19 +79,19 @@ export async function GET(
   }
 }
 
-/**
- * Allows teacher/admin to grade short_answer exam answers and recalculate attempt score.
- */
 export async function PATCH(
   request: NextRequest,
   context: { params: { examId: string } }
 ) {
   try {
-    const authUser = await getAuthenticatedRequestUser(request);
-    if (!authUser) {
+    const ctx = await resolveRequestSupabase(request);
+    if (ctx.configError) {
+      return NextResponse.json({ error: ctx.configError }, { status: 503 });
+    }
+    if (!ctx.user || !ctx.db) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    if (authUser.role !== 'teacher' && authUser.role !== 'admin') {
+    if (ctx.user.role !== 'teacher' && ctx.user.role !== 'admin') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
@@ -104,9 +106,9 @@ export async function PATCH(
       );
     }
 
-    const admin = createSupabaseAdminClient();
+    const db = ctx.db;
 
-    const { data: answerRow, error: ansErr } = await admin
+    const { data: answerRow, error: ansErr } = await db
       .from('exam_answers')
       .select('id, attempt_id, question_id, attempt:exam_attempts(exam_id)')
       .eq('id', answerId)
@@ -121,7 +123,7 @@ export async function PATCH(
     }
 
     const safePoints = Math.max(0, pointsAwarded);
-    await admin
+    await db
       .from('exam_answers')
       .update({
         points_awarded: safePoints,
@@ -130,7 +132,7 @@ export async function PATCH(
       })
       .eq('id', answerId);
 
-    const { data: allAns } = await admin
+    const { data: allAns } = await db
       .from('exam_answers')
       .select('points_awarded, needs_manual_review')
       .eq('attempt_id', answerRow.attempt_id);
@@ -141,7 +143,7 @@ export async function PATCH(
     );
     const pendingCount = (allAns || []).filter((a) => a.needs_manual_review).length;
 
-    await admin
+    await db
       .from('exam_attempts')
       .update({
         score: totalScore,

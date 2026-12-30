@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import {
-  createSupabaseAdminClient,
-  getAuthenticatedRequestUser,
-} from '@/lib/supabase/server';
+import { resolveRequestSupabase } from '@/lib/supabase/server';
+
+export const dynamic = 'force-dynamic';
 
 const VALID_TOPICS = new Set([
   'algorithms_ds',
@@ -17,11 +16,14 @@ const VALID_TYPES = new Set(['mcq', 'code_output', 'short_answer']);
 
 export async function GET(request: NextRequest) {
   try {
-    const authUser = await getAuthenticatedRequestUser(request);
-    if (!authUser) {
+    const ctx = await resolveRequestSupabase(request);
+    if (ctx.configError) {
+      return NextResponse.json({ error: ctx.configError }, { status: 503 });
+    }
+    if (!ctx.user || !ctx.db) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    if (authUser.role !== 'teacher' && authUser.role !== 'admin') {
+    if (ctx.user.role !== 'teacher' && ctx.user.role !== 'admin') {
       return NextResponse.json(
         { error: 'Hanya pengajar atau admin yang dapat mengakses Bank Soal.' },
         { status: 403 }
@@ -34,8 +36,7 @@ export async function GET(request: NextRequest) {
     const type = searchParams.get('type') || '';
     const search = (searchParams.get('search') || '').trim().toLowerCase();
 
-    const admin = createSupabaseAdminClient();
-    let query = admin
+    let query = ctx.db
       .from('question_bank')
       .select('*')
       .order('created_at', { ascending: false });
@@ -76,11 +77,14 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const authUser = await getAuthenticatedRequestUser(request);
-    if (!authUser) {
+    const ctx = await resolveRequestSupabase(request);
+    if (ctx.configError) {
+      return NextResponse.json({ error: ctx.configError }, { status: 503 });
+    }
+    if (!ctx.user || !ctx.db) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    if (authUser.role !== 'teacher' && authUser.role !== 'admin') {
+    if (ctx.user.role !== 'teacher' && ctx.user.role !== 'admin') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
@@ -121,11 +125,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const admin = createSupabaseAdminClient();
-    const { data, error } = await admin
+    const { data, error } = await ctx.db
       .from('question_bank')
       .insert({
-        created_by: authUser.id,
+        created_by: ctx.user.id,
         course_slug: String(course_slug).trim().toUpperCase(),
         topic,
         difficulty,

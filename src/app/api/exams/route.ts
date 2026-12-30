@@ -1,23 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server';
-import {
-  createSupabaseAdminClient,
-  getAuthenticatedRequestUser,
-} from '@/lib/supabase/server';
+import { resolveRequestSupabase } from '@/lib/supabase/server';
+
+export const dynamic = 'force-dynamic';
 
 export async function GET(request: NextRequest) {
   try {
-    const authUser = await getAuthenticatedRequestUser(request);
-    if (!authUser) {
+    const ctx = await resolveRequestSupabase(request);
+    if (ctx.configError) {
+      return NextResponse.json({ error: ctx.configError }, { status: 503 });
+    }
+    if (!ctx.user || !ctx.db) {
       return NextResponse.json(
-        { error: 'Autentikasi Supabase diperlukan.' },
+        { error: 'Autentikasi Supabase diperlukan. Silakan login kembali.' },
         { status: 401 }
       );
     }
 
-    const admin = createSupabaseAdminClient();
+    const db = ctx.db;
+    const authUser = ctx.user;
     const isStaff = authUser.role === 'teacher' || authUser.role === 'admin';
 
-    let query = admin
+    let query = db
       .from('exams')
       .select('*')
       .order('created_at', { ascending: false });
@@ -32,15 +35,32 @@ export async function GET(request: NextRequest) {
     }
 
     const examIds = (exams || []).map((e) => e.id);
-    const { data: eqRows } = examIds.length
-      ? await admin
+
+    type ExamQuestionRow = {
+      exam_id: string;
+      points_override?: number | null;
+      question?: { points?: number } | { points?: number }[] | null;
+    };
+
+    let eqRows: ExamQuestionRow[] = [];
+    if (examIds.length > 0) {
+      if (ctx.hasServiceRole || isStaff) {
+        const { data } = await db
           .from('exam_questions')
           .select('exam_id, points_override, question:question_bank(points)')
-          .in('exam_id', examIds)
-      : { data: [] };
+          .in('exam_id', examIds);
+        eqRows = (data || []) as ExamQuestionRow[];
+      } else {
+        const { data } = await db
+          .from('exam_questions')
+          .select('exam_id, points_override')
+          .in('exam_id', examIds);
+        eqRows = (data || []) as ExamQuestionRow[];
+      }
+    }
 
     const { data: attempts } = examIds.length
-      ? await admin
+      ? await db
           .from('exam_attempts')
           .select('id, exam_id, status, score, max_score, violation_count, started_at, submitted_at, expires_at')
           .eq('student_id', authUser.id)
@@ -48,7 +68,7 @@ export async function GET(request: NextRequest) {
       : { data: [] };
 
     const statsMap = new Map<string, { count: number; totalPoints: number }>();
-    (eqRows || []).forEach((row) => {
+    eqRows.forEach((row) => {
       const q = Array.isArray(row.question) ? row.question[0] : row.question;
       const pts = Number(row.points_override ?? q?.points ?? 10);
       const cur = statsMap.get(row.exam_id) || { count: 0, totalPoints: 0 };
@@ -69,7 +89,7 @@ export async function GET(request: NextRequest) {
       };
     });
 
-    return NextResponse.json({ exams: enriched });
+    return NextResponse.json({ exams: enriched, hasServiceRole: ctx.hasServiceRole });
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : 'Gagal memuat daftar ujian.' },
@@ -80,11 +100,14 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const authUser = await getAuthenticatedRequestUser(request);
-    if (!authUser) {
+    const ctx = await resolveRequestSupabase(request);
+    if (ctx.configError) {
+      return NextResponse.json({ error: ctx.configError }, { status: 503 });
+    }
+    if (!ctx.user || !ctx.db) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    if (authUser.role !== 'teacher' && authUser.role !== 'admin') {
+    if (ctx.user.role !== 'teacher' && ctx.user.role !== 'admin') {
       return NextResponse.json(
         { error: 'Hanya pengajar atau admin yang dapat membuat ujian proctored.' },
         { status: 403 }
@@ -115,11 +138,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const admin = createSupabaseAdminClient();
-    const { data: createdExam, error: examErr } = await admin
+    const { data: createdExam, error: examErr } = await ctx.db
       .from('exams')
       .insert({
-        created_by: authUser.id,
+        created_by: ctx.user.id,
         title: String(title).trim(),
         course_slug: String(course_slug).trim().toUpperCase(),
         duration_minutes: Math.max(5, Number(duration_minutes) || 45),
@@ -149,7 +171,7 @@ export async function POST(request: NextRequest) {
       order_index: index + 1,
     }));
 
-    const { error: mapErr } = await admin.from('exam_questions').insert(mappings);
+    const { error: mapErr } = await ctx.db.from('exam_questions').insert(mappings);
     if (mapErr) {
       return NextResponse.json({ error: mapErr.message }, { status: 500 });
     }

@@ -1,19 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
-import {
-  createSupabaseAdminClient,
-  getAuthenticatedRequestUser,
-} from '@/lib/supabase/server';
+import { resolveRequestSupabase } from '@/lib/supabase/server';
+
+export const dynamic = 'force-dynamic';
 
 export async function PATCH(
   request: NextRequest,
   context: { params: { id: string } }
 ) {
   try {
-    const authUser = await getAuthenticatedRequestUser(request);
-    if (!authUser) {
+    const ctx = await resolveRequestSupabase(request);
+    if (ctx.configError) {
+      return NextResponse.json({ error: ctx.configError }, { status: 503 });
+    }
+    if (!ctx.user || !ctx.db) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    if (authUser.role !== 'teacher' && authUser.role !== 'admin') {
+    if (ctx.user.role !== 'teacher' && ctx.user.role !== 'admin') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
@@ -37,8 +39,7 @@ export async function PATCH(
       updates.tags = body.tags.map((t: unknown) => String(t).trim()).filter(Boolean);
     }
 
-    const admin = createSupabaseAdminClient();
-    const { data, error } = await admin
+    const { data, error } = await ctx.db
       .from('question_bank')
       .update(updates)
       .eq('id', id)
@@ -63,17 +64,19 @@ export async function DELETE(
   context: { params: { id: string } }
 ) {
   try {
-    const authUser = await getAuthenticatedRequestUser(request);
-    if (!authUser) {
+    const ctx = await resolveRequestSupabase(request);
+    if (ctx.configError) {
+      return NextResponse.json({ error: ctx.configError }, { status: 503 });
+    }
+    if (!ctx.user || !ctx.db) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
-    if (authUser.role !== 'teacher' && authUser.role !== 'admin') {
+    if (ctx.user.role !== 'teacher' && ctx.user.role !== 'admin') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
     const { id } = context.params;
-    const admin = createSupabaseAdminClient();
-    const { error } = await admin.from('question_bank').delete().eq('id', id);
+    const { error } = await ctx.db.from('question_bank').delete().eq('id', id);
 
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 });

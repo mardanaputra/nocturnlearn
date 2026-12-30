@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import {
-  createSupabaseAdminClient,
-  getAuthenticatedRequestUser,
-} from '@/lib/supabase/server';
+import { resolveRequestSupabase } from '@/lib/supabase/server';
 import type { TelemetryEventType } from '@/types/exam';
+
+export const dynamic = 'force-dynamic';
 
 const ALLOWED_EVENTS = new Set<TelemetryEventType>([
   'tab_hidden',
@@ -22,9 +21,18 @@ export async function POST(
   context: { params: { attemptId: string } }
 ) {
   try {
-    const authUser = await getAuthenticatedRequestUser(request);
-    if (!authUser) {
+    const ctx = await resolveRequestSupabase(request);
+    if (ctx.configError) {
+      return NextResponse.json({ error: ctx.configError }, { status: 503 });
+    }
+    if (!ctx.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    if (!ctx.hasServiceRole || !ctx.db) {
+      return NextResponse.json(
+        { error: 'SUPABASE_SERVICE_ROLE_KEY belum diatur di server.' },
+        { status: 503 }
+      );
     }
 
     const { attemptId } = context.params;
@@ -38,7 +46,7 @@ export async function POST(
       );
     }
 
-    const admin = createSupabaseAdminClient();
+    const admin = ctx.db;
     const { data: attempt, error } = await admin
       .from('exam_attempts')
       .select('id, student_id, status')
@@ -49,11 +57,10 @@ export async function POST(
       return NextResponse.json({ error: 'Sesi ujian tidak ditemukan.' }, { status: 404 });
     }
 
-    if (attempt.student_id !== authUser.id && authUser.role !== 'admin') {
+    if (attempt.student_id !== ctx.user.id && ctx.user.role !== 'admin') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    // Atomic telemetry insert + violation increment + max_violations auto-submit check
     const { data: rpcResult, error: rpcErr } = await admin.rpc(
       'record_exam_telemetry_atomic',
       {

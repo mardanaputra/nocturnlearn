@@ -142,6 +142,7 @@ export function ExamGuardShell({ examId, user }: ExamGuardShellProps) {
   const queueStorageKey = attempt ? `nocturn_exam_retry_${attempt.id}` : '';
 
   const runReadinessCheck = useCallback(async () => {
+    if (!user?.id || user.id === 'guest') return;
     setLoadingExam(true);
     setErrorMsg(null);
     try {
@@ -200,7 +201,7 @@ export function ExamGuardShell({ examId, user }: ExamGuardShellProps) {
     } finally {
       setLoadingExam(false);
     }
-  }, [examId]);
+  }, [examId, user?.id]);
 
   useEffect(() => {
     runReadinessCheck();

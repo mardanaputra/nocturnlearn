@@ -1,22 +1,30 @@
 import { NextRequest, NextResponse } from 'next/server';
-import {
-  createSupabaseAdminClient,
-  getAuthenticatedRequestUser,
-} from '@/lib/supabase/server';
+import { resolveRequestSupabase } from '@/lib/supabase/server';
 import { finalizeAndSummarizeAttempt } from '@/lib/exam/grading';
+
+export const dynamic = 'force-dynamic';
 
 export async function POST(
   request: NextRequest,
   context: { params: { attemptId: string } }
 ) {
   try {
-    const authUser = await getAuthenticatedRequestUser(request);
-    if (!authUser) {
+    const ctx = await resolveRequestSupabase(request);
+    if (ctx.configError) {
+      return NextResponse.json({ error: ctx.configError }, { status: 503 });
+    }
+    if (!ctx.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    if (!ctx.hasServiceRole || !ctx.db) {
+      return NextResponse.json(
+        { error: 'SUPABASE_SERVICE_ROLE_KEY belum diatur di server.' },
+        { status: 503 }
+      );
     }
 
     const { attemptId } = context.params;
-    const admin = createSupabaseAdminClient();
+    const admin = ctx.db;
 
     const { data: attempt, error } = await admin
       .from('exam_attempts')
@@ -28,11 +36,10 @@ export async function POST(
       return NextResponse.json({ error: 'Sesi ujian tidak ditemukan.' }, { status: 404 });
     }
 
-    if (attempt.student_id !== authUser.id && authUser.role !== 'admin') {
+    if (attempt.student_id !== ctx.user.id && ctx.user.role !== 'admin') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    // Flush any final answers sent in the submit payload while attempt is active
     let finalAnswers: {
       question_id: string;
       answer_payload: Record<string, unknown>;

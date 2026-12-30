@@ -52,7 +52,7 @@ interface PendingEssayRow {
 }
 
 export default function ProctoredExamsPortalPage() {
-  const { role } = useAuth();
+  const { user, role, isLoading: authLoading, isAuthenticated } = useAuth();
   const isStaff = role === 'teacher' || role === 'admin';
 
   const [exams, setExams] = useState<ExamConfig[]>([]);
@@ -80,6 +80,7 @@ export default function ProctoredExamsPortalPage() {
   const [essayScores, setEssayScores] = useState<Record<string, number>>({});
 
   const loadExams = useCallback(async () => {
+    if (authLoading || !isAuthenticated || user.id === 'guest') return;
     setLoading(true);
     setErrorMsg(null);
     try {
@@ -98,7 +99,7 @@ export default function ProctoredExamsPortalPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [authLoading, isAuthenticated, user.id]);
 
   useEffect(() => {
     loadExams();

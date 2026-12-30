@@ -1,16 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
-import {
-  createSupabaseAdminClient,
-  getAuthenticatedRequestUser,
-} from '@/lib/supabase/server';
+import { resolveRequestSupabase } from '@/lib/supabase/server';
+
+export const dynamic = 'force-dynamic';
 
 export async function PUT(
   request: NextRequest,
   context: { params: { attemptId: string } }
 ) {
   try {
-    const authUser = await getAuthenticatedRequestUser(request);
-    if (!authUser) {
+    const ctx = await resolveRequestSupabase(request);
+    if (ctx.configError) {
+      return NextResponse.json({ error: ctx.configError }, { status: 503 });
+    }
+    if (!ctx.user || !ctx.db) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
@@ -22,8 +24,8 @@ export async function PUT(
       return NextResponse.json({ error: 'questionId wajib diisi.' }, { status: 400 });
     }
 
-    const admin = createSupabaseAdminClient();
-    const { data: attempt, error } = await admin
+    const db = ctx.db;
+    const { data: attempt, error } = await db
       .from('exam_attempts')
       .select('id, student_id, status, expires_at')
       .eq('id', attemptId)
@@ -33,7 +35,7 @@ export async function PUT(
       return NextResponse.json({ error: 'Sesi ujian tidak ditemukan.' }, { status: 404 });
     }
 
-    if (attempt.student_id !== authUser.id && authUser.role !== 'admin') {
+    if (attempt.student_id !== ctx.user.id && ctx.user.role !== 'admin') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
@@ -51,7 +53,7 @@ export async function PUT(
       );
     }
 
-    const { data: saved, error: upsertErr } = await admin
+    const { data: saved, error: upsertErr } = await db
       .from('exam_answers')
       .upsert(
         {

@@ -14,6 +14,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
+import { useAuth } from '@/lib/context/auth-context';
 import { examApiFetch } from '@/lib/exam/client-api';
 import {
   DIFFICULTY_LABELS,
@@ -59,6 +60,7 @@ const DEFAULT_MCQ_OPTIONS: McqOption[] = [
 ];
 
 export default function QuestionBankPage() {
+  const { user, isLoading: authLoading, isAuthenticated } = useAuth();
   const [questions, setQuestions] = useState<QuestionBankItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -92,6 +94,7 @@ export default function QuestionBankPage() {
   const [bulkImporting, setBulkImporting] = useState(false);
 
   const loadQuestions = useCallback(async () => {
+    if (authLoading || !isAuthenticated || user.id === 'guest') return;
     setLoading(true);
     setErrorMsg(null);
     try {
@@ -113,7 +116,7 @@ export default function QuestionBankPage() {
     } finally {
       setLoading(false);
     }
-  }, [topicFilter, difficultyFilter, typeFilter, search]);
+  }, [authLoading, isAuthenticated, user.id, topicFilter, difficultyFilter, typeFilter, search]);
 
   useEffect(() => {
     loadQuestions();

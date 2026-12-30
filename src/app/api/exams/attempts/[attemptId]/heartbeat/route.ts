@@ -1,23 +1,32 @@
 import { NextRequest, NextResponse } from 'next/server';
-import {
-  createSupabaseAdminClient,
-  getAuthenticatedRequestUser,
-} from '@/lib/supabase/server';
+import { resolveRequestSupabase } from '@/lib/supabase/server';
 import { verifySebHeaders } from '@/lib/exam/seb-verify';
 import { finalizeAndSummarizeAttempt } from '@/lib/exam/grading';
+
+export const dynamic = 'force-dynamic';
 
 export async function POST(
   request: NextRequest,
   context: { params: { attemptId: string } }
 ) {
   try {
-    const authUser = await getAuthenticatedRequestUser(request);
-    if (!authUser) {
+    const ctx = await resolveRequestSupabase(request);
+    if (ctx.configError) {
+      return NextResponse.json({ error: ctx.configError }, { status: 503 });
+    }
+    if (!ctx.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
+    if (!ctx.hasServiceRole || !ctx.db) {
+      return NextResponse.json(
+        { error: 'SUPABASE_SERVICE_ROLE_KEY belum diatur di server.' },
+        { status: 503 }
+      );
+    }
 
+    const authUser = ctx.user;
+    const admin = ctx.db;
     const { attemptId } = context.params;
-    const admin = createSupabaseAdminClient();
 
     const { data: attempt, error } = await admin
       .from('exam_attempts')
@@ -48,7 +57,6 @@ export async function POST(
     const nowMs = Date.now();
     const expiresMs = new Date(attempt.expires_at).getTime();
 
-    // Enforce server-side expiration -> auto_submitted
     if (nowMs >= expiresMs) {
       const summary = await finalizeAndSummarizeAttempt(admin, attemptId, 'auto_submitted');
       return NextResponse.json({
@@ -62,7 +70,6 @@ export async function POST(
       });
     }
 
-    // Check optional SEB header continuity
     if (attempt.exam?.require_seb_header) {
       const sebCheck = await verifySebHeaders(request.headers, request.url);
       if (!sebCheck.verified) {
@@ -85,7 +92,6 @@ export async function POST(
       }
     }
 
-    // Detect heartbeat gap (> 60s between pings) and log heartbeat_miss
     const lastPingMs = new Date(attempt.last_heartbeat_at).getTime();
     if (nowMs - lastPingMs > 60_000) {
       await admin.rpc('record_exam_telemetry_atomic', {

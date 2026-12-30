@@ -1,8 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import {
-  createSupabaseAdminClient,
-  getAuthenticatedRequestUser,
-} from '@/lib/supabase/server';
+import { resolveRequestSupabase } from '@/lib/supabase/server';
 import { verifySebHeaders } from '@/lib/exam/seb-verify';
 import { verifyExamEntitlement } from '@/lib/exam/entitlement';
 import {
@@ -12,18 +9,33 @@ import {
 } from '@/lib/exam/grading';
 import type { QuestionBankItem } from '@/types/exam';
 
+export const dynamic = 'force-dynamic';
+
 export async function POST(
   request: NextRequest,
   context: { params: { examId: string } }
 ) {
   try {
-    const authUser = await getAuthenticatedRequestUser(request);
-    if (!authUser) {
+    const ctx = await resolveRequestSupabase(request);
+    if (ctx.configError) {
+      return NextResponse.json({ error: ctx.configError }, { status: 503 });
+    }
+    if (!ctx.user) {
       return NextResponse.json({ error: 'Autentikasi diperlukan.' }, { status: 401 });
     }
+    if (!ctx.hasServiceRole || !ctx.db) {
+      return NextResponse.json(
+        {
+          error:
+            'SUPABASE_SERVICE_ROLE_KEY belum diatur di Environment Variables server (Vercel / .env.local). Diperlukan untuk memulai ujian proctored secara aman.',
+        },
+        { status: 503 }
+      );
+    }
 
+    const authUser = ctx.user;
+    const admin = ctx.db;
     const { examId } = context.params;
-    const admin = createSupabaseAdminClient();
 
     const { data: exam, error: examErr } = await admin
       .from('exams')
@@ -54,7 +66,6 @@ export async function POST(
       );
     }
 
-    // SEB Request Hash verification when required
     const sebCheck = await verifySebHeaders(request.headers, request.url);
     if (exam.require_seb_header && !sebCheck.verified) {
       const { data: existingAttempt } = await admin
@@ -83,7 +94,6 @@ export async function POST(
       );
     }
 
-    // Optional Go/Redpanda payment entitlement check
     const entitlement = await verifyExamEntitlement({
       supabaseAdmin: admin,
       examId,
@@ -108,7 +118,6 @@ export async function POST(
       body = {};
     }
 
-    // Check existing attempt (resume if active, return summary if already submitted)
     let { data: attempt } = await admin
       .from('exam_attempts')
       .select('*')
@@ -136,7 +145,6 @@ export async function POST(
       });
     }
 
-    // Fetch exam question mappings + questions WITHOUT correct_answer_hash_or_key or explanation_md!
     const { data: eqRows, error: qErr } = await admin
       .from('exam_questions')
       .select(
@@ -246,7 +254,6 @@ export async function POST(
       })
       .filter((q): q is NonNullable<typeof q> => q !== null);
 
-    // Load previously saved answers for seamless resume
     const { data: savedAnswers } = await admin
       .from('exam_answers')
       .select('question_id, answer_payload, is_flagged_for_review, updated_at')
